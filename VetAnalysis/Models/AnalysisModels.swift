@@ -26,6 +26,8 @@ struct Parameter: Decodable, Identifiable {
     let limits: ReferenceLimits?
     let causesHigh: [String]
     let causesLow: [String]
+    let causesHighEN: [String]?
+    let causesLowEN: [String]?
     let evidence: [String]
     let aliases: [String]
 }
@@ -42,10 +44,18 @@ struct Observation: Identifiable {
     let value: Double
     let rect: CGRect
     let status: Status
-    var causes: [String] {
+    func causes(in language: AppLanguage) -> [String] {
+        // These associations use narrower criteria than the catalog limits.
+        switch parameter.id {
+        case "p0168" where status == .high && value <= 60: return []
+        case "p0071" where value >= 50: return []
+        case "p0190", "p0195":
+            guard value > 6000 else { return [] }
+        default: break
+        }
         switch status {
-        case .high: return parameter.causesHigh
-        case .low: return parameter.causesLow
+        case .high: return language == .en ? (parameter.causesHighEN ?? parameter.causesHigh) : parameter.causesHigh
+        case .low: return language == .en ? (parameter.causesLowEN ?? parameter.causesLow) : parameter.causesLow
         default: return []
         }
     }

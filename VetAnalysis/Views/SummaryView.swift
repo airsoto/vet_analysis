@@ -31,9 +31,7 @@ struct SummaryView: View {
                             }
                             Text("\(tr.number(observation.value)) \(tr(observation.parameter.unit ?? "")) · \(tr("Referencia")): \(tr.reference(observation.parameter.referenceText))")
                                 .font(.subheadline)
-                            Text(observation.causes.isEmpty
-                                ? tr("Causas: pendientes de incorporar al JSON.")
-                                : observation.causes.map { tr($0) }.joined(separator: "; "))
+                            Text(causeText(observation))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
@@ -78,10 +76,16 @@ struct SummaryView: View {
         }
     }
 
+    private func causeText(_ observation: Observation) -> String {
+        let items = observation.causes(in: tr)
+        guard !items.isEmpty else { return tr("Sin causas documentadas para este resultado.") }
+        return tr("Posibles causas o asociaciones, no diagnósticas") + ":\n• " + items.joined(separator: "\n• ")
+    }
+
     private var report: String {
         let lines = abnormal.map { o -> String in
-            let causes = o.causes.isEmpty ? tr("Causas pendientes de documentar") : o.causes.map { tr($0) }.joined(separator: ", ")
-            return "• \(tr(o.parameter.name)): \(tr.number(o.value)) \(tr(o.parameter.unit ?? "")) (\(tr(o.status.rawValue)), \(tr("Referencia")) \(tr.reference(o.parameter.referenceText))). \(causes)."
+            let causes = causeText(o)
+            return "• \(tr(o.parameter.name)): \(tr.number(o.value)) \(tr(o.parameter.unit ?? "")) (\(tr(o.status.rawValue)), \(tr("Referencia")) \(tr.reference(o.parameter.referenceText))). \(causes)"
         }
         return "VET ANALYSIS — \(tr("Resumen orientativo"))\n\(tr("Especie")): \(tr(species.title))\n\(tr("Parámetros reconocidos")): \(observations.count)\n\(tr("Desviaciones")): \(abnormal.count)\n\n"
              + lines.joined(separator: "\n")

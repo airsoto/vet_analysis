@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "notes": "Valores del JSON suministrado: revisar rangos científicos, analizador, edad y unidades antes de uso clínico.",
   "parameters": [
     {
@@ -17,10 +17,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación",
+        "Contracción esplénica por estrés, excitación o ejercicio",
+        "Policitemia vera",
+        "Exceso de eritropoyetina por inflamación o neoplasia renal o hipoxia cardiopulmonar",
+        "Compresión vascular prolongada durante la extracción"
+      ],
+      "causesLow": [
+        "Anemia",
+        "Secuestro esplénico durante la anestesia",
+        "Sobrehidratación",
+        "Posible interferencia por exceso de EDTA o hemólisis intensa, según el parámetro"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 41",
+        "biopat.pdf · causesLow · p. 41"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration",
+        "Splenic contraction from stress, excitement or exercise",
+        "Polycythemia vera",
+        "Excess erythropoietin from renal inflammation, renal tumors or cardiopulmonary hypoxia",
+        "Prolonged vascular compression during sampling"
+      ],
+      "causesLowEN": [
+        "Anemia",
+        "Splenic sequestration during anesthesia",
+        "Overhydration",
+        "Possible interference from excess EDTA or severe hemolysis, depending on the analyte"
+      ]
     },
     {
       "id": "p0002",
@@ -37,10 +64,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación",
+        "Contracción esplénica por estrés, excitación o ejercicio",
+        "Policitemia vera",
+        "Exceso de eritropoyetina por inflamación o neoplasia renal o hipoxia cardiopulmonar",
+        "Compresión vascular prolongada durante la extracción"
+      ],
+      "causesLow": [
+        "Anemia",
+        "Secuestro esplénico durante la anestesia",
+        "Sobrehidratación",
+        "Posible interferencia por exceso de EDTA o hemólisis intensa, según el parámetro"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 41",
+        "biopat.pdf · causesLow · p. 41"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration",
+        "Splenic contraction from stress, excitement or exercise",
+        "Polycythemia vera",
+        "Excess erythropoietin from renal inflammation, renal tumors or cardiopulmonary hypoxia",
+        "Prolonged vascular compression during sampling"
+      ],
+      "causesLowEN": [
+        "Anemia",
+        "Splenic sequestration during anesthesia",
+        "Overhydration",
+        "Possible interference from excess EDTA or severe hemolysis, depending on the analyte"
+      ]
     },
     {
       "id": "p0003",
@@ -57,10 +111,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación",
+        "Contracción esplénica por estrés, excitación o ejercicio",
+        "Policitemia vera",
+        "Exceso de eritropoyetina por inflamación o neoplasia renal o hipoxia cardiopulmonar",
+        "Compresión vascular prolongada durante la extracción"
+      ],
+      "causesLow": [
+        "Anemia",
+        "Secuestro esplénico durante la anestesia",
+        "Sobrehidratación",
+        "Posible interferencia por exceso de EDTA o hemólisis intensa, según el parámetro"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 41",
+        "biopat.pdf · causesLow · p. 41"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration",
+        "Splenic contraction from stress, excitement or exercise",
+        "Polycythemia vera",
+        "Excess erythropoietin from renal inflammation, renal tumors or cardiopulmonary hypoxia",
+        "Prolonged vascular compression during sampling"
+      ],
+      "causesLowEN": [
+        "Anemia",
+        "Splenic sequestration during anesthesia",
+        "Overhydration",
+        "Possible interference from excess EDTA or severe hemolysis, depending on the analyte"
+      ]
     },
     {
       "id": "p0004",
@@ -77,10 +158,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación",
+        "Contracción esplénica por estrés, excitación o ejercicio",
+        "Policitemia vera",
+        "Exceso de eritropoyetina por inflamación o neoplasia renal o hipoxia cardiopulmonar",
+        "Compresión vascular prolongada durante la extracción"
+      ],
+      "causesLow": [
+        "Anemia",
+        "Secuestro esplénico durante la anestesia",
+        "Sobrehidratación",
+        "Posible interferencia por exceso de EDTA o hemólisis intensa, según el parámetro"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 41",
+        "biopat.pdf · causesLow · p. 41"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration",
+        "Splenic contraction from stress, excitement or exercise",
+        "Polycythemia vera",
+        "Excess erythropoietin from renal inflammation, renal tumors or cardiopulmonary hypoxia",
+        "Prolonged vascular compression during sampling"
+      ],
+      "causesLowEN": [
+        "Anemia",
+        "Splenic sequestration during anesthesia",
+        "Overhydration",
+        "Possible interference from excess EDTA or severe hemolysis, depending on the analyte"
+      ]
     },
     {
       "id": "p0005",
@@ -97,10 +205,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación",
+        "Contracción esplénica por estrés, excitación o ejercicio",
+        "Policitemia vera",
+        "Exceso de eritropoyetina por inflamación o neoplasia renal o hipoxia cardiopulmonar",
+        "Compresión vascular prolongada durante la extracción"
+      ],
+      "causesLow": [
+        "Anemia",
+        "Secuestro esplénico durante la anestesia",
+        "Sobrehidratación",
+        "Posible interferencia por exceso de EDTA o hemólisis intensa, según el parámetro"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 41",
+        "biopat.pdf · causesLow · p. 41"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration",
+        "Splenic contraction from stress, excitement or exercise",
+        "Polycythemia vera",
+        "Excess erythropoietin from renal inflammation, renal tumors or cardiopulmonary hypoxia",
+        "Prolonged vascular compression during sampling"
+      ],
+      "causesLowEN": [
+        "Anemia",
+        "Splenic sequestration during anesthesia",
+        "Overhydration",
+        "Possible interference from excess EDTA or severe hemolysis, depending on the analyte"
+      ]
     },
     {
       "id": "p0006",
@@ -117,10 +252,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación",
+        "Contracción esplénica por estrés, excitación o ejercicio",
+        "Policitemia vera",
+        "Exceso de eritropoyetina por inflamación o neoplasia renal o hipoxia cardiopulmonar",
+        "Compresión vascular prolongada durante la extracción"
+      ],
+      "causesLow": [
+        "Anemia",
+        "Secuestro esplénico durante la anestesia",
+        "Sobrehidratación",
+        "Posible interferencia por exceso de EDTA o hemólisis intensa, según el parámetro"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 41",
+        "biopat.pdf · causesLow · p. 41"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration",
+        "Splenic contraction from stress, excitement or exercise",
+        "Polycythemia vera",
+        "Excess erythropoietin from renal inflammation, renal tumors or cardiopulmonary hypoxia",
+        "Prolonged vascular compression during sampling"
+      ],
+      "causesLowEN": [
+        "Anemia",
+        "Splenic sequestration during anesthesia",
+        "Overhydration",
+        "Possible interference from excess EDTA or severe hemolysis, depending on the analyte"
+      ]
     },
     {
       "id": "p0007",
@@ -137,10 +299,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación",
+        "Contracción esplénica por estrés, excitación o ejercicio",
+        "Policitemia vera",
+        "Exceso de eritropoyetina por inflamación o neoplasia renal o hipoxia cardiopulmonar",
+        "Compresión vascular prolongada durante la extracción"
+      ],
+      "causesLow": [
+        "Anemia",
+        "Secuestro esplénico durante la anestesia",
+        "Sobrehidratación",
+        "Posible interferencia por exceso de EDTA o hemólisis intensa, según el parámetro"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 41",
+        "biopat.pdf · causesLow · p. 41"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration",
+        "Splenic contraction from stress, excitement or exercise",
+        "Polycythemia vera",
+        "Excess erythropoietin from renal inflammation, renal tumors or cardiopulmonary hypoxia",
+        "Prolonged vascular compression during sampling"
+      ],
+      "causesLowEN": [
+        "Anemia",
+        "Splenic sequestration during anesthesia",
+        "Overhydration",
+        "Possible interference from excess EDTA or severe hemolysis, depending on the analyte"
+      ]
     },
     {
       "id": "p0008",
@@ -157,10 +346,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación",
+        "Contracción esplénica por estrés, excitación o ejercicio",
+        "Policitemia vera",
+        "Exceso de eritropoyetina por inflamación o neoplasia renal o hipoxia cardiopulmonar",
+        "Compresión vascular prolongada durante la extracción"
+      ],
+      "causesLow": [
+        "Anemia",
+        "Secuestro esplénico durante la anestesia",
+        "Sobrehidratación",
+        "Posible interferencia por exceso de EDTA o hemólisis intensa, según el parámetro"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 41",
+        "biopat.pdf · causesLow · p. 41"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration",
+        "Splenic contraction from stress, excitement or exercise",
+        "Polycythemia vera",
+        "Excess erythropoietin from renal inflammation, renal tumors or cardiopulmonary hypoxia",
+        "Prolonged vascular compression during sampling"
+      ],
+      "causesLowEN": [
+        "Anemia",
+        "Splenic sequestration during anesthesia",
+        "Overhydration",
+        "Possible interference from excess EDTA or severe hemolysis, depending on the analyte"
+      ]
     },
     {
       "id": "p0009",
@@ -177,10 +393,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación",
+        "Contracción esplénica por estrés, excitación o ejercicio",
+        "Policitemia vera",
+        "Exceso de eritropoyetina por inflamación o neoplasia renal o hipoxia cardiopulmonar",
+        "Compresión vascular prolongada durante la extracción"
+      ],
+      "causesLow": [
+        "Anemia",
+        "Secuestro esplénico durante la anestesia",
+        "Sobrehidratación",
+        "Posible interferencia por exceso de EDTA o hemólisis intensa, según el parámetro"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 41",
+        "biopat.pdf · causesLow · p. 41"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration",
+        "Splenic contraction from stress, excitement or exercise",
+        "Polycythemia vera",
+        "Excess erythropoietin from renal inflammation, renal tumors or cardiopulmonary hypoxia",
+        "Prolonged vascular compression during sampling"
+      ],
+      "causesLowEN": [
+        "Anemia",
+        "Splenic sequestration during anesthesia",
+        "Overhydration",
+        "Possible interference from excess EDTA or severe hemolysis, depending on the analyte"
+      ]
     },
     {
       "id": "p0010",
@@ -197,10 +440,35 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Reticulocitosis en anemia regenerativa",
+        "Déficit de folato o B12",
+        "Muestra de más de 24 horas",
+        "Variación racial en caniches"
+      ],
+      "causesLow": [
+        "Déficit de hierro o vitamina B6",
+        "Derivación portosistémica",
+        "Esferocitosis",
+        "Variación racial en akita, shar pei o shiba inu"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 42",
+        "biopat.pdf · causesLow · p. 42"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Reticulocytosis in regenerative anemia",
+        "Folate or B12 deficiency",
+        "Sample older than 24 hours",
+        "Breed variation in poodles"
+      ],
+      "causesLowEN": [
+        "Iron or vitamin B6 deficiency",
+        "Portosystemic shunt",
+        "Spherocytosis",
+        "Breed variation in Akitas, Shar Peis or Shiba Inus"
+      ]
     },
     {
       "id": "p0011",
@@ -217,10 +485,33 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Reticulocitosis en anemia regenerativa",
+        "Déficit de folato o B12",
+        "Muestra de más de 24 horas",
+        "Mielodisplasia asociada a leucemia felina"
+      ],
+      "causesLow": [
+        "Déficit de hierro o vitamina B6",
+        "Derivación portosistémica",
+        "Esferocitosis"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 42",
+        "biopat.pdf · causesLow · p. 42"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Reticulocytosis in regenerative anemia",
+        "Folate or B12 deficiency",
+        "Sample older than 24 hours",
+        "Myelodysplasia associated with feline leukemia"
+      ],
+      "causesLowEN": [
+        "Iron or vitamin B6 deficiency",
+        "Portosystemic shunt",
+        "Spherocytosis"
+      ]
     },
     {
       "id": "p0012",
@@ -237,10 +528,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Posible elevación espuria por lipemia, hemólisis, esferocitos o cuerpos de Heinz"
+      ],
+      "causesLow": [
+        "Déficit de hierro o vitamina B6",
+        "Reticulocitosis en anemia regenerativa"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 42",
+        "biopat.pdf · causesLow · p. 42"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Possible spurious elevation from lipemia, hemolysis, spherocytes or Heinz bodies"
+      ],
+      "causesLowEN": [
+        "Iron or vitamin B6 deficiency",
+        "Reticulocytosis in regenerative anemia"
+      ]
     },
     {
       "id": "p0013",
@@ -257,10 +563,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Posible elevación espuria por lipemia, hemólisis, esferocitos o cuerpos de Heinz"
+      ],
+      "causesLow": [
+        "Déficit de hierro o vitamina B6",
+        "Reticulocitosis en anemia regenerativa"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 42",
+        "biopat.pdf · causesLow · p. 42"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Possible spurious elevation from lipemia, hemolysis, spherocytes or Heinz bodies"
+      ],
+      "causesLowEN": [
+        "Iron or vitamin B6 deficiency",
+        "Reticulocytosis in regenerative anemia"
+      ]
     },
     {
       "id": "p0014",
@@ -317,10 +638,17 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Anisocitosis en anemias muy regenerativas"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 42"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Anisocytosis in strongly regenerative anemias"
+      ]
     },
     {
       "id": "p0017",
@@ -337,10 +665,17 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Anisocitosis en anemias muy regenerativas"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 42"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Anisocytosis in strongly regenerative anemias"
+      ]
     },
     {
       "id": "p0018",
@@ -357,10 +692,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Regeneración plaquetaria tras sangrado",
+        "Enfermedad mieloproliferativa o mielofibrosis"
+      ],
+      "causesLow": [
+        "Posible asociación con trombocitopenia inmunomediada"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 14",
+        "biopat.pdf · causesLow · p. 14"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Platelet regeneration after bleeding",
+        "Myeloproliferative disease or myelofibrosis"
+      ],
+      "causesLowEN": [
+        "Possible association with immune-mediated thrombocytopenia"
+      ]
     },
     {
       "id": "p0019",
@@ -377,10 +727,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Regeneración plaquetaria tras sangrado",
+        "Enfermedad mieloproliferativa o mielofibrosis"
+      ],
+      "causesLow": [
+        "Posible asociación con trombocitopenia inmunomediada"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 14",
+        "biopat.pdf · causesLow · p. 14"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Platelet regeneration after bleeding",
+        "Myeloproliferative disease or myelofibrosis"
+      ],
+      "causesLowEN": [
+        "Possible association with immune-mediated thrombocytopenia"
+      ]
     },
     {
       "id": "p0020",
@@ -432,10 +797,17 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "0-0,3 (0-3%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Inflamación con desviación a la izquierda. Valorar el recuento absoluto y la relación entre neutrófilos maduros e inmaduros"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 43"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Inflammation with a left shift. Assess absolute counts and the ratio of mature to immature neutrophils"
+      ]
     },
     {
       "id": "p0023",
@@ -447,10 +819,17 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "0-0,3 (0-3%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Inflamación con desviación a la izquierda. Valorar el recuento absoluto y la relación entre neutrófilos maduros e inmaduros"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 43"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Inflammation with a left shift. Assess absolute counts and the ratio of mature to immature neutrophils"
+      ]
     },
     {
       "id": "p0024",
@@ -462,10 +841,35 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "3,0-11,5 (60-77%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Si hay neutrofilia absoluta: adrenalina por miedo, excitación o ejercicio",
+        "Efecto corticoide por medicación, Cushing, estrés, enfermedad o dolor",
+        "Inflamación, infección, trauma, necrosis, neoplasia o enfermedad inmunomediada",
+        "Leucemia granulocítica"
+      ],
+      "causesLow": [
+        "Si hay neutropenia absoluta: infección fulminante (sepsis, peritonitis, piometra o mastitis)",
+        "Secuestro por shock endotóxico, anafilaxia o anestesia",
+        "Supresión medular por inmunosupresores, antimicrobianos, estrógenos, infección o autoinmunidad",
+        "Infiltración medular por leucemia o metástasis, o mielodisplasia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 43",
+        "biopat.pdf · causesLow · p. 43"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "With absolute neutrophilia: adrenaline from fear, excitement or exercise",
+        "Steroid effect from medication, Cushing’s, stress, disease or pain",
+        "Inflammation, infection, trauma, necrosis, neoplasia or immune-mediated disease",
+        "Granulocytic leukemia"
+      ],
+      "causesLowEN": [
+        "With absolute neutropenia: overwhelming infection (sepsis, peritonitis, pyometra or mastitis)",
+        "Sequestration in endotoxic shock, anaphylaxis or anesthesia",
+        "Marrow suppression by immunosuppressants, antimicrobials, estrogens, infection or autoimmunity",
+        "Marrow infiltration by leukemia or metastases, or myelodysplasia"
+      ]
     },
     {
       "id": "p0025",
@@ -477,10 +881,35 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "2,5-12,5 (35-75%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Si hay neutrofilia absoluta: adrenalina por miedo, excitación o ejercicio",
+        "Efecto corticoide por medicación, Cushing, estrés, enfermedad o dolor",
+        "Inflamación, infección, trauma, necrosis, neoplasia o enfermedad inmunomediada",
+        "Leucemia granulocítica"
+      ],
+      "causesLow": [
+        "Si hay neutropenia absoluta: infección fulminante (sepsis, peritonitis, piometra o mastitis)",
+        "Secuestro por shock endotóxico, anafilaxia o anestesia",
+        "Supresión medular por inmunosupresores, antimicrobianos, estrógenos, infección o autoinmunidad",
+        "Infiltración medular por leucemia o metástasis, o mielodisplasia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 43",
+        "biopat.pdf · causesLow · p. 43"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "With absolute neutrophilia: adrenaline from fear, excitement or exercise",
+        "Steroid effect from medication, Cushing’s, stress, disease or pain",
+        "Inflammation, infection, trauma, necrosis, neoplasia or immune-mediated disease",
+        "Granulocytic leukemia"
+      ],
+      "causesLowEN": [
+        "With absolute neutropenia: overwhelming infection (sepsis, peritonitis, pyometra or mastitis)",
+        "Sequestration in endotoxic shock, anaphylaxis or anesthesia",
+        "Marrow suppression by immunosuppressants, antimicrobials, estrogens, infection or autoimmunity",
+        "Marrow infiltration by leukemia or metastases, or myelodysplasia"
+      ]
     },
     {
       "id": "p0026",
@@ -492,10 +921,25 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "0,1-1,25 (2-10%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Hipersensibilidad",
+        "Parásitos externos o internos",
+        "Granuloma eosinofílico, síndrome hipereosinofílico o inflamación digestiva eosinofílica",
+        "Estro o hipertiroidismo",
+        "Mastocitoma, linfoma, leucemia eosinofílica o fenómeno paraneoplásico"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 44"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hypersensitivity",
+        "External or internal parasites",
+        "Eosinophilic granuloma, hypereosinophilic syndrome or eosinophilic gastrointestinal inflammation",
+        "Estrus or hyperthyroidism",
+        "Mast cell tumor, lymphoma, eosinophilic leukemia or paraneoplastic syndrome"
+      ]
     },
     {
       "id": "p0027",
@@ -507,10 +951,27 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "0-1,5 (0-12%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Hipersensibilidad",
+        "Parásitos externos o internos",
+        "Granuloma eosinofílico, síndrome hipereosinofílico o inflamación digestiva eosinofílica",
+        "Estro o hipertiroidismo",
+        "Mastocitoma, linfoma, leucemia eosinofílica o fenómeno paraneoplásico",
+        "Asma felina"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 44"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hypersensitivity",
+        "External or internal parasites",
+        "Eosinophilic granuloma, hypereosinophilic syndrome or eosinophilic gastrointestinal inflammation",
+        "Estrus or hyperthyroidism",
+        "Mast cell tumor, lymphoma, eosinophilic leukemia or paraneoplastic syndrome",
+        "Feline asthma"
+      ]
     },
     {
       "id": "p0028",
@@ -552,10 +1013,35 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "1,0-4,8 (12-30%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Edad inferior a seis meses o respuesta adrenérgica al miedo, dolor, trauma o ejercicio",
+        "Estimulación antigénica persistente, autoinmunidad o vacunación reciente",
+        "Leucemia linfoide",
+        "Hipoadrenocorticismo"
+      ],
+      "causesLow": [
+        "Corticoides, Cushing, estrés crónico, enfermedad, dolor, trauma o neoplasia",
+        "Pérdida de linfa por linfangiectasia o quilotórax",
+        "Quimioterapia",
+        "Moquillo canino"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 43",
+        "biopat.pdf · causesLow · p. 43"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Age under six months or adrenergic response to fear, pain, trauma or exercise",
+        "Persistent antigen stimulation, autoimmunity or recent vaccination",
+        "Lymphoid leukemia",
+        "Hypoadrenocorticism"
+      ],
+      "causesLowEN": [
+        "Corticosteroids, Cushing’s, chronic stress, illness, pain, trauma or cancer",
+        "Lymph loss from lymphangiectasia or chylothorax",
+        "Chemotherapy",
+        "Canine distemper"
+      ]
     },
     {
       "id": "p0031",
@@ -567,10 +1053,35 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "1,5-7,0 (20-55%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Edad inferior a seis meses o respuesta adrenérgica al miedo, dolor, trauma o ejercicio",
+        "Estimulación antigénica persistente, autoinmunidad o vacunación reciente",
+        "Leucemia linfoide",
+        "Hipoadrenocorticismo"
+      ],
+      "causesLow": [
+        "Corticoides, Cushing, estrés crónico, enfermedad, dolor, trauma o neoplasia",
+        "Pérdida de linfa por linfangiectasia o quilotórax",
+        "Quimioterapia",
+        "FeLV, FIV o panleucopenia felina"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 43",
+        "biopat.pdf · causesLow · p. 43"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Age under six months or adrenergic response to fear, pain, trauma or exercise",
+        "Persistent antigen stimulation, autoimmunity or recent vaccination",
+        "Lymphoid leukemia",
+        "Hypoadrenocorticism"
+      ],
+      "causesLowEN": [
+        "Corticosteroids, Cushing’s, chronic stress, illness, pain, trauma or cancer",
+        "Lymph loss from lymphangiectasia or chylothorax",
+        "Chemotherapy",
+        "FeLV, FIV or feline panleukopenia"
+      ]
     },
     {
       "id": "p0032",
@@ -582,10 +1093,21 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "0,15-1,35 (3-10%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Infección o inflamación crónica, micosis, necrosis, quemaduras o supuración",
+        "Leucemia o mielodisplasia",
+        "Efecto corticoide"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 44"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Chronic infection or inflammation, fungal disease, necrosis, burns or suppuration",
+        "Leukemia or myelodysplasia",
+        "Corticosteroid effect"
+      ]
     },
     {
       "id": "p0033",
@@ -597,10 +1119,19 @@
       "context": "Leucocitos (x10^3/μl) / Diferenciales",
       "referenceText": "0-0,85 (0-4%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Infección o inflamación crónica, micosis, necrosis, quemaduras o supuración",
+        "Leucemia o mielodisplasia"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 44"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Chronic infection or inflammation, fungal disease, necrosis, burns or suppuration",
+        "Leukemia or myelodysplasia"
+      ]
     },
     {
       "id": "p0034",
@@ -617,10 +1148,45 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Respuesta a inflamación, infección, pérdida aguda de sangre o hemólisis",
+        "Ferropenia",
+        "Contracción esplénica o esplenectomía",
+        "Cushing",
+        "Corticoides, adrenalina o vincristina",
+        "Leucemia megacariocítica, mielosis eritrémica, mastocitoma, hemangiosarcoma o carcinoma escamoso"
+      ],
+      "causesLow": [
+        "Descartar agregados plaquetarios",
+        "Hipoplasia o aplasia medular por estrógenos, quimioterapia o infección",
+        "Infiltración medular por leucemia, mieloma o metástasis",
+        "Producción ineficaz por fármacos o déficit de hierro, folato o B12",
+        "Destrucción inmunitaria primaria o secundaria a infección, neoplasia o fármacos",
+        "Secuestro por enfermedad esplénica, endotoxemia, anafilaxia, barbitúricos o Addison",
+        "Consumo por CID, trombosis o hemorragia aguda grave"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 14",
+        "biopat.pdf · causesLow · p. 14"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Response to inflammation, infection, acute bleeding or hemolysis",
+        "Iron deficiency",
+        "Splenic contraction or splenectomy",
+        "Cushing’s syndrome",
+        "Corticosteroids, adrenaline or vincristine",
+        "Megakaryocytic leukemia, erythremic myelosis, mast cell tumor, hemangiosarcoma or squamous cell carcinoma"
+      ],
+      "causesLowEN": [
+        "Exclude platelet clumping",
+        "Marrow hypoplasia or aplasia due to estrogens, chemotherapy or infection",
+        "Marrow infiltration by leukemia, myeloma or metastases",
+        "Ineffective production from drugs or iron, folate or B12 deficiency",
+        "Primary immune destruction or secondary to infection, cancer or drugs",
+        "Sequestration in splenic disease, endotoxemia, anaphylaxis, barbiturate use or Addison’s",
+        "Consumption in DIC, thrombosis or severe acute bleeding"
+      ]
     },
     {
       "id": "p0035",
@@ -637,10 +1203,45 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Respuesta a inflamación, infección, pérdida aguda de sangre o hemólisis",
+        "Ferropenia",
+        "Contracción esplénica o esplenectomía",
+        "Cushing",
+        "Corticoides, adrenalina o vincristina",
+        "Leucemia megacariocítica, mielosis eritrémica, mastocitoma, hemangiosarcoma o carcinoma escamoso"
+      ],
+      "causesLow": [
+        "Descartar agregados plaquetarios",
+        "Hipoplasia o aplasia medular por estrógenos, quimioterapia o infección",
+        "Infiltración medular por leucemia, mieloma o metástasis",
+        "Producción ineficaz por fármacos o déficit de hierro, folato o B12",
+        "Destrucción inmunitaria primaria o secundaria a infección, neoplasia o fármacos",
+        "Secuestro por enfermedad esplénica, endotoxemia, anafilaxia, barbitúricos o Addison",
+        "Consumo por CID, trombosis o hemorragia aguda grave"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 14",
+        "biopat.pdf · causesLow · p. 14"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Response to inflammation, infection, acute bleeding or hemolysis",
+        "Iron deficiency",
+        "Splenic contraction or splenectomy",
+        "Cushing’s syndrome",
+        "Corticosteroids, adrenaline or vincristine",
+        "Megakaryocytic leukemia, erythremic myelosis, mast cell tumor, hemangiosarcoma or squamous cell carcinoma"
+      ],
+      "causesLowEN": [
+        "Exclude platelet clumping",
+        "Marrow hypoplasia or aplasia due to estrogens, chemotherapy or infection",
+        "Marrow infiltration by leukemia, myeloma or metastases",
+        "Ineffective production from drugs or iron, folate or B12 deficiency",
+        "Primary immune destruction or secondary to infection, cancer or drugs",
+        "Sequestration in splenic disease, endotoxemia, anaphylaxis, barbiturate use or Addison’s",
+        "Consumption in DIC, thrombosis or severe acute bleeding"
+      ]
     },
     {
       "id": "p0036",
@@ -657,10 +1258,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Regeneración plaquetaria tras sangrado",
+        "Enfermedad mieloproliferativa o mielofibrosis"
+      ],
+      "causesLow": [
+        "Posible asociación con trombocitopenia inmunomediada"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 14",
+        "biopat.pdf · causesLow · p. 14"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Platelet regeneration after bleeding",
+        "Myeloproliferative disease or myelofibrosis"
+      ],
+      "causesLowEN": [
+        "Possible association with immune-mediated thrombocytopenia"
+      ]
     },
     {
       "id": "p0037",
@@ -677,10 +1293,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Regeneración plaquetaria tras sangrado",
+        "Enfermedad mieloproliferativa o mielofibrosis"
+      ],
+      "causesLow": [
+        "Posible asociación con trombocitopenia inmunomediada"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 14",
+        "biopat.pdf · causesLow · p. 14"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Platelet regeneration after bleeding",
+        "Myeloproliferative disease or myelofibrosis"
+      ],
+      "causesLowEN": [
+        "Possible association with immune-mediated thrombocytopenia"
+      ]
     },
     {
       "id": "p0038",
@@ -757,10 +1388,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "En hiperadrenocorticismo confirmado, posible origen hipofisario"
+      ],
+      "causesLow": [
+        "En hiperadrenocorticismo confirmado, posible origen adrenal",
+        "Revisar conservación de la ACTH por su inestabilidad"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 48",
+        "biopat.pdf · causesLow · p. 48"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "In confirmed hyperadrenocorticism, possible pituitary origin"
+      ],
+      "causesLowEN": [
+        "In confirmed hyperadrenocorticism, possible adrenal origin",
+        "Check handling because ACTH is unstable"
+      ]
     },
     {
       "id": "p0043",
@@ -777,10 +1423,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "En hiperadrenocorticismo confirmado, posible origen hipofisario"
+      ],
+      "causesLow": [
+        "En hiperadrenocorticismo confirmado, posible origen adrenal",
+        "Revisar conservación de la ACTH por su inestabilidad"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 48",
+        "biopat.pdf · causesLow · p. 48"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "In confirmed hyperadrenocorticism, possible pituitary origin"
+      ],
+      "causesLowEN": [
+        "In confirmed hyperadrenocorticism, possible adrenal origin",
+        "Check handling because ACTH is unstable"
+      ]
     },
     {
       "id": "p0044",
@@ -1147,10 +1808,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Posible insulinoma si hay hipoglucemia simultánea, no valorable con insulina aislada"
+      ],
+      "causesLow": [
+        "Diabetes primaria canina"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 52",
+        "biopat.pdf · causesLow · p. 52"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Possible insulinoma with concurrent hypoglycemia, not assessable from insulin alone"
+      ],
+      "causesLowEN": [
+        "Primary canine diabetes"
+      ]
     },
     {
       "id": "p0067",
@@ -1167,10 +1841,17 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Posible insulinoma si hay hipoglucemia simultánea, no valorable con insulina aislada"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 52"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Possible insulinoma with concurrent hypoglycemia, not assessable from insulin alone"
+      ]
     },
     {
       "id": "p0068",
@@ -1182,10 +1863,23 @@
       "context": "",
       "referenceText": "-",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Interpretar con calcio y fósforo: hiperparatiroidismo primario o secundario renal"
+      ],
+      "causesLow": [
+        "Interpretar con calcio y fósforo: hipoparatiroidismo, exceso de vitamina D o hipercalcemia neoplásica asociada a PTHrP"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 53",
+        "biopat.pdf · causesLow · p. 53"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Interpret with calcium and phosphorus: primary or renal secondary hyperparathyroidism"
+      ],
+      "causesLowEN": [
+        "Interpret with calcium and phosphorus: hypoparathyroidism, vitamin D excess or PTHrP-associated hypercalcemia of malignancy"
+      ]
     },
     {
       "id": "p0069",
@@ -1202,10 +1896,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Interpretar con calcio y fósforo: hiperparatiroidismo primario o secundario renal"
+      ],
+      "causesLow": [
+        "Interpretar con calcio y fósforo: hipoparatiroidismo, exceso de vitamina D o hipercalcemia neoplásica asociada a PTHrP"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 53",
+        "biopat.pdf · causesLow · p. 53"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Interpret with calcium and phosphorus: primary or renal secondary hyperparathyroidism"
+      ],
+      "causesLowEN": [
+        "Interpret with calcium and phosphorus: hypoparathyroidism, vitamin D excess or PTHrP-associated hypercalcemia of malignancy"
+      ]
     },
     {
       "id": "p0070",
@@ -1238,9 +1945,16 @@
         "maxInclusive": true
       },
       "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesLow": [
+        "En animales con retraso del crecimiento e IGF-1 menor de 50 ng/ml, considerar enanismo hipofisario. Valorar peso y edad"
+      ],
+      "evidence": [
+        "biopat.pdf · causesLow · p. 55"
+      ],
+      "aliases": [],
+      "causesLowEN": [
+        "With growth retardation and IGF-1 below 50 ng/ml, consider pituitary dwarfism. Assess weight and age"
+      ]
     },
     {
       "id": "p0072",
@@ -1277,10 +1991,35 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hipertiroidismo",
+        "Variación diurna, edad inferior a tres meses, diestro o gestación",
+        "Estrógenos, progesterona, insulina o suplementación excesiva de tiroxina"
+      ],
+      "causesLow": [
+        "Hipotiroidismo primario o secundario",
+        "Enfermedad no tiroidea (Cushing, diabetes, obesidad, insuficiencia hepática, renal o cardiaca, lupus o bronconeumonía)",
+        "Anticonvulsivos, AINE, corticoides o anestesia",
+        "Ayuno prolongado, variación diurna o autoanticuerpos anti-T4",
+        "Edad superior a siete años, raza galgo, demodicosis o moquillo"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 56",
+        "biopat.pdf · causesLow · p. 56"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hyperthyroidism",
+        "Diurnal variation, age under three months, diestrus or pregnancy",
+        "Estrogens, progesterone, insulin or excessive thyroxine supplementation"
+      ],
+      "causesLowEN": [
+        "Primary or secondary hypothyroidism",
+        "Nonthyroidal illness (Cushing’s, diabetes, obesity, liver, kidney or heart failure, lupus or bronchopneumonia)",
+        "Anticonvulsants, NSAIDs, corticosteroids or anesthesia",
+        "Prolonged fasting, diurnal variation or T4 autoantibodies",
+        "Age over seven years, greyhound breed, demodicosis or distemper"
+      ]
     },
     {
       "id": "p0074",
@@ -1297,10 +2036,35 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hipertiroidismo",
+        "Variación diurna, edad inferior a tres meses, diestro o gestación",
+        "Estrógenos, progesterona, insulina o suplementación excesiva de tiroxina"
+      ],
+      "causesLow": [
+        "Hipotiroidismo primario o secundario",
+        "Enfermedad no tiroidea (Cushing, diabetes, obesidad, insuficiencia hepática, renal o cardiaca, lupus o bronconeumonía)",
+        "Anticonvulsivos, AINE, corticoides o anestesia",
+        "Ayuno prolongado, variación diurna o autoanticuerpos anti-T4",
+        "Tratamiento del hipertiroidismo felino"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 56",
+        "biopat.pdf · causesLow · p. 56"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hyperthyroidism",
+        "Diurnal variation, age under three months, diestrus or pregnancy",
+        "Estrogens, progesterone, insulin or excessive thyroxine supplementation"
+      ],
+      "causesLowEN": [
+        "Primary or secondary hypothyroidism",
+        "Nonthyroidal illness (Cushing’s, diabetes, obesity, liver, kidney or heart failure, lupus or bronchopneumonia)",
+        "Anticonvulsants, NSAIDs, corticosteroids or anesthesia",
+        "Prolonged fasting, diurnal variation or T4 autoantibodies",
+        "Treatment of feline hyperthyroidism"
+      ]
     },
     {
       "id": "p0075",
@@ -1357,10 +2121,17 @@
         "minInclusive": false,
         "maxInclusive": false
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Hipotiroidismo primario si también hay T4 baja"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 57"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Primary hypothyroidism if T4 is also low"
+      ]
     },
     {
       "id": "p0078",
@@ -1477,10 +2248,27 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Insuficiencia pancreática exocrina",
+        "Sobrecrecimiento bacteriano en intestino delgado"
+      ],
+      "causesLow": [
+        "Lesión grave de la mucosa intestinal",
+        "Anticonvulsivos, sulfonamidas o antineoplásicos"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 24",
+        "biopat.pdf · causesLow · p. 24"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Exocrine pancreatic insufficiency",
+        "Small intestinal bacterial overgrowth"
+      ],
+      "causesLowEN": [
+        "Severe intestinal mucosal disease",
+        "Anticonvulsants, sulfonamides or antineoplastic drugs"
+      ]
     },
     {
       "id": "p0085",
@@ -1497,10 +2285,27 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Insuficiencia pancreática exocrina",
+        "Sobrecrecimiento bacteriano en intestino delgado"
+      ],
+      "causesLow": [
+        "Lesión grave de la mucosa intestinal",
+        "Anticonvulsivos, sulfonamidas o antineoplásicos"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 24",
+        "biopat.pdf · causesLow · p. 24"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Exocrine pancreatic insufficiency",
+        "Small intestinal bacterial overgrowth"
+      ],
+      "causesLowEN": [
+        "Severe intestinal mucosal disease",
+        "Anticonvulsants, sulfonamides or antineoplastic drugs"
+      ]
     },
     {
       "id": "p0086",
@@ -1517,10 +2322,27 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Suplementación vitamínica o tratamiento antimicrobiano"
+      ],
+      "causesLow": [
+        "Insuficiencia pancreática exocrina",
+        "Sobrecrecimiento bacteriano en intestino delgado",
+        "Atrofia de vellosidades intestinales"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 24",
+        "biopat.pdf · causesLow · p. 24"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Vitamin supplementation or antimicrobial therapy"
+      ],
+      "causesLowEN": [
+        "Exocrine pancreatic insufficiency",
+        "Small intestinal bacterial overgrowth",
+        "Intestinal villous atrophy"
+      ]
     },
     {
       "id": "p0087",
@@ -1537,10 +2359,27 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Suplementación vitamínica o tratamiento antimicrobiano"
+      ],
+      "causesLow": [
+        "Insuficiencia pancreática exocrina",
+        "Sobrecrecimiento bacteriano en intestino delgado",
+        "Atrofia de vellosidades intestinales"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 24",
+        "biopat.pdf · causesLow · p. 24"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Vitamin supplementation or antimicrobial therapy"
+      ],
+      "causesLowEN": [
+        "Exocrine pancreatic insufficiency",
+        "Small intestinal bacterial overgrowth",
+        "Intestinal villous atrophy"
+      ]
     },
     {
       "id": "p0088",
@@ -1552,10 +2391,33 @@
       "context": "",
       "referenceText": "2,8-4,1 (57-72%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación"
+      ],
+      "causesLow": [
+        "Malabsorción, maldigestión por insuficiencia pancreática o malnutrición dietética o parasitaria",
+        "Hepatopatía crónica avanzada",
+        "Pérdidas renales, intestinales, hemorrágicas o cutáneas exudativas",
+        "Hipergammaglobulinemia",
+        "Secuestro por derrames o vasculopatía",
+        "Edad juvenil"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 3",
+        "biopat.pdf · causesLow · p. 3"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration"
+      ],
+      "causesLowEN": [
+        "Malabsorption, pancreatic maldigestion or dietary or parasitic malnutrition",
+        "Advanced chronic liver disease",
+        "Renal, intestinal, hemorrhagic or exudative skin losses",
+        "Hypergammaglobulinemia",
+        "Sequestration in effusions or vascular disease",
+        "Young age"
+      ]
     },
     {
       "id": "p0089",
@@ -1567,10 +2429,31 @@
       "context": "",
       "referenceText": "2,7-4,6 (44-65%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación"
+      ],
+      "causesLow": [
+        "Malabsorción, maldigestión por insuficiencia pancreática o malnutrición dietética o parasitaria",
+        "Hepatopatía crónica avanzada",
+        "Pérdidas renales, intestinales, hemorrágicas o cutáneas exudativas",
+        "Hipergammaglobulinemia",
+        "Secuestro por derrames o vasculopatía"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 3",
+        "biopat.pdf · causesLow · p. 3"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration"
+      ],
+      "causesLowEN": [
+        "Malabsorption, pancreatic maldigestion or dietary or parasitic malnutrition",
+        "Advanced chronic liver disease",
+        "Renal, intestinal, hemorrhagic or exudative skin losses",
+        "Hypergammaglobulinemia",
+        "Sequestration in effusions or vascular disease"
+      ]
     },
     {
       "id": "p0090",
@@ -1582,10 +2465,31 @@
       "context": "",
       "referenceText": "0,2-0,5 (1,1-6,3%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Inflamación aguda",
+        "Síndrome nefrótico",
+        "Glucocorticoides",
+        "Lipemia"
+      ],
+      "causesLow": [
+        "Hemólisis intravascular",
+        "Insuficiencia hepática"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 17",
+        "biopat.pdf · causesLow · p. 17"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute inflammation",
+        "Nephrotic syndrome",
+        "Glucocorticoids",
+        "Lipemia"
+      ],
+      "causesLowEN": [
+        "Intravascular hemolysis",
+        "Liver failure"
+      ]
     },
     {
       "id": "p0091",
@@ -1597,10 +2501,31 @@
       "context": "",
       "referenceText": "0,3-1,1 (1,2-17,6%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Inflamación aguda",
+        "Síndrome nefrótico",
+        "Glucocorticoides",
+        "Lipemia"
+      ],
+      "causesLow": [
+        "Hemólisis intravascular",
+        "Insuficiencia hepática"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 17",
+        "biopat.pdf · causesLow · p. 17"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute inflammation",
+        "Nephrotic syndrome",
+        "Glucocorticoids",
+        "Lipemia"
+      ],
+      "causesLowEN": [
+        "Intravascular hemolysis",
+        "Liver failure"
+      ]
     },
     {
       "id": "p0092",
@@ -1612,10 +2537,21 @@
       "context": "",
       "referenceText": "1,3-2,7 (9,3-34,5%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Aumento de inmunoglobulinas con puente beta-gamma",
+        "Hemólisis o uso de plasma en vez de suero",
+        "Anemia ferropénica"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 18"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Increased immunoglobulins with beta-gamma bridging",
+        "Hemolysis or use of plasma instead of serum",
+        "Iron deficiency anemia"
+      ]
     },
     {
       "id": "p0093",
@@ -1627,10 +2563,19 @@
       "context": "",
       "referenceText": "0,5-1,2 (2,6-15,1%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Patrón policlonal: inflamación o infección crónica (leishmaniosis, ehrlichiosis, filariosis, piometra, pioderma o micosis), lupus, citopenias inmunomediadas o artritis reumatoide",
+        "Patrón monoclonal: neoplasia plasmocitaria, linfoma B, leucemia linfocítica B o macroglobulinemia. También infecciones, inmunopatías o hepatitis crónica"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 18"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Polyclonal pattern: chronic inflammation or infection (leishmaniasis, ehrlichiosis, heartworm, pyometra, pyoderma or mycosis), lupus, immune cytopenias or rheumatoid arthritis",
+        "Monoclonal pattern: plasma cell tumor, B-cell lymphoma, B-cell lymphocytic leukemia or macroglobulinemia. Also infections, immune disorders or chronic hepatitis"
+      ]
     },
     {
       "id": "p0094",
@@ -1647,10 +2592,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hipoglobulinemia neonatal o por inmunodeficiencia"
+      ],
+      "causesLow": [
+        "Hipoalbuminemia",
+        "Hiperglobulinemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 9",
+        "biopat.pdf · causesLow · p. 9"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Neonatal or immunodeficiency-related hypoglobulinemia"
+      ],
+      "causesLowEN": [
+        "Hypoalbuminemia",
+        "Hyperglobulinemia"
+      ]
     },
     {
       "id": "p0095",
@@ -1662,10 +2622,33 @@
       "context": "",
       "referenceText": "2,1-4,0 (44-56%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación"
+      ],
+      "causesLow": [
+        "Malabsorción, maldigestión por insuficiencia pancreática o malnutrición dietética o parasitaria",
+        "Hepatopatía crónica avanzada",
+        "Pérdidas renales, intestinales, hemorrágicas o cutáneas exudativas",
+        "Hipergammaglobulinemia",
+        "Secuestro por derrames o vasculopatía",
+        "Edad juvenil"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 3",
+        "biopat.pdf · causesLow · p. 3"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration"
+      ],
+      "causesLowEN": [
+        "Malabsorption, pancreatic maldigestion or dietary or parasitic malnutrition",
+        "Advanced chronic liver disease",
+        "Renal, intestinal, hemorrhagic or exudative skin losses",
+        "Hypergammaglobulinemia",
+        "Sequestration in effusions or vascular disease",
+        "Young age"
+      ]
     },
     {
       "id": "p0096",
@@ -1677,10 +2660,31 @@
       "context": "",
       "referenceText": "0,20-1,1 (7,8-16,5%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Inflamación aguda",
+        "Síndrome nefrótico",
+        "Glucocorticoides",
+        "Lipemia"
+      ],
+      "causesLow": [
+        "Hemólisis intravascular",
+        "Insuficiencia hepática"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 17",
+        "biopat.pdf · causesLow · p. 17"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute inflammation",
+        "Nephrotic syndrome",
+        "Glucocorticoids",
+        "Lipemia"
+      ],
+      "causesLowEN": [
+        "Intravascular hemolysis",
+        "Liver failure"
+      ]
     },
     {
       "id": "p0097",
@@ -1692,10 +2696,31 @@
       "context": "",
       "referenceText": "0,4-0,9 (6,3-18,6%)",
       "limits": null,
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Inflamación aguda",
+        "Síndrome nefrótico",
+        "Glucocorticoides",
+        "Lipemia"
+      ],
+      "causesLow": [
+        "Hemólisis intravascular",
+        "Insuficiencia hepática"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 17",
+        "biopat.pdf · causesLow · p. 17"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute inflammation",
+        "Nephrotic syndrome",
+        "Glucocorticoids",
+        "Lipemia"
+      ],
+      "causesLowEN": [
+        "Intravascular hemolysis",
+        "Liver failure"
+      ]
     },
     {
       "id": "p0098",
@@ -1707,10 +2732,21 @@
       "context": "",
       "referenceText": "0,9-1,9 (8,4-28,6%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Aumento de inmunoglobulinas con puente beta-gamma",
+        "Hemólisis o uso de plasma en vez de suero",
+        "Anemia ferropénica"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 18"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Increased immunoglobulins with beta-gamma bridging",
+        "Hemolysis or use of plasma instead of serum",
+        "Iron deficiency anemia"
+      ]
     },
     {
       "id": "p0099",
@@ -1722,10 +2758,19 @@
       "context": "",
       "referenceText": "1,3-2,2 (7,5-15,1%)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Patrón policlonal: inflamación o infección crónica (leishmaniosis, ehrlichiosis, filariosis, piometra, pioderma o micosis), lupus, citopenias inmunomediadas o artritis reumatoide",
+        "Patrón monoclonal: neoplasia plasmocitaria, linfoma B, leucemia linfocítica B o macroglobulinemia. También infecciones, inmunopatías o hepatitis crónica"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 18"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Polyclonal pattern: chronic inflammation or infection (leishmaniasis, ehrlichiosis, heartworm, pyometra, pyoderma or mycosis), lupus, immune cytopenias or rheumatoid arthritis",
+        "Monoclonal pattern: plasma cell tumor, B-cell lymphoma, B-cell lymphocytic leukemia or macroglobulinemia. Also infections, immune disorders or chronic hepatitis"
+      ]
     },
     {
       "id": "p0100",
@@ -1742,10 +2787,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hipoglobulinemia neonatal o por inmunodeficiencia"
+      ],
+      "causesLow": [
+        "Hipoalbuminemia",
+        "Hiperglobulinemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 9",
+        "biopat.pdf · causesLow · p. 9"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Neonatal or immunodeficiency-related hypoglobulinemia"
+      ],
+      "causesLowEN": [
+        "Hypoalbuminemia",
+        "Hyperglobulinemia"
+      ]
     },
     {
       "id": "p0101",
@@ -1757,10 +2817,19 @@
       "context": "",
       "referenceText": "45-117 (ayuno 6h)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Derivación portosistémica",
+        "Insuficiencia hepática terminal"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 58"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Portosystemic shunt",
+        "End-stage liver failure"
+      ]
     },
     {
       "id": "p0102",
@@ -1772,10 +2841,19 @@
       "context": "",
       "referenceText": "30-100 (ayuno 6h)",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Derivación portosistémica",
+        "Insuficiencia hepática terminal"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 58"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Portosystemic shunt",
+        "End-stage liver failure"
+      ]
     },
     {
       "id": "p0103",
@@ -1792,10 +2870,47 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Crecimiento",
+        "Hipercalcemia paraneoplásica (linfoma, enfermedad mieloproliferativa o tumor sólido)",
+        "Hiperparatiroidismo primario",
+        "Enfermedad renal infrecuente u osteopatía (osteomielitis, osteoporosis)",
+        "Addison o hipotermia aguda",
+        "Exceso de vitamina D por colecalciferol, plantas o tratamiento"
+      ],
+      "causesLow": [
+        "Hipoparatiroidismo o hiperparatiroidismo secundario renal",
+        "Nefropatía aguda o crónica, incluida intoxicación por etilenglicol",
+        "Pancreatitis necrotizante",
+        "Eclampsia gestacional o de lactación",
+        "Malabsorción, déficit de calcio o vitamina D o exceso de fósforo",
+        "Exceso de calcitonina por tumor tiroideo de células C",
+        "Trauma de tejidos blandos",
+        "Fosfatos por enema o vía intravenosa"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 58-59",
+        "biopat.pdf · causesLow · p. 58-59"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Growth",
+        "Paraneoplastic hypercalcemia (lymphoma, myeloproliferative disease or solid tumor)",
+        "Primary hyperparathyroidism",
+        "Uncommon renal cause or bone disease (osteomyelitis, osteoporosis)",
+        "Addison’s or acute hypothermia",
+        "Vitamin D excess from cholecalciferol, plants or treatment"
+      ],
+      "causesLowEN": [
+        "Hypoparathyroidism or renal secondary hyperparathyroidism",
+        "Acute or chronic kidney disease including ethylene glycol toxicity",
+        "Necrotizing pancreatitis",
+        "Gestational or lactational eclampsia",
+        "Malabsorption, calcium or vitamin D deficiency or excess phosphorus",
+        "Excess calcitonin from a thyroid C-cell tumor",
+        "Soft tissue trauma",
+        "Phosphate enemas or intravenous phosphate"
+      ]
     },
     {
       "id": "p0104",
@@ -1812,10 +2927,47 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Crecimiento",
+        "Hipercalcemia paraneoplásica (linfoma, enfermedad mieloproliferativa o tumor sólido)",
+        "Hiperparatiroidismo primario",
+        "Enfermedad renal infrecuente u osteopatía (osteomielitis, osteoporosis)",
+        "Addison o hipotermia aguda",
+        "Exceso de vitamina D por colecalciferol, plantas o tratamiento"
+      ],
+      "causesLow": [
+        "Hipoparatiroidismo o hiperparatiroidismo secundario renal",
+        "Nefropatía aguda o crónica, incluida intoxicación por etilenglicol",
+        "Pancreatitis necrotizante",
+        "Eclampsia gestacional o de lactación",
+        "Malabsorción, déficit de calcio o vitamina D o exceso de fósforo",
+        "Exceso de calcitonina por tumor tiroideo de células C",
+        "Trauma de tejidos blandos",
+        "Fosfatos por enema o vía intravenosa"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 58-59",
+        "biopat.pdf · causesLow · p. 58-59"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Growth",
+        "Paraneoplastic hypercalcemia (lymphoma, myeloproliferative disease or solid tumor)",
+        "Primary hyperparathyroidism",
+        "Uncommon renal cause or bone disease (osteomyelitis, osteoporosis)",
+        "Addison’s or acute hypothermia",
+        "Vitamin D excess from cholecalciferol, plants or treatment"
+      ],
+      "causesLowEN": [
+        "Hypoparathyroidism or renal secondary hyperparathyroidism",
+        "Acute or chronic kidney disease including ethylene glycol toxicity",
+        "Necrotizing pancreatitis",
+        "Gestational or lactational eclampsia",
+        "Malabsorption, calcium or vitamin D deficiency or excess phosphorus",
+        "Excess calcitonin from a thyroid C-cell tumor",
+        "Soft tissue trauma",
+        "Phosphate enemas or intravenous phosphate"
+      ]
     },
     {
       "id": "p0105",
@@ -1832,10 +2984,53 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Crecimiento",
+        "Hipercalcemia paraneoplásica (linfoma, enfermedad mieloproliferativa o tumor sólido)",
+        "Hiperparatiroidismo primario",
+        "Enfermedad renal infrecuente u osteopatía (osteomielitis, osteoporosis)",
+        "Addison o hipotermia aguda",
+        "Exceso de vitamina D por colecalciferol, plantas o tratamiento",
+        "Hiperalbuminemia"
+      ],
+      "causesLow": [
+        "Hipoparatiroidismo o hiperparatiroidismo secundario renal",
+        "Nefropatía aguda o crónica, incluida intoxicación por etilenglicol",
+        "Pancreatitis necrotizante",
+        "Eclampsia gestacional o de lactación",
+        "Malabsorción, déficit de calcio o vitamina D o exceso de fósforo",
+        "Exceso de calcitonina por tumor tiroideo de células C",
+        "Trauma de tejidos blandos",
+        "Fosfatos por enema o vía intravenosa",
+        "Hipoalbuminemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 58-59",
+        "biopat.pdf · causesHigh · p. 58",
+        "biopat.pdf · causesLow · p. 58-59",
+        "biopat.pdf · causesLow · p. 58"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Growth",
+        "Paraneoplastic hypercalcemia (lymphoma, myeloproliferative disease or solid tumor)",
+        "Primary hyperparathyroidism",
+        "Uncommon renal cause or bone disease (osteomyelitis, osteoporosis)",
+        "Addison’s or acute hypothermia",
+        "Vitamin D excess from cholecalciferol, plants or treatment",
+        "Hyperalbuminemia"
+      ],
+      "causesLowEN": [
+        "Hypoparathyroidism or renal secondary hyperparathyroidism",
+        "Acute or chronic kidney disease including ethylene glycol toxicity",
+        "Necrotizing pancreatitis",
+        "Gestational or lactational eclampsia",
+        "Malabsorption, calcium or vitamin D deficiency or excess phosphorus",
+        "Excess calcitonin from a thyroid C-cell tumor",
+        "Soft tissue trauma",
+        "Phosphate enemas or intravenous phosphate",
+        "Hypoalbuminemia"
+      ]
     },
     {
       "id": "p0106",
@@ -1852,10 +3047,53 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Crecimiento",
+        "Hipercalcemia paraneoplásica (linfoma, enfermedad mieloproliferativa o tumor sólido)",
+        "Hiperparatiroidismo primario",
+        "Enfermedad renal infrecuente u osteopatía (osteomielitis, osteoporosis)",
+        "Addison o hipotermia aguda",
+        "Exceso de vitamina D por colecalciferol, plantas o tratamiento",
+        "Hiperalbuminemia"
+      ],
+      "causesLow": [
+        "Hipoparatiroidismo o hiperparatiroidismo secundario renal",
+        "Nefropatía aguda o crónica, incluida intoxicación por etilenglicol",
+        "Pancreatitis necrotizante",
+        "Eclampsia gestacional o de lactación",
+        "Malabsorción, déficit de calcio o vitamina D o exceso de fósforo",
+        "Exceso de calcitonina por tumor tiroideo de células C",
+        "Trauma de tejidos blandos",
+        "Fosfatos por enema o vía intravenosa",
+        "Hipoalbuminemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 58-59",
+        "biopat.pdf · causesHigh · p. 58",
+        "biopat.pdf · causesLow · p. 58-59",
+        "biopat.pdf · causesLow · p. 58"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Growth",
+        "Paraneoplastic hypercalcemia (lymphoma, myeloproliferative disease or solid tumor)",
+        "Primary hyperparathyroidism",
+        "Uncommon renal cause or bone disease (osteomyelitis, osteoporosis)",
+        "Addison’s or acute hypothermia",
+        "Vitamin D excess from cholecalciferol, plants or treatment",
+        "Hyperalbuminemia"
+      ],
+      "causesLowEN": [
+        "Hypoparathyroidism or renal secondary hyperparathyroidism",
+        "Acute or chronic kidney disease including ethylene glycol toxicity",
+        "Necrotizing pancreatitis",
+        "Gestational or lactational eclampsia",
+        "Malabsorption, calcium or vitamin D deficiency or excess phosphorus",
+        "Excess calcitonin from a thyroid C-cell tumor",
+        "Soft tissue trauma",
+        "Phosphate enemas or intravenous phosphate",
+        "Hypoalbuminemia"
+      ]
     },
     {
       "id": "p0107",
@@ -1872,10 +3110,29 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación o acidosis hiperclorémica",
+        "Acetazolamida, cloruro amónico o andrógenos"
+      ],
+      "causesLow": [
+        "Vómitos o Addison",
+        "Interferencia por lipemia, hiperproteinemia o hemólisis",
+        "Tiazidas, bicarbonato, furosemida o laxantes"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 59",
+        "biopat.pdf · causesLow · p. 59"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration or hyperchloremic acidosis",
+        "Acetazolamide, ammonium chloride or androgens"
+      ],
+      "causesLowEN": [
+        "Vomiting or Addison’s",
+        "Interference from lipemia, hyperproteinemia or hemolysis",
+        "Thiazides, bicarbonate, furosemide or laxatives"
+      ]
     },
     {
       "id": "p0108",
@@ -1892,10 +3149,29 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación o acidosis hiperclorémica",
+        "Acetazolamida, cloruro amónico o andrógenos"
+      ],
+      "causesLow": [
+        "Vómitos o Addison",
+        "Interferencia por lipemia, hiperproteinemia o hemólisis",
+        "Tiazidas, bicarbonato, furosemida o laxantes"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 59",
+        "biopat.pdf · causesLow · p. 59"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration or hyperchloremic acidosis",
+        "Acetazolamide, ammonium chloride or androgens"
+      ],
+      "causesLowEN": [
+        "Vomiting or Addison’s",
+        "Interference from lipemia, hyperproteinemia or hemolysis",
+        "Thiazides, bicarbonate, furosemide or laxatives"
+      ]
     },
     {
       "id": "p0109",
@@ -1912,10 +3188,47 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Crecimiento",
+        "Filtración glomerular reducida por causas prerrenales, renales o posrenales",
+        "Hipoparatiroidismo primario o hiperparatiroidismo nutricional secundario",
+        "Exceso de vitamina D",
+        "Hemólisis de la muestra",
+        "Enemas de fosfato, anabolizantes o furosemida",
+        "Trauma de tejidos blandos o tumor óseo"
+      ],
+      "causesLow": [
+        "Hiperparatiroidismo primario, hipercalcemia tumoral o cetoacidosis diabética",
+        "Déficit dietético o de vitamina D, malabsorción, raquitismo u osteomalacia",
+        "Pérdidas tubulares renales",
+        "Hipotermia aguda",
+        "Anabolizantes, anestésicos, anticonvulsivos, insulina o salicilatos",
+        "Alcalosis respiratoria por hiperventilación",
+        "Anemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 59",
+        "biopat.pdf · causesLow · p. 60"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Growth",
+        "Reduced filtration from prerenal, renal or postrenal causes",
+        "Primary hypoparathyroidism or nutritional secondary hyperparathyroidism",
+        "Vitamin D excess",
+        "Sample hemolysis",
+        "Phosphate enemas, anabolic agents or furosemide",
+        "Soft tissue trauma or bone tumor"
+      ],
+      "causesLowEN": [
+        "Primary hyperparathyroidism, malignant hypercalcemia or diabetic ketoacidosis",
+        "Dietary or vitamin D deficiency, malabsorption, rickets or osteomalacia",
+        "Renal tubular losses",
+        "Acute hypothermia",
+        "Anabolics, anesthetics, anticonvulsants, insulin or salicylates",
+        "Respiratory alkalosis from hyperventilation",
+        "Anemia"
+      ]
     },
     {
       "id": "p0110",
@@ -1932,10 +3245,47 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Crecimiento",
+        "Filtración glomerular reducida por causas prerrenales, renales o posrenales",
+        "Hipoparatiroidismo primario o hiperparatiroidismo nutricional secundario",
+        "Exceso de vitamina D",
+        "Hemólisis de la muestra",
+        "Enemas de fosfato, anabolizantes o furosemida",
+        "Trauma de tejidos blandos o tumor óseo"
+      ],
+      "causesLow": [
+        "Hiperparatiroidismo primario, hipercalcemia tumoral o cetoacidosis diabética",
+        "Déficit dietético o de vitamina D, malabsorción, raquitismo u osteomalacia",
+        "Pérdidas tubulares renales",
+        "Hipotermia aguda",
+        "Anabolizantes, anestésicos, anticonvulsivos, insulina o salicilatos",
+        "Alcalosis respiratoria por hiperventilación",
+        "Anemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 59",
+        "biopat.pdf · causesLow · p. 60"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Growth",
+        "Reduced filtration from prerenal, renal or postrenal causes",
+        "Primary hypoparathyroidism or nutritional secondary hyperparathyroidism",
+        "Vitamin D excess",
+        "Sample hemolysis",
+        "Phosphate enemas, anabolic agents or furosemide",
+        "Soft tissue trauma or bone tumor"
+      ],
+      "causesLowEN": [
+        "Primary hyperparathyroidism, malignant hypercalcemia or diabetic ketoacidosis",
+        "Dietary or vitamin D deficiency, malabsorption, rickets or osteomalacia",
+        "Renal tubular losses",
+        "Acute hypothermia",
+        "Anabolics, anesthetics, anticonvulsants, insulin or salicylates",
+        "Respiratory alkalosis from hyperventilation",
+        "Anemia"
+      ]
     },
     {
       "id": "p0111",
@@ -1952,10 +3302,49 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Crecimiento",
+        "Filtración glomerular reducida por causas prerrenales, renales o posrenales",
+        "Hipoparatiroidismo primario o hiperparatiroidismo nutricional secundario",
+        "Exceso de vitamina D",
+        "Hemólisis de la muestra",
+        "Enemas de fosfato, anabolizantes o furosemida",
+        "Trauma de tejidos blandos o tumor óseo",
+        "Hipertiroidismo felino"
+      ],
+      "causesLow": [
+        "Hiperparatiroidismo primario, hipercalcemia tumoral o cetoacidosis diabética",
+        "Déficit dietético o de vitamina D, malabsorción, raquitismo u osteomalacia",
+        "Pérdidas tubulares renales",
+        "Hipotermia aguda",
+        "Anabolizantes, anestésicos, anticonvulsivos, insulina o salicilatos",
+        "Alcalosis respiratoria por hiperventilación",
+        "Anemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 59",
+        "biopat.pdf · causesLow · p. 60"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Growth",
+        "Reduced filtration from prerenal, renal or postrenal causes",
+        "Primary hypoparathyroidism or nutritional secondary hyperparathyroidism",
+        "Vitamin D excess",
+        "Sample hemolysis",
+        "Phosphate enemas, anabolic agents or furosemide",
+        "Soft tissue trauma or bone tumor",
+        "Feline hyperthyroidism"
+      ],
+      "causesLowEN": [
+        "Primary hyperparathyroidism, malignant hypercalcemia or diabetic ketoacidosis",
+        "Dietary or vitamin D deficiency, malabsorption, rickets or osteomalacia",
+        "Renal tubular losses",
+        "Acute hypothermia",
+        "Anabolics, anesthetics, anticonvulsants, insulin or salicylates",
+        "Respiratory alkalosis from hyperventilation",
+        "Anemia"
+      ]
     },
     {
       "id": "p0112",
@@ -1972,10 +3361,49 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Crecimiento",
+        "Filtración glomerular reducida por causas prerrenales, renales o posrenales",
+        "Hipoparatiroidismo primario o hiperparatiroidismo nutricional secundario",
+        "Exceso de vitamina D",
+        "Hemólisis de la muestra",
+        "Enemas de fosfato, anabolizantes o furosemida",
+        "Trauma de tejidos blandos o tumor óseo",
+        "Hipertiroidismo felino"
+      ],
+      "causesLow": [
+        "Hiperparatiroidismo primario, hipercalcemia tumoral o cetoacidosis diabética",
+        "Déficit dietético o de vitamina D, malabsorción, raquitismo u osteomalacia",
+        "Pérdidas tubulares renales",
+        "Hipotermia aguda",
+        "Anabolizantes, anestésicos, anticonvulsivos, insulina o salicilatos",
+        "Alcalosis respiratoria por hiperventilación",
+        "Anemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 59",
+        "biopat.pdf · causesLow · p. 60"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Growth",
+        "Reduced filtration from prerenal, renal or postrenal causes",
+        "Primary hypoparathyroidism or nutritional secondary hyperparathyroidism",
+        "Vitamin D excess",
+        "Sample hemolysis",
+        "Phosphate enemas, anabolic agents or furosemide",
+        "Soft tissue trauma or bone tumor",
+        "Feline hyperthyroidism"
+      ],
+      "causesLowEN": [
+        "Primary hyperparathyroidism, malignant hypercalcemia or diabetic ketoacidosis",
+        "Dietary or vitamin D deficiency, malabsorption, rickets or osteomalacia",
+        "Renal tubular losses",
+        "Acute hypothermia",
+        "Anabolics, anesthetics, anticonvulsants, insulin or salicylates",
+        "Respiratory alkalosis from hyperventilation",
+        "Anemia"
+      ]
     },
     {
       "id": "p0113",
@@ -1992,10 +3420,27 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Ferroterapia",
+        "Hemocromatosis"
+      ],
+      "causesLow": [
+        "Sangrado crónico por parásitos, úlceras digestivas o tumores",
+        "Inflamación crónica (gingivitis, abscesos, dermatosis) o neoplasia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 60",
+        "biopat.pdf · causesLow · p. 60"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Iron therapy",
+        "Hemochromatosis"
+      ],
+      "causesLowEN": [
+        "Chronic bleeding from parasites, gastrointestinal ulcers or tumors",
+        "Chronic inflammation (gingivitis, abscesses, skin disease) or neoplasia"
+      ]
     },
     {
       "id": "p0114",
@@ -2012,10 +3457,27 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Ferroterapia",
+        "Hemocromatosis"
+      ],
+      "causesLow": [
+        "Sangrado crónico por parásitos, úlceras digestivas o tumores",
+        "Inflamación crónica (gingivitis, abscesos, dermatosis) o neoplasia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 60",
+        "biopat.pdf · causesLow · p. 60"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Iron therapy",
+        "Hemochromatosis"
+      ],
+      "causesLowEN": [
+        "Chronic bleeding from parasites, gastrointestinal ulcers or tumors",
+        "Chronic inflammation (gingivitis, abscesses, skin disease) or neoplasia"
+      ]
     },
     {
       "id": "p0115",
@@ -2032,10 +3494,33 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hemólisis de la muestra",
+        "Addison",
+        "Antiácidos con magnesio, aspirina o progesterona"
+      ],
+      "causesLow": [
+        "Interferencia por bilirrubina elevada o EDTA",
+        "Hipoparatiroidismo",
+        "Pérdidas renales por cisplatino, aminoglucósidos, anfotericina B o diuréticos",
+        "Insulina en cetoacidosis"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 61",
+        "biopat.pdf · causesLow · p. 61"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Sample hemolysis",
+        "Addison’s disease",
+        "Magnesium antacids, aspirin or progesterone"
+      ],
+      "causesLowEN": [
+        "Interference from high bilirubin or EDTA",
+        "Hypoparathyroidism",
+        "Renal losses from cisplatin, aminoglycosides, amphotericin B or diuretics",
+        "Insulin in ketoacidosis"
+      ]
     },
     {
       "id": "p0116",
@@ -2052,10 +3537,33 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hemólisis de la muestra",
+        "Addison",
+        "Antiácidos con magnesio, aspirina o progesterona"
+      ],
+      "causesLow": [
+        "Interferencia por bilirrubina elevada o EDTA",
+        "Hipoparatiroidismo",
+        "Pérdidas renales por cisplatino, aminoglucósidos, anfotericina B o diuréticos",
+        "Insulina en cetoacidosis"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 61",
+        "biopat.pdf · causesLow · p. 61"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Sample hemolysis",
+        "Addison’s disease",
+        "Magnesium antacids, aspirin or progesterone"
+      ],
+      "causesLowEN": [
+        "Interference from high bilirubin or EDTA",
+        "Hypoparathyroidism",
+        "Renal losses from cisplatin, aminoglycosides, amphotericin B or diuretics",
+        "Insulin in ketoacidosis"
+      ]
     },
     {
       "id": "p0117",
@@ -2072,10 +3580,45 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Addison",
+        "Acidosis aguda o cetoacidosis diabética",
+        "Lesión renal aguda u obstrucción uretral",
+        "Uroperitoneo",
+        "Shock o estasis circulatoria",
+        "Pseudohiperpotasemia por hemólisis, leucocitosis extrema o trombocitosis marcada",
+        "Extracción por catéter, heparina potásica o diuréticos ahorradores de potasio"
+      ],
+      "causesLow": [
+        "Vómitos o diarrea",
+        "Lesión renal aguda poliúrica o acidosis tubular",
+        "Bicarbonato, insulina, fluidos pobres en potasio o diuréticos",
+        "Interferencia por hiperlipidemia o hiperproteinemia marcada",
+        "Hiperaldosteronismo",
+        "Alcalosis aguda"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 61",
+        "biopat.pdf · causesLow · p. 61"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Addison’s disease",
+        "Acute acidosis or diabetic ketoacidosis",
+        "Acute kidney injury or urethral obstruction",
+        "Uroperitoneum",
+        "Shock or circulatory stasis",
+        "Pseudohyperkalemia from hemolysis, extreme leukocytosis or marked thrombocytosis",
+        "Catheter sampling, potassium heparin or potassium-sparing diuretics"
+      ],
+      "causesLowEN": [
+        "Vomiting or diarrhea",
+        "Polyuric acute kidney injury or tubular acidosis",
+        "Bicarbonate, insulin, low-potassium fluids or diuretics",
+        "Interference from hyperlipidemia or marked hyperproteinemia",
+        "Hyperaldosteronism",
+        "Acute alkalosis"
+      ]
     },
     {
       "id": "p0118",
@@ -2092,10 +3635,47 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Addison",
+        "Acidosis aguda o cetoacidosis diabética",
+        "Lesión renal aguda u obstrucción uretral",
+        "Uroperitoneo",
+        "Shock o estasis circulatoria",
+        "Pseudohiperpotasemia por hemólisis, leucocitosis extrema o trombocitosis marcada",
+        "Extracción por catéter, heparina potásica o diuréticos ahorradores de potasio"
+      ],
+      "causesLow": [
+        "Vómitos o diarrea",
+        "Lesión renal aguda poliúrica o acidosis tubular",
+        "Bicarbonato, insulina, fluidos pobres en potasio o diuréticos",
+        "Interferencia por hiperlipidemia o hiperproteinemia marcada",
+        "Hiperaldosteronismo",
+        "Alcalosis aguda",
+        "Enfermedad renal crónica felina"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 61",
+        "biopat.pdf · causesLow · p. 61"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Addison’s disease",
+        "Acute acidosis or diabetic ketoacidosis",
+        "Acute kidney injury or urethral obstruction",
+        "Uroperitoneum",
+        "Shock or circulatory stasis",
+        "Pseudohyperkalemia from hemolysis, extreme leukocytosis or marked thrombocytosis",
+        "Catheter sampling, potassium heparin or potassium-sparing diuretics"
+      ],
+      "causesLowEN": [
+        "Vomiting or diarrhea",
+        "Polyuric acute kidney injury or tubular acidosis",
+        "Bicarbonate, insulin, low-potassium fluids or diuretics",
+        "Interference from hyperlipidemia or marked hyperproteinemia",
+        "Hyperaldosteronism",
+        "Acute alkalosis",
+        "Feline chronic kidney disease"
+      ]
     },
     {
       "id": "p0119",
@@ -2112,10 +3692,47 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación por fiebre, calor o poliuria sin reposición de agua",
+        "Mineralocorticoides, suplementos concentrados sin agua, salino hipertónico o bicarbonato sódico",
+        "Diabetes insípida",
+        "Diuresis osmótica asociada a diabetes mellitus",
+        "Insuficiencia renal aguda o crónica"
+      ],
+      "causesLow": [
+        "Vómitos o diarrea",
+        "Insuficiencia cardiaca congestiva",
+        "Addison",
+        "Diuréticos, sobrehidratación o soluciones hipotónicas",
+        "Diabetes o acidosis diabética",
+        "Fallo renal agudo poliúrico",
+        "Quemaduras extensas",
+        "Cirrosis, pancreatitis, peritonitis o uroperitoneo",
+        "Hiperlipidemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 62",
+        "biopat.pdf · causesLow · p. 62"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration from fever, heat or unreplaced urinary water loss",
+        "Mineralocorticoids, concentrated supplements without water, hypertonic saline or sodium bicarbonate",
+        "Diabetes insipidus",
+        "Osmotic diuresis associated with diabetes mellitus",
+        "Acute or chronic kidney failure"
+      ],
+      "causesLowEN": [
+        "Vomiting or diarrhea",
+        "Congestive heart failure",
+        "Addison’s disease",
+        "Diuretics, overhydration or hypotonic fluids",
+        "Diabetes or diabetic acidosis",
+        "Polyuric acute kidney failure",
+        "Extensive burns",
+        "Cirrhosis, pancreatitis, peritonitis or uroperitoneum",
+        "Hyperlipidemia"
+      ]
     },
     {
       "id": "p0120",
@@ -2132,10 +3749,47 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación por fiebre, calor o poliuria sin reposición de agua",
+        "Mineralocorticoides, suplementos concentrados sin agua, salino hipertónico o bicarbonato sódico",
+        "Diabetes insípida",
+        "Diuresis osmótica asociada a diabetes mellitus",
+        "Insuficiencia renal aguda o crónica"
+      ],
+      "causesLow": [
+        "Vómitos o diarrea",
+        "Insuficiencia cardiaca congestiva",
+        "Addison",
+        "Diuréticos, sobrehidratación o soluciones hipotónicas",
+        "Diabetes o acidosis diabética",
+        "Fallo renal agudo poliúrico",
+        "Quemaduras extensas",
+        "Cirrosis, pancreatitis, peritonitis o uroperitoneo",
+        "Hiperlipidemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 62",
+        "biopat.pdf · causesLow · p. 62"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration from fever, heat or unreplaced urinary water loss",
+        "Mineralocorticoids, concentrated supplements without water, hypertonic saline or sodium bicarbonate",
+        "Diabetes insipidus",
+        "Osmotic diuresis associated with diabetes mellitus",
+        "Acute or chronic kidney failure"
+      ],
+      "causesLowEN": [
+        "Vomiting or diarrhea",
+        "Congestive heart failure",
+        "Addison’s disease",
+        "Diuretics, overhydration or hypotonic fluids",
+        "Diabetes or diabetic acidosis",
+        "Polyuric acute kidney failure",
+        "Extensive burns",
+        "Cirrhosis, pancreatitis, peritonitis or uroperitoneum",
+        "Hyperlipidemia"
+      ]
     },
     {
       "id": "p0121",
@@ -2192,10 +3846,33 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación"
+      ],
+      "causesLow": [
+        "Malabsorción, maldigestión por insuficiencia pancreática o malnutrición dietética o parasitaria",
+        "Hepatopatía crónica avanzada",
+        "Pérdidas renales, intestinales, hemorrágicas o cutáneas exudativas",
+        "Hipergammaglobulinemia",
+        "Secuestro por derrames o vasculopatía",
+        "Edad juvenil"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 3",
+        "biopat.pdf · causesLow · p. 3"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration"
+      ],
+      "causesLowEN": [
+        "Malabsorption, pancreatic maldigestion or dietary or parasitic malnutrition",
+        "Advanced chronic liver disease",
+        "Renal, intestinal, hemorrhagic or exudative skin losses",
+        "Hypergammaglobulinemia",
+        "Sequestration in effusions or vascular disease",
+        "Young age"
+      ]
     },
     {
       "id": "p0124",
@@ -2212,10 +3889,31 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación"
+      ],
+      "causesLow": [
+        "Malabsorción, maldigestión por insuficiencia pancreática o malnutrición dietética o parasitaria",
+        "Hepatopatía crónica avanzada",
+        "Pérdidas renales, intestinales, hemorrágicas o cutáneas exudativas",
+        "Hipergammaglobulinemia",
+        "Secuestro por derrames o vasculopatía"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 3",
+        "biopat.pdf · causesLow · p. 3"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration"
+      ],
+      "causesLowEN": [
+        "Malabsorption, pancreatic maldigestion or dietary or parasitic malnutrition",
+        "Advanced chronic liver disease",
+        "Renal, intestinal, hemorrhagic or exudative skin losses",
+        "Hypergammaglobulinemia",
+        "Sequestration in effusions or vascular disease"
+      ]
     },
     {
       "id": "p0125",
@@ -2232,10 +3930,33 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Deshidratación"
+      ],
+      "causesLow": [
+        "Malabsorción, maldigestión por insuficiencia pancreática o malnutrición dietética o parasitaria",
+        "Hepatopatía crónica avanzada",
+        "Pérdidas renales, intestinales, hemorrágicas o cutáneas exudativas",
+        "Hipergammaglobulinemia",
+        "Secuestro por derrames o vasculopatía",
+        "Edad juvenil"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 3",
+        "biopat.pdf · causesLow · p. 3"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Dehydration"
+      ],
+      "causesLowEN": [
+        "Malabsorption, pancreatic maldigestion or dietary or parasitic malnutrition",
+        "Advanced chronic liver disease",
+        "Renal, intestinal, hemorrhagic or exudative skin losses",
+        "Hypergammaglobulinemia",
+        "Sequestration in effusions or vascular disease",
+        "Young age"
+      ]
     },
     {
       "id": "p0126",
@@ -2252,10 +3973,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hipoglobulinemia neonatal o por inmunodeficiencia"
+      ],
+      "causesLow": [
+        "Hipoalbuminemia",
+        "Hiperglobulinemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 9",
+        "biopat.pdf · causesLow · p. 9"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Neonatal or immunodeficiency-related hypoglobulinemia"
+      ],
+      "causesLowEN": [
+        "Hypoalbuminemia",
+        "Hyperglobulinemia"
+      ]
     },
     {
       "id": "p0127",
@@ -2272,10 +4008,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hipoglobulinemia neonatal o por inmunodeficiencia"
+      ],
+      "causesLow": [
+        "Hipoalbuminemia",
+        "Hiperglobulinemia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 9",
+        "biopat.pdf · causesLow · p. 9"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Neonatal or immunodeficiency-related hypoglobulinemia"
+      ],
+      "causesLowEN": [
+        "Hypoalbuminemia",
+        "Hyperglobulinemia"
+      ]
     },
     {
       "id": "p0128",
@@ -2292,10 +4043,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Pancreatitis aguda, tumor o necrosis pancreática, obstrucción pancreática o biliar",
+        "Insuficiencia renal oligúrica",
+        "Enteritis, peritonitis, colecistitis u obstrucción intestinal",
+        "Hepatopatía",
+        "Parotiditis o cálculos salivales"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 4"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute pancreatitis, pancreatic tumor or necrosis, pancreatic or biliary obstruction",
+        "Oliguric kidney failure",
+        "Enteritis, peritonitis, cholecystitis or intestinal obstruction",
+        "Liver disease",
+        "Parotitis or salivary stones"
+      ]
     },
     {
       "id": "p0129",
@@ -2312,10 +4078,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Pancreatitis aguda, tumor o necrosis pancreática, obstrucción pancreática o biliar",
+        "Insuficiencia renal oligúrica",
+        "Enteritis, peritonitis, colecistitis u obstrucción intestinal",
+        "Hepatopatía",
+        "Parotiditis o cálculos salivales"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 4"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute pancreatitis, pancreatic tumor or necrosis, pancreatic or biliary obstruction",
+        "Oliguric kidney failure",
+        "Enteritis, peritonitis, cholecystitis or intestinal obstruction",
+        "Liver disease",
+        "Parotitis or salivary stones"
+      ]
     },
     {
       "id": "p0130",
@@ -2332,10 +4113,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Pancreatitis aguda, tumor o necrosis pancreática, obstrucción pancreática o biliar",
+        "Insuficiencia renal oligúrica",
+        "Enteritis, peritonitis, colecistitis u obstrucción intestinal",
+        "Hepatopatía",
+        "Parotiditis o cálculos salivales"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 4"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute pancreatitis, pancreatic tumor or necrosis, pancreatic or biliary obstruction",
+        "Oliguric kidney failure",
+        "Enteritis, peritonitis, cholecystitis or intestinal obstruction",
+        "Liver disease",
+        "Parotitis or salivary stones"
+      ]
     },
     {
       "id": "p0131",
@@ -2432,10 +4228,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Anemia hemolítica o reabsorción de hematomas extensos",
+        "Disfunción hepatocelular",
+        "Colestasis intrahepática por degeneración, inflamación, fibrosis, cirrosis o hiperplasia nodular",
+        "Colestasis extrahepática por colangitis, colecistitis, cálculos, pancreatitis o parásitos"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 4"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hemolytic anemia or resorption of large hematomas",
+        "Hepatocellular dysfunction",
+        "Intrahepatic cholestasis from degeneration, inflammation, fibrosis, cirrhosis or nodular hyperplasia",
+        "Extrahepatic cholestasis from cholangitis, cholecystitis, stones, pancreatitis or parasites"
+      ]
     },
     {
       "id": "p0136",
@@ -2452,10 +4261,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Anemia hemolítica o reabsorción de hematomas extensos",
+        "Disfunción hepatocelular",
+        "Colestasis intrahepática por degeneración, inflamación, fibrosis, cirrosis o hiperplasia nodular",
+        "Colestasis extrahepática por colangitis, colecistitis, cálculos, pancreatitis o parásitos"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 4"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hemolytic anemia or resorption of large hematomas",
+        "Hepatocellular dysfunction",
+        "Intrahepatic cholestasis from degeneration, inflammation, fibrosis, cirrhosis or nodular hyperplasia",
+        "Extrahepatic cholestasis from cholangitis, cholecystitis, stones, pancreatitis or parasites"
+      ]
     },
     {
       "id": "p0137",
@@ -2472,10 +4294,39 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hipotiroidismo, diabetes o Cushing",
+        "Colestasis",
+        "Síndrome nefrótico",
+        "Pancreatitis",
+        "Dislipoproteinemia primaria",
+        "Dieta grasa o muestra posprandial",
+        "Corticoides, fenotiazinas o fenitoína"
+      ],
+      "causesLow": [
+        "Enteropatía perdedora de proteínas",
+        "Hepatopatía grave",
+        "Desnutrición intensa"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 5",
+        "biopat.pdf · causesLow · p. 5"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hypothyroidism, diabetes or Cushing’s",
+        "Cholestasis",
+        "Nephrotic syndrome",
+        "Pancreatitis",
+        "Primary dyslipoproteinemia",
+        "Fatty diet or postprandial sample",
+        "Corticosteroids, phenothiazines or phenytoin"
+      ],
+      "causesLowEN": [
+        "Protein-losing enteropathy",
+        "Severe liver disease",
+        "Severe malnutrition"
+      ]
     },
     {
       "id": "p0138",
@@ -2492,10 +4343,39 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hipotiroidismo, diabetes o Cushing",
+        "Colestasis",
+        "Síndrome nefrótico",
+        "Pancreatitis",
+        "Dislipoproteinemia primaria",
+        "Dieta grasa o muestra posprandial",
+        "Corticoides, fenotiazinas o fenitoína"
+      ],
+      "causesLow": [
+        "Enteropatía perdedora de proteínas",
+        "Hepatopatía grave",
+        "Desnutrición intensa"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 5",
+        "biopat.pdf · causesLow · p. 5"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hypothyroidism, diabetes or Cushing’s",
+        "Cholestasis",
+        "Nephrotic syndrome",
+        "Pancreatitis",
+        "Primary dyslipoproteinemia",
+        "Fatty diet or postprandial sample",
+        "Corticosteroids, phenothiazines or phenytoin"
+      ],
+      "causesLowEN": [
+        "Protein-losing enteropathy",
+        "Severe liver disease",
+        "Severe malnutrition"
+      ]
     },
     {
       "id": "p0139",
@@ -2512,10 +4392,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Daño muscular por inyección intramuscular, decúbito, ejercicio intenso o contusión",
+        "Miositis infecciosa, inmunomediada, endocrina o nutricional",
+        "Miocarditis o infarto",
+        "Tetraciclina, penicilina o diazepam",
+        "Hemólisis"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 6"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Muscle damage from intramuscular injection, recumbency, strenuous exercise or bruising",
+        "Infectious, immune, endocrine or nutritional myositis",
+        "Myocarditis or infarction",
+        "Tetracycline, penicillin or diazepam",
+        "Hemolysis"
+      ]
     },
     {
       "id": "p0140",
@@ -2532,10 +4427,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Daño muscular por inyección intramuscular, decúbito, ejercicio intenso o contusión",
+        "Miositis infecciosa, inmunomediada, endocrina o nutricional",
+        "Miocarditis o infarto",
+        "Tetraciclina, penicilina o diazepam",
+        "Hemólisis"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 6"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Muscle damage from intramuscular injection, recumbency, strenuous exercise or bruising",
+        "Infectious, immune, endocrine or nutritional myositis",
+        "Myocarditis or infarction",
+        "Tetracycline, penicillin or diazepam",
+        "Hemolysis"
+      ]
     },
     {
       "id": "p0141",
@@ -2552,10 +4462,27 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Filtración renal reducida por causas prerrenales, renales o posrenales",
+        "Ejercicio intenso, miositis o traumatismo muscular",
+        "Hipertiroidismo citado en la fuente, revisar el contexto clínico"
+      ],
+      "causesLow": [
+        "Masa muscular muy reducida por caquexia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 5",
+        "biopat.pdf · causesLow · p. 5"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Reduced filtration from prerenal, renal or postrenal causes",
+        "Strenuous exercise, myositis or muscle trauma",
+        "Hyperthyroidism listed in the source, review clinical context"
+      ],
+      "causesLowEN": [
+        "Very low muscle mass from cachexia"
+      ]
     },
     {
       "id": "p0142",
@@ -2572,10 +4499,27 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Filtración renal reducida por causas prerrenales, renales o posrenales",
+        "Ejercicio intenso, miositis o traumatismo muscular",
+        "Hipertiroidismo citado en la fuente, revisar el contexto clínico"
+      ],
+      "causesLow": [
+        "Masa muscular muy reducida por caquexia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 5",
+        "biopat.pdf · causesLow · p. 5"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Reduced filtration from prerenal, renal or postrenal causes",
+        "Strenuous exercise, myositis or muscle trauma",
+        "Hyperthyroidism listed in the source, review clinical context"
+      ],
+      "causesLowEN": [
+        "Very low muscle mass from cachexia"
+      ]
     },
     {
       "id": "p0143",
@@ -2592,10 +4536,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Colestasis intrahepática o extrahepática",
+        "Cushing",
+        "Glucocorticoides o fenobarbital",
+        "Osteosarcoma u osteomielitis",
+        "Crecimiento óseo juvenil"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 6"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Intrahepatic or extrahepatic cholestasis",
+        "Cushing’s syndrome",
+        "Glucocorticoids or phenobarbital",
+        "Osteosarcoma or osteomyelitis",
+        "Juvenile bone growth"
+      ]
     },
     {
       "id": "p0144",
@@ -2612,10 +4571,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Colestasis intrahepática o extrahepática",
+        "Cushing",
+        "Glucocorticoides o fenobarbital",
+        "Osteosarcoma u osteomielitis"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 6"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Intrahepatic or extrahepatic cholestasis",
+        "Cushing’s syndrome",
+        "Glucocorticoids or phenobarbital",
+        "Osteosarcoma or osteomyelitis"
+      ]
     },
     {
       "id": "p0145",
@@ -2632,10 +4604,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Crecimiento óseo juvenil",
+        "Lipidosis, colangitis o colangiohepatitis",
+        "Hipertiroidismo",
+        "Diabetes mellitus",
+        "Osteopatía infrecuente"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 6"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Juvenile bone growth",
+        "Hepatic lipidosis, cholangitis or cholangiohepatitis",
+        "Hyperthyroidism",
+        "Diabetes mellitus",
+        "Uncommon bone disease"
+      ]
     },
     {
       "id": "p0146",
@@ -2652,10 +4639,19 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Hiperglucemia persistente, incluida diabetes",
+        "Falsa elevación por lipemia"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 7"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Persistent hyperglycemia including diabetes",
+        "Spurious elevation from lipemia"
+      ]
     },
     {
       "id": "p0147",
@@ -2672,10 +4668,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hiperglucemia persistente, incluida diabetes",
+        "Falsa elevación por lipemia"
+      ],
+      "causesLow": [
+        "Hipertiroidismo felino"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 7",
+        "biopat.pdf · causesLow · p. 7"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Persistent hyperglycemia including diabetes",
+        "Spurious elevation from lipemia"
+      ],
+      "causesLowEN": [
+        "Feline hyperthyroidism"
+      ]
     },
     {
       "id": "p0148",
@@ -2687,10 +4698,21 @@
       "context": "",
       "referenceText": "3,9",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Colestasis intrahepática o extrahepática",
+        "Pancreatitis",
+        "Corticoides o anticonvulsivos"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 7"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Intrahepatic or extrahepatic cholestasis",
+        "Pancreatitis",
+        "Corticosteroids or anticonvulsants"
+      ]
     },
     {
       "id": "p0149",
@@ -2707,10 +4729,19 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Colestasis intrahepática o extrahepática",
+        "Pancreatitis"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 7"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Intrahepatic or extrahepatic cholestasis",
+        "Pancreatitis"
+      ]
     },
     {
       "id": "p0150",
@@ -2727,10 +4758,35 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Infecciones crónicas bacterianas, parasitarias o fúngicas",
+        "Enfermedad por inmunocomplejos, lupus, pénfigo o artritis reumatoide",
+        "Neoplasia, incluido mieloma múltiple o linfoma",
+        "Ehrlichiosis o gammapatía monoclonal idiopática"
+      ],
+      "causesLow": [
+        "Periodo neonatal",
+        "Hemorragia",
+        "Pérdidas proteicas intestinales o renales",
+        "Inmunodeficiencia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 7",
+        "biopat.pdf · causesLow · p. 7"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Chronic bacterial, parasitic or fungal infections",
+        "Immune complex disease, lupus, pemphigus or rheumatoid arthritis",
+        "Cancer including multiple myeloma or lymphoma",
+        "Ehrlichiosis or idiopathic monoclonal gammopathy"
+      ],
+      "causesLowEN": [
+        "Neonatal period",
+        "Hemorrhage",
+        "Intestinal or renal protein loss",
+        "Immunodeficiency"
+      ]
     },
     {
       "id": "p0151",
@@ -2747,10 +4803,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Infecciones crónicas bacterianas, parasitarias o fúngicas",
+        "Enfermedad por inmunocomplejos, lupus, pénfigo o artritis reumatoide",
+        "Neoplasia, incluido mieloma múltiple o linfoma",
+        "Ehrlichiosis o gammapatía monoclonal idiopática",
+        "Peritonitis infecciosa felina"
+      ],
+      "causesLow": [
+        "Periodo neonatal",
+        "Hemorragia",
+        "Pérdidas proteicas intestinales o renales",
+        "Inmunodeficiencia"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 7",
+        "biopat.pdf · causesLow · p. 7"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Chronic bacterial, parasitic or fungal infections",
+        "Immune complex disease, lupus, pemphigus or rheumatoid arthritis",
+        "Cancer including multiple myeloma or lymphoma",
+        "Ehrlichiosis or idiopathic monoclonal gammopathy",
+        "Feline infectious peritonitis"
+      ],
+      "causesLowEN": [
+        "Neonatal period",
+        "Hemorrhage",
+        "Intestinal or renal protein loss",
+        "Immunodeficiency"
+      ]
     },
     {
       "id": "p0152",
@@ -2767,10 +4850,51 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Diabetes mellitus",
+        "Cushing o acromegalia",
+        "Ingesta reciente",
+        "Pancreatitis aguda o tumor pancreático exocrino",
+        "Glucocorticoides, megestrol o fluidos con glucosa",
+        "Exceso de progesterona en gestación o diestro",
+        "Insuficiencia renal",
+        "Feocromocitoma"
+      ],
+      "causesLow": [
+        "Separación tardía del suero",
+        "Exceso de insulina administrada o insulinoma",
+        "Insuficiencia hepática grave",
+        "Sepsis o endotoxemia",
+        "Addison",
+        "Malnutrición, malabsorción, diarrea o vómitos graves",
+        "Hipoglucemia neonatal o juvenil y enfermedades de depósito",
+        "Esfuerzo intenso en perros de caza"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 8",
+        "biopat.pdf · causesLow · p. 8"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Diabetes mellitus",
+        "Cushing’s or acromegaly",
+        "Recent meal",
+        "Acute pancreatitis or exocrine pancreatic tumor",
+        "Glucocorticoids, megestrol or glucose-containing fluids",
+        "Excess progesterone in pregnancy or diestrus",
+        "Kidney failure",
+        "Pheochromocytoma"
+      ],
+      "causesLowEN": [
+        "Delayed serum separation",
+        "Excess administered insulin or insulinoma",
+        "Severe liver failure",
+        "Sepsis or endotoxemia",
+        "Addison’s disease",
+        "Malnutrition, malabsorption, severe diarrhea or vomiting",
+        "Neonatal or juvenile hypoglycemia and storage disorders",
+        "Strenuous exercise in hunting dogs"
+      ]
     },
     {
       "id": "p0153",
@@ -2787,10 +4911,51 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Diabetes mellitus",
+        "Cushing o acromegalia",
+        "Ingesta reciente",
+        "Pancreatitis aguda o tumor pancreático exocrino",
+        "Glucocorticoides, megestrol o fluidos con glucosa",
+        "Exceso de progesterona en gestación o diestro",
+        "Insuficiencia renal",
+        "Feocromocitoma"
+      ],
+      "causesLow": [
+        "Separación tardía del suero",
+        "Exceso de insulina administrada o insulinoma",
+        "Insuficiencia hepática grave",
+        "Sepsis o endotoxemia",
+        "Addison",
+        "Malnutrición, malabsorción, diarrea o vómitos graves",
+        "Hipoglucemia neonatal o juvenil y enfermedades de depósito",
+        "Esfuerzo intenso en perros de caza"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 8",
+        "biopat.pdf · causesLow · p. 8"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Diabetes mellitus",
+        "Cushing’s or acromegaly",
+        "Recent meal",
+        "Acute pancreatitis or exocrine pancreatic tumor",
+        "Glucocorticoids, megestrol or glucose-containing fluids",
+        "Excess progesterone in pregnancy or diestrus",
+        "Kidney failure",
+        "Pheochromocytoma"
+      ],
+      "causesLowEN": [
+        "Delayed serum separation",
+        "Excess administered insulin or insulinoma",
+        "Severe liver failure",
+        "Sepsis or endotoxemia",
+        "Addison’s disease",
+        "Malnutrition, malabsorption, severe diarrhea or vomiting",
+        "Neonatal or juvenile hypoglycemia and storage disorders",
+        "Strenuous exercise in hunting dogs"
+      ]
     },
     {
       "id": "p0154",
@@ -2807,10 +4972,51 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Diabetes mellitus",
+        "Cushing o acromegalia",
+        "Ingesta reciente",
+        "Pancreatitis aguda o tumor pancreático exocrino",
+        "Glucocorticoides, megestrol o fluidos con glucosa",
+        "Exceso de progesterona en gestación o diestro",
+        "Insuficiencia renal",
+        "Feocromocitoma",
+        "Estrés felino"
+      ],
+      "causesLow": [
+        "Separación tardía del suero",
+        "Exceso de insulina administrada o insulinoma",
+        "Insuficiencia hepática grave",
+        "Sepsis o endotoxemia",
+        "Addison",
+        "Malnutrición, malabsorción, diarrea o vómitos graves",
+        "Hipoglucemia neonatal o juvenil y enfermedades de depósito"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 8",
+        "biopat.pdf · causesLow · p. 8"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Diabetes mellitus",
+        "Cushing’s or acromegaly",
+        "Recent meal",
+        "Acute pancreatitis or exocrine pancreatic tumor",
+        "Glucocorticoids, megestrol or glucose-containing fluids",
+        "Excess progesterone in pregnancy or diestrus",
+        "Kidney failure",
+        "Pheochromocytoma",
+        "Feline stress"
+      ],
+      "causesLowEN": [
+        "Delayed serum separation",
+        "Excess administered insulin or insulinoma",
+        "Severe liver failure",
+        "Sepsis or endotoxemia",
+        "Addison’s disease",
+        "Malnutrition, malabsorption, severe diarrhea or vomiting",
+        "Neonatal or juvenile hypoglycemia and storage disorders"
+      ]
     },
     {
       "id": "p0155",
@@ -2827,10 +5033,21 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Hepatitis aguda, cirrosis o ictericia obstructiva",
+        "Miositis o daño muscular esquelético",
+        "Hemólisis"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 8"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute hepatitis, cirrhosis or obstructive jaundice",
+        "Myositis or skeletal muscle injury",
+        "Hemolysis"
+      ]
     },
     {
       "id": "p0156",
@@ -2847,10 +5064,21 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Hepatitis aguda, cirrosis o ictericia obstructiva",
+        "Miositis o daño muscular esquelético",
+        "Hemólisis"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 8"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute hepatitis, cirrhosis or obstructive jaundice",
+        "Myositis or skeletal muscle injury",
+        "Hemolysis"
+      ]
     },
     {
       "id": "p0157",
@@ -2867,10 +5095,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Lesión hepatocelular por inflamación, regeneración o necrosis",
+        "Elevaciones leves en procesos digestivos, diabetes o Cushing",
+        "Hipoxia por anemia",
+        "Edad avanzada o tratamiento prolongado con anticonvulsivos o corticoides"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 9"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hepatocellular injury with inflammation, regeneration or necrosis",
+        "Mild increases with gastrointestinal disease, diabetes or Cushing’s",
+        "Hypoxia from anemia",
+        "Older age or prolonged anticonvulsant or corticosteroid therapy"
+      ]
     },
     {
       "id": "p0158",
@@ -2887,10 +5128,21 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Lesión hepatocelular por inflamación, regeneración o necrosis",
+        "Elevaciones leves en procesos digestivos, diabetes o Cushing",
+        "Hipoxia por anemia"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 9"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hepatocellular injury with inflammation, regeneration or necrosis",
+        "Mild increases with gastrointestinal disease, diabetes or Cushing’s",
+        "Hypoxia from anemia"
+      ]
     },
     {
       "id": "p0159",
@@ -2907,10 +5159,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Destrucción tisular hepática, cerebral, renal, cardiaca, muscular o pancreática",
+        "Neoplasia como linfoma",
+        "Comida, gestación o ejercicio intenso",
+        "Hemólisis"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 9"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Liver, brain, kidney, cardiac, muscle or pancreatic tissue damage",
+        "Neoplasia such as lymphoma",
+        "Meals, pregnancy or strenuous exercise",
+        "Hemolysis"
+      ]
     },
     {
       "id": "p0160",
@@ -2927,10 +5192,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Destrucción tisular hepática, cerebral, renal, cardiaca, muscular o pancreática",
+        "Neoplasia como linfoma",
+        "Comida, gestación o ejercicio intenso",
+        "Hemólisis"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 9"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Liver, brain, kidney, cardiac, muscle or pancreatic tissue damage",
+        "Neoplasia such as lymphoma",
+        "Meals, pregnancy or strenuous exercise",
+        "Hemolysis"
+      ]
     },
     {
       "id": "p0161",
@@ -2947,10 +5225,23 @@
         "minInclusive": false,
         "maxInclusive": false
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Pancreatitis aguda, tumor o necrosis pancreática, obstrucción pancreática o biliar",
+        "Insuficiencia renal oligúrica",
+        "Corticoides",
+        "Hepatitis o manipulación quirúrgica"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 10"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute pancreatitis, pancreatic tumor or necrosis, pancreatic or biliary obstruction",
+        "Oliguric kidney failure",
+        "Corticosteroids",
+        "Hepatitis or surgical manipulation"
+      ]
     },
     {
       "id": "p0162",
@@ -2967,10 +5258,23 @@
         "minInclusive": false,
         "maxInclusive": false
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Pancreatitis aguda, tumor o necrosis pancreática, obstrucción pancreática o biliar",
+        "Insuficiencia renal oligúrica",
+        "Corticoides",
+        "Hepatitis o manipulación quirúrgica"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 10"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Acute pancreatitis, pancreatic tumor or necrosis, pancreatic or biliary obstruction",
+        "Oliguric kidney failure",
+        "Corticosteroids",
+        "Hepatitis or surgical manipulation"
+      ]
     },
     {
       "id": "p0163",
@@ -2987,10 +5291,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Ingesta reciente",
+        "Diabetes, hipotiroidismo, pancreatitis, Cushing, colestasis, síndrome nefrótico u obesidad",
+        "Hiperlipemia primaria genética o idiopática",
+        "Corticoides o estrógenos"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 10"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Recent meal",
+        "Diabetes, hypothyroidism, pancreatitis, Cushing’s, cholestasis, nephrotic syndrome or obesity",
+        "Inherited or idiopathic primary hyperlipidemia",
+        "Corticosteroids or estrogens"
+      ]
     },
     {
       "id": "p0164",
@@ -3007,10 +5324,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Ingesta reciente",
+        "Diabetes, hipotiroidismo, pancreatitis, Cushing, colestasis, síndrome nefrótico u obesidad",
+        "Hiperlipemia primaria genética o idiopática",
+        "Corticoides o estrógenos",
+        "Acetato de megestrol en gatos"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 10"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Recent meal",
+        "Diabetes, hypothyroidism, pancreatitis, Cushing’s, cholestasis, nephrotic syndrome or obesity",
+        "Inherited or idiopathic primary hyperlipidemia",
+        "Corticosteroids or estrogens",
+        "Megestrol acetate in cats"
+      ]
     },
     {
       "id": "p0165",
@@ -3027,10 +5359,29 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hiperalbuminemia o hiperglobulinemia",
+        "Interferencia por lipemia, hemólisis, bilirrubina o glucosa elevadas",
+        "Anabolizantes, corticoides, progesterona o insulina"
+      ],
+      "causesLow": [
+        "Hipoalbuminemia o hipoglobulinemia",
+        "Estrógenos, anticonvulsivos o antineoplásicos"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 11",
+        "biopat.pdf · causesLow · p. 11"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hyperalbuminemia or hyperglobulinemia",
+        "Interference from lipemia, hemolysis, high bilirubin or glucose",
+        "Anabolics, corticosteroids, progesterone or insulin"
+      ],
+      "causesLowEN": [
+        "Hypoalbuminemia or hypoglobulinemia",
+        "Estrogens, anticonvulsants or antineoplastic drugs"
+      ]
     },
     {
       "id": "p0166",
@@ -3047,10 +5398,29 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hiperalbuminemia o hiperglobulinemia",
+        "Interferencia por lipemia, hemólisis, bilirrubina o glucosa elevadas",
+        "Anabolizantes, corticoides, progesterona o insulina"
+      ],
+      "causesLow": [
+        "Hipoalbuminemia o hipoglobulinemia",
+        "Estrógenos, anticonvulsivos o antineoplásicos"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 11",
+        "biopat.pdf · causesLow · p. 11"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hyperalbuminemia or hyperglobulinemia",
+        "Interference from lipemia, hemolysis, high bilirubin or glucose",
+        "Anabolics, corticosteroids, progesterone or insulin"
+      ],
+      "causesLowEN": [
+        "Hypoalbuminemia or hypoglobulinemia",
+        "Estrogens, anticonvulsants or antineoplastic drugs"
+      ]
     },
     {
       "id": "p0167",
@@ -3067,10 +5437,29 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Hiperalbuminemia o hiperglobulinemia",
+        "Interferencia por lipemia, hemólisis, bilirrubina o glucosa elevadas",
+        "Anabolizantes, corticoides, progesterona o insulina"
+      ],
+      "causesLow": [
+        "Hipoalbuminemia o hipoglobulinemia",
+        "Estrógenos, anticonvulsivos o antineoplásicos"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 11",
+        "biopat.pdf · causesLow · p. 11"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Hyperalbuminemia or hyperglobulinemia",
+        "Interference from lipemia, hemolysis, high bilirubin or glucose",
+        "Anabolics, corticosteroids, progesterone or insulin"
+      ],
+      "causesLowEN": [
+        "Hypoalbuminemia or hypoglobulinemia",
+        "Estrogens, anticonvulsants or antineoplastic drugs"
+      ]
     },
     {
       "id": "p0168",
@@ -3087,10 +5476,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "El documento solo asocia la TLI con pancreatitis por encima de 60 ng/ml"
+      ],
+      "causesLow": [
+        "Según la fuente, considerar insuficiencia pancreática exocrina por debajo de 2,5 ng/ml. De 2,5 a 5 ng/ml el resultado es dudoso"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 12",
+        "biopat.pdf · causesLow · p. 12"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "The source only associates TLI with pancreatitis above 60 ng/ml"
+      ],
+      "causesLowEN": [
+        "The source suggests exocrine pancreatic insufficiency below 2.5 ng/ml. Results from 2.5 to 5 ng/ml are equivocal"
+      ]
     },
     {
       "id": "p0169",
@@ -3157,10 +5559,33 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Dieta grasa o falta de ayuno",
+        "Diabetes",
+        "Pancreatitis aguda",
+        "Obstrucción biliar",
+        "Hipotiroidismo",
+        "Síndrome nefrótico"
+      ],
+      "causesLow": [
+        "Asociaciones infrecuentes: enteropatía perdedora de proteínas o hipertiroidismo"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 12",
+        "biopat.pdf · causesLow · p. 12"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Fatty diet or nonfasting sample",
+        "Diabetes",
+        "Acute pancreatitis",
+        "Biliary obstruction",
+        "Hypothyroidism",
+        "Nephrotic syndrome"
+      ],
+      "causesLowEN": [
+        "Uncommon associations: protein-losing enteropathy or hyperthyroidism"
+      ]
     },
     {
       "id": "p0173",
@@ -3177,10 +5602,33 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Dieta grasa o falta de ayuno",
+        "Diabetes",
+        "Pancreatitis aguda",
+        "Obstrucción biliar",
+        "Hipotiroidismo",
+        "Síndrome nefrótico"
+      ],
+      "causesLow": [
+        "Asociaciones infrecuentes: enteropatía perdedora de proteínas o hipertiroidismo"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 12",
+        "biopat.pdf · causesLow · p. 12"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Fatty diet or nonfasting sample",
+        "Diabetes",
+        "Acute pancreatitis",
+        "Biliary obstruction",
+        "Hypothyroidism",
+        "Nephrotic syndrome"
+      ],
+      "causesLowEN": [
+        "Uncommon associations: protein-losing enteropathy or hyperthyroidism"
+      ]
     },
     {
       "id": "p0174",
@@ -3197,10 +5645,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Filtración renal reducida por causas prerrenales, renales o posrenales",
+        "Catabolismo por inanición, fiebre, infección o quemaduras",
+        "Sangrado digestivo o ingesta reciente rica en proteínas",
+        "Deshidratación o hipovolemia por shock, fallo cardiaco, hemorragia o pancreatitis",
+        "Hipoadrenocorticismo"
+      ],
+      "causesLow": [
+        "Escaso aporte proteico, anorexia prolongada o malabsorción",
+        "Insuficiencia hepática crónica, cirrosis o derivación portosistémica",
+        "Anabolizantes",
+        "Poliuria y polidipsia intensas por Cushing o diabetes insípida"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 13",
+        "biopat.pdf · causesLow · p. 13"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Reduced filtration from prerenal, renal or postrenal causes",
+        "Catabolism from starvation, fever, infection or burns",
+        "Gastrointestinal bleeding or recent high-protein meal",
+        "Dehydration or hypovolemia with shock, heart failure, hemorrhage or pancreatitis",
+        "Hypoadrenocorticism"
+      ],
+      "causesLowEN": [
+        "Low protein intake, prolonged anorexia or malabsorption",
+        "Chronic liver failure, cirrhosis or portosystemic shunt",
+        "Anabolic steroids",
+        "Marked polyuria and polydipsia from Cushing’s or diabetes insipidus"
+      ]
     },
     {
       "id": "p0175",
@@ -3217,10 +5692,37 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Filtración renal reducida por causas prerrenales, renales o posrenales",
+        "Catabolismo por inanición, fiebre, infección o quemaduras",
+        "Sangrado digestivo o ingesta reciente rica en proteínas",
+        "Deshidratación o hipovolemia por shock, fallo cardiaco, hemorragia o pancreatitis",
+        "Hipoadrenocorticismo"
+      ],
+      "causesLow": [
+        "Escaso aporte proteico, anorexia prolongada o malabsorción",
+        "Insuficiencia hepática crónica, cirrosis o derivación portosistémica",
+        "Anabolizantes",
+        "Poliuria y polidipsia intensas por Cushing o diabetes insípida"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 13",
+        "biopat.pdf · causesLow · p. 13"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Reduced filtration from prerenal, renal or postrenal causes",
+        "Catabolism from starvation, fever, infection or burns",
+        "Gastrointestinal bleeding or recent high-protein meal",
+        "Dehydration or hypovolemia with shock, heart failure, hemorrhage or pancreatitis",
+        "Hypoadrenocorticism"
+      ],
+      "causesLowEN": [
+        "Low protein intake, prolonged anorexia or malabsorption",
+        "Chronic liver failure, cirrhosis or portosystemic shunt",
+        "Anabolic steroids",
+        "Marked polyuria and polydipsia from Cushing’s or diabetes insipidus"
+      ]
     },
     {
       "id": "p0176",
@@ -3238,9 +5740,20 @@
         "maxInclusive": true
       },
       "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesLow": [
+        "Coagulación intravascular diseminada (CID)",
+        "Insuficiencia hepática",
+        "Pérdidas proteicas glomerulares o intestinales"
+      ],
+      "evidence": [
+        "biopat.pdf · causesLow · p. 15"
+      ],
+      "aliases": [],
+      "causesLowEN": [
+        "Disseminated intravascular coagulation (DIC)",
+        "Liver failure",
+        "Glomerular or intestinal protein loss"
+      ]
     },
     {
       "id": "p0177",
@@ -3258,9 +5771,20 @@
         "maxInclusive": true
       },
       "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesLow": [
+        "Coagulación intravascular diseminada (CID)",
+        "Insuficiencia hepática",
+        "Pérdidas proteicas glomerulares o intestinales"
+      ],
+      "evidence": [
+        "biopat.pdf · causesLow · p. 15"
+      ],
+      "aliases": [],
+      "causesLowEN": [
+        "Disseminated intravascular coagulation (DIC)",
+        "Liver failure",
+        "Glomerular or intestinal protein loss"
+      ]
     },
     {
       "id": "p0178",
@@ -3277,10 +5801,21 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Déficit o antagonismo de vitamina K, incluidos rodenticidas cumarínicos",
+        "CID",
+        "Insuficiencia hepática"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 15"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Vitamin K deficiency or antagonism including coumarin rodenticides",
+        "DIC",
+        "Liver failure"
+      ]
     },
     {
       "id": "p0179",
@@ -3297,10 +5832,21 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Déficit o antagonismo de vitamina K, incluidos rodenticidas cumarínicos",
+        "CID",
+        "Insuficiencia hepática"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 15"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Vitamin K deficiency or antagonism including coumarin rodenticides",
+        "DIC",
+        "Liver failure"
+      ]
     },
     {
       "id": "p0180",
@@ -3317,10 +5863,19 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Fibrinógeno inferior a 100 mg/dl",
+        "Productos de degradación elevados en CID"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 15"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Fibrinogen below 100 mg/dl",
+        "Increased degradation products in DIC"
+      ]
     },
     {
       "id": "p0181",
@@ -3337,10 +5892,19 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Fibrinógeno inferior a 100 mg/dl",
+        "Productos de degradación elevados en CID"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 15"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Fibrinogen below 100 mg/dl",
+        "Increased degradation products in DIC"
+      ]
     },
     {
       "id": "p0182",
@@ -3357,10 +5921,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Déficit de factores de la vía intrínseca o común, incluidas hemofilias A y B",
+        "CID",
+        "Insuficiencia hepática",
+        "Déficit o antagonismo avanzado de vitamina K"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 16"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Intrinsic or common pathway factor deficiencies including hemophilia A and B",
+        "DIC",
+        "Liver failure",
+        "Advanced vitamin K deficiency or antagonism"
+      ]
     },
     {
       "id": "p0183",
@@ -3377,10 +5954,23 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Déficit de factores de la vía intrínseca o común, incluidas hemofilias A y B",
+        "CID",
+        "Insuficiencia hepática",
+        "Déficit o antagonismo avanzado de vitamina K"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 16"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Intrinsic or common pathway factor deficiencies including hemophilia A and B",
+        "DIC",
+        "Liver failure",
+        "Advanced vitamin K deficiency or antagonism"
+      ]
     },
     {
       "id": "p0184",
@@ -3397,10 +5987,17 @@
         "minInclusive": false,
         "maxInclusive": false
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Coagulación intravascular diseminada (CID)"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 16"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Disseminated intravascular coagulation (DIC)"
+      ]
     },
     {
       "id": "p0185",
@@ -3412,10 +6009,17 @@
       "context": "",
       "referenceText": "Rara vez aumentados en felinos",
       "limits": null,
-      "causesHigh": [],
+      "causesHigh": [
+        "Coagulación intravascular diseminada (CID)"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 16"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Disseminated intravascular coagulation (DIC)"
+      ]
     },
     {
       "id": "p0186",
@@ -3432,10 +6036,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Inflamación, supuración o infección aguda"
+      ],
+      "causesLow": [
+        "Hepatopatía grave",
+        "CID"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 15",
+        "biopat.pdf · causesLow · p. 15"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Inflammation, suppuration or acute infection"
+      ],
+      "causesLowEN": [
+        "Severe liver disease",
+        "DIC"
+      ]
     },
     {
       "id": "p0187",
@@ -3452,10 +6071,25 @@
         "minInclusive": true,
         "maxInclusive": true
       },
-      "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesHigh": [
+        "Inflamación, supuración o infección aguda"
+      ],
+      "causesLow": [
+        "Hepatopatía grave",
+        "CID"
+      ],
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 15",
+        "biopat.pdf · causesLow · p. 15"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "Inflammation, suppuration or acute infection"
+      ],
+      "causesLowEN": [
+        "Severe liver disease",
+        "DIC"
+      ]
     },
     {
       "id": "p0188",
@@ -3507,10 +6141,17 @@
         "minInclusive": false,
         "maxInclusive": false
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Si el LCR es rojizo y supera 6000 eritrocitos/µl: hemorragia reciente o contaminación sanguínea durante la punción"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 63"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "If CSF is red with over 6000 red cells/µl: recent bleeding or blood contamination during collection"
+      ]
     },
     {
       "id": "p0191",
@@ -3592,10 +6233,17 @@
         "minInclusive": false,
         "maxInclusive": false
       },
-      "causesHigh": [],
+      "causesHigh": [
+        "Si el LCR es rojizo y supera 6000 eritrocitos/µl: hemorragia reciente o contaminación sanguínea durante la punción"
+      ],
       "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "evidence": [
+        "biopat.pdf · causesHigh · p. 63"
+      ],
+      "aliases": [],
+      "causesHighEN": [
+        "If CSF is red with over 6000 red cells/µl: recent bleeding or blood contamination during collection"
+      ]
     },
     {
       "id": "p0196",
@@ -4883,9 +7531,16 @@
         "maxInclusive": true
       },
       "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesLow": [
+        "En presencia de azotemia, considerar alteración de la capacidad de concentración por enfermedad renal aguda o crónica"
+      ],
+      "evidence": [
+        "biopat.pdf · causesLow · p. 83"
+      ],
+      "aliases": [],
+      "causesLowEN": [
+        "With azotemia, consider impaired concentrating ability from acute or chronic kidney disease"
+      ]
     },
     {
       "id": "p0281",
@@ -4903,9 +7558,16 @@
         "maxInclusive": true
       },
       "causesHigh": [],
-      "causesLow": [],
-      "evidence": [],
-      "aliases": []
+      "causesLow": [
+        "En presencia de azotemia, considerar alteración de la capacidad de concentración por enfermedad renal aguda o crónica"
+      ],
+      "evidence": [
+        "biopat.pdf · causesLow · p. 83"
+      ],
+      "aliases": [],
+      "causesLowEN": [
+        "With azotemia, consider impaired concentrating ability from acute or chronic kidney disease"
+      ]
     },
     {
       "id": "p0282",
