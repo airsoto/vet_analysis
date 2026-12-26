@@ -4,6 +4,11 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Verify lab table parsing
+        script: |
+          set -e
+          xcrun swiftc VetAnalysis/Models/AnalysisModels.swift VetAnalysis/Views/Language.swift VetAnalysis/Services/LabTable.swift Tests/main.swift -o /tmp/vet-table-tests
+          /tmp/vet-table-tests
       - name: Build without signing
         script: |
           set -e

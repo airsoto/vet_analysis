@@ -222,6 +222,12 @@ enum AppLanguage: String {
         "Referencia": "Reference",
         "Resumen orientativo": "Preliminary summary",
         "Revisar el documento original antes de utilizar estos resultados clínicamente.": "Review the original report before using these results clinically.",
+        "Archivos": "Files",
+        "Página": "Page",
+        "Página anterior": "Previous page",
+        "Página siguiente": "Next page",
+        "Usa la cámara, Fotos o Archivos (imagen o PDF).": "Use Camera, Photos or Files (image or PDF).",
+        "No se pudo abrir la imagen o el PDF.": "Unable to open the image or PDF.",
         "Compartir informe": "Share report",
     ]
 }

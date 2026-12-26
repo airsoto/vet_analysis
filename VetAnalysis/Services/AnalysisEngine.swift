@@ -1,11 +1,7 @@
 import Foundation
 import UIKit
 import Vision
-
-struct RecognizedLine {
-    let text: String
-    let rect: CGRect
-}
+import CoreImage
 
 final class AnalysisEngine {
     static let shared = AnalysisEngine()
@@ -21,82 +17,38 @@ final class AnalysisEngine {
         parameters = catalog.parameters
     }
 
-    func recognize(_ image: UIImage) async throws -> [RecognizedLine] {
-        guard let cgImage = image.cgImage else { return [] }
-        return try await withCheckedThrowingContinuation { continuation in
-            let request = VNRecognizeTextRequest { request, error in
-                if let error {
-                    continuation.resume(throwing: error)
-                    return
-                }
-                let results = request.results as? [VNRecognizedTextObservation] ?? []
-                let lines = results.compactMap { observation -> RecognizedLine? in
-                    guard let text = observation.topCandidates(1).first?.string else { return nil }
-                    return RecognizedLine(text: text, rect: observation.boundingBox)
-                }
-                continuation.resume(returning: lines)
-            }
+    func scan(_ page: LabPage, species: Species, age: String) throws -> [Observation] {
+        func parse(_ lines: [RecognizedLine]) -> [Observation] {
+            LabTable.parse(lines, catalog: parameters, species: species, age: age)
+        }
+        let embedded = parse(page.words)
+        guard let cg = page.image.cgImage else { return embedded }
+        func read(_ image: CGImage) throws -> [Observation] {
+            let request = VNRecognizeTextRequest()
             request.recognitionLevel = .accurate
             request.recognitionLanguages = ["es-ES", "en-US"]
+            request.minimumTextHeight = 0.004
             request.usesLanguageCorrection = false
-            DispatchQueue.global(qos: .userInitiated).async {
-                do {
-                    try VNImageRequestHandler(cgImage: cgImage, options: [:]).perform([request])
-                } catch {
-                    continuation.resume(throwing: error)
-                }
+            try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
+            let lines = (request.results ?? []).compactMap { item -> RecognizedLine? in
+                guard let best = item.topCandidates(1).first else { return nil }
+                return RecognizedLine(text: best.string, rect: item.boundingBox, confidence: best.confidence)
             }
+            return parse(lines)
         }
-    }
-
-    private func normalize(_ s: String) -> String {
-        let folded = s.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "es_ES"))
-        return folded.replacingOccurrences(of: "[^a-z0-9]+", with: " ", options: .regularExpression)
-            .trimmingCharacters(in: .whitespaces)
-    }
-
-    func analyze(_ lines: [RecognizedLine], species: Species, age: String) -> [Observation] {
-        let options = parameters.filter { $0.species == species.rawValue && ($0.age == nil || $0.age == age) }
-        var result: [Observation] = []
-        var used = Set<String>()
-        for line in lines {
-            let text = normalize(line.text)
-            let matching = options.flatMap { p -> [(Parameter, String)] in
-                ([p.name] + p.aliases).filter { !$0.isEmpty }.map { (p, normalize($0)) }
-            }.filter { p, name in
-                !used.contains(p.id) && !name.isEmpty && (text == name || text.hasPrefix(name + " "))
-            }.sorted { $0.1.count > $1.1.count }
-            guard let (p, name) = matching.first else { continue }
-            // Only parse an immediate result after the parameter name. A full table parser will follow.
-            let words = line.text.split(whereSeparator: { $0.isWhitespace })
-            let offset = name.split(separator: " ").count
-            guard words.count > offset else { continue }
-            let tail = words.dropFirst(offset).joined(separator: " ")
-            guard let regex = try? NSRegularExpression(pattern: #"^\s*([-+]?\d+(?:[.,]\d+)?)"#),
-                  let match = regex.firstMatch(in: tail, range: NSRange(tail.startIndex..., in: tail)),
-                  let range = Range(match.range(at: 1), in: tail),
-                  let number = Double(tail[range].replacingOccurrences(of: ",", with: ".")) else { continue }
-
-            // Do not classify unconfirmed units or conditional thresholds as normal.
-            var status: Status = .unchecked
-            let hasCompatibleUnit: Bool
-            if let unit = p.unit, !unit.isEmpty {
-                hasCompatibleUnit = normalize(tail).contains(normalize(unit))
-            } else {
-                hasCompatibleUnit = true
-            }
-            if hasCompatibleUnit, let limits = p.limits {
-                if let min = limits.min, number < min || (!limits.minInclusive && number == min) {
-                    status = .low
-                } else if let max = limits.max, number > max || (!limits.maxInclusive && number == max) {
-                    status = .high
-                } else {
-                    status = .normal
-                }
-            }
-            result.append(Observation(parameter: p, value: number, rect: line.rect, status: status))
-            used.insert(p.id)
+        var found: [Observation]
+        do { found = try read(cg) }
+        catch { if !embedded.isEmpty { return embedded }; throw error }
+        if embedded.isEmpty && found.count < 3 {
+            let input = CIImage(cgImage: cg)
+            let enhanced = input.applyingFilter("CIColorControls", parameters: [
+                kCIInputSaturationKey: 0, kCIInputContrastKey: 1.22
+            ]).applyingFilter("CISharpenLuminance", parameters: [kCIInputSharpnessKey: 0.45])
+            if let retry = CIContext().createCGImage(enhanced, from: input.extent),
+               let second = try? read(retry), second.count > found.count { found = second }
         }
-        return result
+        // Prefer embedded values. Do not mix values from different pages.
+        let ids = Set(embedded.map { $0.parameter.id })
+        return (embedded + found.filter { !ids.contains($0.parameter.id) }).sorted { $0.rect.midY > $1.rect.midY }
     }
 }

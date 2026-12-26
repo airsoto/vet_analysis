@@ -8,7 +8,8 @@ struct ContentView: View {
     @State private var species: Species = .dog
     @State private var age = "adult"
     @State private var selection: PhotosPickerItem?
-    @State private var image: UIImage?
+    @State private var page: LabPage?
+    @State private var loading = false
     @State private var results: [Observation] = []
     @State private var analyzing = false
     @State private var notice: String?
@@ -33,6 +34,7 @@ struct ContentView: View {
                             Button {
                                 species = choice
                                 results = []
+                                notice = nil
                             } label: {
                                 VStack(spacing: 8) {
                                     Image(systemName: choice.icon).font(.system(size: 32))
@@ -51,28 +53,21 @@ struct ContentView: View {
                         Text(tr("Adulto")).tag("adult")
                         Text(tr(species == .cat ? "Gatito" : "Cachorro")).tag("puppy")
                     }.pickerStyle(.segmented)
-                        .onChange(of: age) { _, _ in results = [] }
+                        .onChange(of: age) { _, _ in results = []; notice = nil }
 
-                    HStack(spacing: 10) {
-                        Button { showCamera = true } label: {
-                            Label(tr("Cámara"), systemImage: "camera")
-                        }.buttonStyle(.borderedProminent)
-
-                        PhotosPicker(selection: $selection, matching: .images) {
-                            Label(tr("Fototeca"), systemImage: "photo")
-                        }.buttonStyle(.bordered)
-
-                        Button { showFiles = true } label: {
-                            Image(systemName: "folder")
-                        }.accessibilityLabel(Text(tr("Importar imagen")))
-                            .buttonStyle(.bordered)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 10) { importButtons.fixedSize() }
+                        VStack { importButtons }
                     }
 
-                    if let image {
-                        ImageOverlay(image: image, observations: results)
+                    if loading { ProgressView() }
+                    if let page {
+                        if page.count > 1 { pageSelector(page) }
+                        ImageOverlay(image: page.image, observations: results)
+                            .overlay { if analyzing { ScanSweep() } }
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                         Button {
-                            Task { await run(image) }
+                            Task { await run(page) }
                         } label: {
                             HStack {
                                 Spacer()
@@ -80,12 +75,12 @@ struct ContentView: View {
                                 Text(analyzing ? tr("Analizando…") : tr("Analizar imagen"))
                                 Spacer()
                             }
-                        }.buttonStyle(.borderedProminent).disabled(analyzing)
+                        }.buttonStyle(.borderedProminent)
                     } else {
                         ContentUnavailableView {
                             Label(tr("Añade una analítica"), systemImage: "doc.text.viewfinder")
                         } description: {
-                            Text(tr("Usa la cámara, la fototeca o un archivo de imagen."))
+                            Text(tr("Usa la cámara, Fotos o Archivos (imagen o PDF)."))
                         }
                     }
 
@@ -106,7 +101,7 @@ struct ContentView: View {
                     }
                     Text(tr("Prototipo experimental: comprueba cada valor, unidad y rango antes del uso clínico."))
                         .font(.caption).foregroundStyle(.secondary)
-                }.padding(20)
+                }.padding(20).disabled(loading || analyzing)
             }
             .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("Vet Analysis")
@@ -114,25 +109,23 @@ struct ContentView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) { LanguageButton() }
             }
-            .sheet(isPresented: $showCamera) { CameraPicker { setImage($0) } }
+            .sheet(isPresented: $showCamera) { CameraPicker { photo in load { LabPage.photo(photo) } } }
             .sheet(isPresented: $showSummary) { SummaryView(observations: results, species: species) }
-            .fileImporter(isPresented: $showFiles, allowedContentTypes: [.image, .jpeg, .png, .heic]) { response in
-                guard case let .success(url) = response else { return }
-                let access = url.startAccessingSecurityScopedResource()
-                defer { if access { url.stopAccessingSecurityScopedResource() } }
-                if let data = try? Data(contentsOf: url), let opened = UIImage(data: data) {
-                    setImage(opened)
-                } else {
-                    notice = "No se pudo leer la imagen."
+            .fileImporter(isPresented: $showFiles, allowedContentTypes: [.image, .pdf]) { response in
+                switch response {
+                case .success(let url): load { try LabPage.file(url) }
+                case .failure: notice = "No se pudo abrir la imagen o el PDF."
                 }
             }
             .onChange(of: selection) { _, item in
-                Task {
-                    if let data = try? await item?.loadTransferable(type: Data.self),
-                       let opened = UIImage(data: data) {
-                        await MainActor.run { setImage(opened) }
+                guard let item else { return }
+                load {
+                    guard let data = try await item.loadTransferable(type: Data.self) else {
+                        throw CocoaError(.fileReadUnknown)
                     }
+                    return try LabPage.open(data)
                 }
+                selection = nil
             }
         }.tint(.indigo)
     }
@@ -147,18 +140,62 @@ struct ContentView: View {
             .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
-    private func setImage(_ newImage: UIImage) {
-        image = newImage
-        results = []
-        notice = nil
+    @ViewBuilder private var importButtons: some View {
+        Button { showCamera = true } label: {
+            Label(tr("Cámara"), systemImage: "camera")
+        }.buttonStyle(.borderedProminent)
+        PhotosPicker(selection: $selection, matching: .images) {
+            Label(tr("Fototeca"), systemImage: "photo")
+        }.buttonStyle(.bordered)
+        Button { showFiles = true } label: {
+            Label(tr("Archivos"), systemImage: "folder")
+        }.buttonStyle(.bordered)
     }
 
-    @MainActor private func run(_ image: UIImage) async {
+    private func pageSelector(_ page: LabPage) -> some View {
+        HStack {
+            Button { changePage(page, -1) } label: { Image(systemName: "chevron.left") }
+                .disabled(page.index == 0).accessibilityLabel(Text(tr("Página anterior")))
+            Spacer()
+            Text("\(tr("Página")) \(page.index + 1) / \(page.count)").monospacedDigit()
+            Spacer()
+            Button { changePage(page, 1) } label: { Image(systemName: "chevron.right") }
+                .disabled(page.index + 1 == page.count).accessibilityLabel(Text(tr("Página siguiente")))
+        }.buttonStyle(.bordered)
+    }
+
+    private func changePage(_ page: LabPage, _ delta: Int) {
+        guard let data = page.pdf else { return }
+        load { try LabPage.open(data, pdf: true, index: page.index + delta) }
+    }
+
+    private func load(_ operation: @escaping @Sendable () async throws -> LabPage) {
+        guard !loading && !analyzing else { return }
+        loading = true
+        notice = nil
+        Task { @MainActor in
+            defer { loading = false }
+            do {
+                page = try await Task.detached(priority: .userInitiated, operation: operation).value
+                results = []
+            } catch {
+                notice = "No se pudo abrir la imagen o el PDF."
+            }
+        }
+    }
+
+    @MainActor private func run(_ page: LabPage) async {
+        guard !analyzing && !loading else { return }
         analyzing = true
+        notice = nil
+        results = []
         defer { analyzing = false }
+        let currentSpecies = species
+        let currentAge = age
         do {
-            let recognized = try await AnalysisEngine.shared.recognize(image)
-            results = AnalysisEngine.shared.analyze(recognized, species: species, age: age)
+            results = try await Task.detached(priority: .userInitiated) {
+                try AnalysisEngine.shared.scan(page, species: currentSpecies, age: currentAge)
+            }.value
             if results.isEmpty {
                 notice = "No se reconocieron parámetros evaluables; revisa nitidez, formato y unidades."
             } else {
@@ -167,6 +204,31 @@ struct ContentView: View {
         } catch {
             notice = "Error de reconocimiento de texto."
         }
+    }
+}
+
+private struct ScanSweep: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var bottom = false
+    var body: some View {
+        GeometryReader { geo in
+            if reduceMotion {
+                ProgressView().padding().background(.regularMaterial, in: Capsule())
+                    .position(x: geo.size.width / 2, y: geo.size.height / 2)
+            } else {
+                LinearGradient(colors: [.clear, .teal.opacity(0.35)], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 52)
+                    .overlay(alignment: .bottom) {
+                        Rectangle().fill(.mint).frame(height: 3).shadow(color: .teal, radius: 5)
+                    }
+                    .offset(y: (bottom ? geo.size.height : 3) - 52)
+                    .onAppear {
+                        withAnimation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true)) {
+                            bottom = true
+                        }
+                    }
+            }
+        }.clipped().allowsHitTesting(false).accessibilityHidden(true)
     }
 }
 
