@@ -29,6 +29,8 @@ workflows:
           xcode-project use-profiles
       - name: Build signed IPA
         script: xcode-project build-ipa --project VetAnalysis.xcodeproj --scheme VetAnalysis
+      - name: Verify IPA orientations before upload
+        script: python3 scripts/check_orientations.py
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log

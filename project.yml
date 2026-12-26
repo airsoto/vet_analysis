@@ -8,7 +8,7 @@ settings:
     SWIFT_VERSION: "5.0"
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     PRODUCT_BUNDLE_IDENTIFIER: com.airsoto.vetanalysis
-    TARGETED_DEVICE_FAMILY: "1"
+    INFOPLIST_FILE: Config/Info.plist
     GENERATE_INFOPLIST_FILE: YES
     INFOPLIST_KEY_UILaunchScreen_Generation: YES
     INFOPLIST_KEY_NSCameraUsageDescription: "Fotografiar analíticas veterinarias para procesarlas localmente."
@@ -22,5 +22,6 @@ targets:
           - Resources/referencias_originales.json
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_KEY_CFBundleDisplayName: Vet Analysis
         INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Importar imágenes de analíticas."
