@@ -174,8 +174,8 @@ struct ImageOverlay: View {
                 .frame(width: geo.size.width, height: geo.size.height)
             ForEach(observations.filter { $0.status == .high || $0.status == .low }) { obs in
                 RoundedRectangle(cornerRadius: 4)
-                    .stroke(.red, lineWidth: 2)
-                    .fill(.red.opacity(0.10))
+                    .stroke(Color.red, lineWidth: 2)
+                    .background(Color.red.opacity(0.10))
                     .frame(width: obs.rect.width * geo.size.width,
                            height: obs.rect.height * geo.size.height)
                     .position(x: obs.rect.midX * geo.size.width,
