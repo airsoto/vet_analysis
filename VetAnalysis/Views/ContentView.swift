@@ -4,6 +4,7 @@ import UIKit
 import UniformTypeIdentifiers
 
 struct ContentView: View {
+    @AppStorage("appLanguage") private var tr: AppLanguage = .es
     @State private var species: Species = .dog
     @State private var age = "adult"
     @State private var selection: PhotosPickerItem?
@@ -23,8 +24,8 @@ struct ContentView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("Analítica veterinaria").font(.title2.bold())
-                    Text("Importa o fotografía una analítica para revisar sus parámetros.")
+                    Text(tr("Analítica veterinaria")).font(.title2.bold())
+                    Text(tr("Importa o fotografía una analítica para revisar sus parámetros."))
                         .foregroundStyle(.secondary).font(.subheadline)
 
                     HStack(spacing: 12) {
@@ -35,7 +36,7 @@ struct ContentView: View {
                             } label: {
                                 VStack(spacing: 8) {
                                     Image(systemName: choice.icon).font(.system(size: 32))
-                                    Text(choice.title).font(.subheadline.bold())
+                                    Text(tr(choice.title)).font(.subheadline.bold())
                                 }
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 16)
@@ -46,24 +47,24 @@ struct ContentView: View {
                         }
                     }
 
-                    Picker("Edad", selection: $age) {
-                        Text("Adulto").tag("adult")
-                        Text("Cachorro").tag("puppy")
+                    Picker(tr("Edad"), selection: $age) {
+                        Text(tr("Adulto")).tag("adult")
+                        Text(tr(species == .cat ? "Gatito" : "Cachorro")).tag("puppy")
                     }.pickerStyle(.segmented)
                         .onChange(of: age) { _, _ in results = [] }
 
                     HStack(spacing: 10) {
                         Button { showCamera = true } label: {
-                            Label("Cámara", systemImage: "camera")
+                            Label(tr("Cámara"), systemImage: "camera")
                         }.buttonStyle(.borderedProminent)
 
                         PhotosPicker(selection: $selection, matching: .images) {
-                            Label("Fototeca", systemImage: "photo")
+                            Label(tr("Fototeca"), systemImage: "photo")
                         }.buttonStyle(.bordered)
 
                         Button { showFiles = true } label: {
                             Image(systemName: "folder")
-                        }.accessibilityLabel("Importar imagen")
+                        }.accessibilityLabel(Text(tr("Importar imagen")))
                             .buttonStyle(.bordered)
                     }
 
@@ -76,37 +77,43 @@ struct ContentView: View {
                             HStack {
                                 Spacer()
                                 if analyzing { ProgressView().tint(.white) }
-                                Text(analyzing ? "Analizando…" : "Analizar imagen")
+                                Text(analyzing ? tr("Analizando…") : tr("Analizar imagen"))
                                 Spacer()
                             }
                         }.buttonStyle(.borderedProminent).disabled(analyzing)
                     } else {
-                        ContentUnavailableView("Añade una analítica", systemImage: "doc.text.viewfinder",
-                                               description: Text("Usa la cámara, la fototeca o un archivo de imagen."))
+                        ContentUnavailableView {
+                            Label(tr("Añade una analítica"), systemImage: "doc.text.viewfinder")
+                        } description: {
+                            Text(tr("Usa la cámara, la fototeca o un archivo de imagen."))
+                        }
                     }
 
                     if let notice {
-                        Text(notice).font(.footnote).foregroundStyle(.orange)
+                        Text(tr(notice)).font(.footnote).foregroundStyle(.orange)
                     }
 
                     if !results.isEmpty {
                         HStack(spacing: 8) {
-                            metric("Reconocidos", results.count)
-                            metric("Desviaciones", abnormal.count)
-                            metric("Sin evaluar", results.filter { $0.status == .unchecked }.count)
+                            metric(tr("Reconocidos"), results.count)
+                            metric(tr("Desviaciones"), abnormal.count)
+                            metric(tr("Sin evaluar"), results.filter { $0.status == .unchecked }.count)
                         }
                         Button { showSummary = true } label: {
-                            Label("Ver resumen", systemImage: "list.bullet.rectangle")
+                            Label(tr("Ver resumen"), systemImage: "list.bullet.rectangle")
                                 .frame(maxWidth: .infinity)
                         }.buttonStyle(.borderedProminent)
                     }
-                    Text("Prototipo experimental: comprueba cada valor, unidad y rango antes del uso clínico.")
+                    Text(tr("Prototipo experimental: comprueba cada valor, unidad y rango antes del uso clínico."))
                         .font(.caption).foregroundStyle(.secondary)
                 }.padding(20)
             }
             .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("Vet Analysis")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) { LanguageButton() }
+            }
             .sheet(isPresented: $showCamera) { CameraPicker { setImage($0) } }
             .sheet(isPresented: $showSummary) { SummaryView(observations: results, species: species) }
             .fileImporter(isPresented: $showFiles, allowedContentTypes: [.image, .jpeg, .png, .heic]) { response in
@@ -158,7 +165,7 @@ struct ContentView: View {
                 notice = nil
             }
         } catch {
-            notice = "Error OCR: \(error.localizedDescription)"
+            notice = "Error de reconocimiento de texto."
         }
     }
 }
