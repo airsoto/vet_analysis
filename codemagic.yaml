@@ -1,0 +1,39 @@
+workflows:
+  check-ios:
+    name: Vet Analysis - Simulator
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build without signing
+        script: |
+          set -e
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+          xcodebuild -project VetAnalysis.xcodeproj -scheme VetAnalysis -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+  testflight:
+    name: Vet Analysis - TestFlight
+    integrations:
+      app_store_connect: Codemagic AJC Player
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.airsoto.vetanalysis
+    scripts:
+      - name: Generate project and apply profiles
+        script: |
+          set -e
+          command -v xcodegen || brew install xcodegen
+          python3 -c 'import os,pathlib; p=pathlib.Path("project.yml"); n=int(os.environ["BUILD_NUMBER"]); p.write_text(p.read_text().replace("    SWIFT_VERSION:", f"    MARKETING_VERSION: \"1.0\"\n    CURRENT_PROJECT_VERSION: \"{n}\"\n    SWIFT_VERSION:"))'
+          xcodegen generate
+          xcode-project use-profiles
+      - name: Build signed IPA
+        script: xcode-project build-ipa --project VetAnalysis.xcodeproj --scheme VetAnalysis
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
