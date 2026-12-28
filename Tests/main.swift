@@ -98,3 +98,24 @@ precondition(LabTable.metadata([cell("Species: Horse")]).species == [.horse])
 precondition(LabTable.metadata([cell("Especie: Pogona vitticeps")]).species == [.pogona])
 precondition(AppLanguage.en(Species.potbelly.title) == "Vietnamese Potbellied Pig")
 print("Additional species tests passed")
+
+// All selectable profiles must resolve to a local, packaged animal icon.
+let speciesIconAssets = Set(Species.allCases.map(\.iconAsset))
+precondition(speciesIconAssets.count == 15)
+precondition(Species.dog.iconAsset == "species-dog" && Species.cat.iconAsset == "species-cat")
+precondition(Species.pig.iconAsset != Species.potbelly.iconAsset)
+precondition(Species.chelonians.allSatisfy { $0.iconAsset == "species-chelonians" })
+precondition(Species.snakes.allSatisfy { $0.iconAsset == "species-snakes" })
+precondition(Species.lizards.allSatisfy { $0.iconAsset == ($0 == .panther ? "species-chameleon" : "species-lizards") })
+for asset in speciesIconAssets {
+    let directory = URL(fileURLWithPath: "VetAnalysis/Assets.xcassets/\(asset).imageset", isDirectory: true)
+    let manifest = try Data(contentsOf: directory.appendingPathComponent("Contents.json"))
+    let info = try JSONSerialization.jsonObject(with: manifest) as? [String: Any]
+    let images = info?["images"] as? [[String: Any]] ?? []
+    precondition(!images.isEmpty, asset)
+    for image in images {
+        guard let filename = image["filename"] as? String else { preconditionFailure("Missing filename in \(asset)") }
+        precondition(FileManager.default.fileExists(atPath: directory.appendingPathComponent(filename).path), asset)
+    }
+}
+print("Species icon resource tests passed")

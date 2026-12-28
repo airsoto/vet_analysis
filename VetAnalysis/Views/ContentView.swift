@@ -34,9 +34,18 @@ struct ContentView: View {
         notice = nil
     }
 
-    private func tile(_ icon: String, _ name: String, selected: Bool) -> some View {
+    private func speciesImage(_ asset: String) -> Image {
+        Image(asset).renderingMode(.original)
+    }
+
+    private func tile(_ icon: Image, _ name: String, selected: Bool) -> some View {
         VStack(spacing: 6) {
-            Text(icon).font(.system(size: 32)).accessibilityHidden(true)
+            icon.resizable().scaledToFit()
+                .frame(width: 42, height: 42)
+                .foregroundStyle(Color.indigo)
+                .padding(5)
+                .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 12))
+                .accessibilityHidden(true)
             Text(name).font(.subheadline.bold()).lineLimit(2, reservesSpace: true)
                 .minimumScaleFactor(0.75).multilineTextAlignment(.center)
         }
@@ -51,9 +60,24 @@ struct ContentView: View {
     private func choices(_ list: [Species]) -> some View {
         ForEach(list) { item in
             Button { select(item) } label: {
-                Text("\(item.icon) \(tr(item.title))")
+                Label {
+                    Text(tr(item.title) + (item == species ? " ✓" : ""))
+                } icon: {
+                    speciesImage(item.iconAsset)
+                }
                 if let latin = item.scientific { Text(latin) }
-                if item == species { Image(systemName: "checkmark") }
+            }
+        }
+    }
+
+    private func speciesMenu(_ title: String, icon: String, list: [Species]) -> some View {
+        Menu {
+            choices(list)
+        } label: {
+            Label {
+                Text(tr(title))
+            } icon: {
+                speciesImage(icon)
             }
         }
     }
@@ -62,17 +86,17 @@ struct ContentView: View {
         HStack(spacing: 8) {
             ForEach([Species.dog, Species.cat]) { choice in
                 Button { select(choice) } label: {
-                    tile(choice.icon, tr(choice.title), selected: choice == species)
+                    tile(speciesImage(choice.iconAsset), tr(choice.title), selected: choice == species)
                 }.buttonStyle(.plain)
             }
             Menu {
                 choices(Species.other)
                 Divider()
-                Menu("🐢 " + tr("Quelonios")) { choices(Species.chelonians) }
-                Menu("🐍 " + tr("Serpientes")) { choices(Species.snakes) }
-                Menu("🦎 " + tr("Lagartos")) { choices(Species.lizards) }
+                speciesMenu("Quelonios", icon: Species.longNeck.iconAsset, list: Species.chelonians)
+                speciesMenu("Serpientes", icon: Species.carpet.iconAsset, list: Species.snakes)
+                speciesMenu("Lagartos", icon: Species.pogona.iconAsset, list: Species.lizards)
             } label: {
-                tile(species.isDogOrCat ? "🐾" : species.icon,
+                tile(species.isDogOrCat ? Image(systemName: "pawprint.fill") : speciesImage(species.iconAsset),
                      tr(species.isDogOrCat ? "Otras especies" : species.title) + " ˅",
                      selected: !species.isDogOrCat)
             }.buttonStyle(.plain)

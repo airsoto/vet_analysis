@@ -119,6 +119,12 @@ struct HelpView: View {
                     Text(tr("Corrige el nombre si es necesario. Pulsa la estrella del resumen para guardar una copia local del texto sin imágenes. Si lo modificas, puedes guardar otra versión."))
                     Text(tr("Abre la estrella de inicio para consultar favoritos. Desliza una fila a la izquierda para eliminarla. Usa Compartir en el resumen para exportar texto o PDF."))
                 }
+                Section(tr("Créditos de iconos")) {
+                    Link("Animals 19 / Animals 30 · SVG Repo", destination: URL(string: "https://www.svgrepo.com/page/licensing/#SVG%20Repo")!)
+                    Link("Piglet · vectordoodle (CC BY)", destination: URL(string: "https://www.svgrepo.com/svg/452924/piglet/")!)
+                    Link(tr("Licencia CC BY"), destination: URL(string: "https://www.svgrepo.com/page/licensing/#CC%20Attribution")!)
+                    Text(tr("Icono Piglet adaptado de tamaño y color para el modo oscuro.")).font(.footnote)
+                }
             }
             .navigationTitle(tr("Cómo usar Vet Analysis"))
             .navigationBarTitleDisplayMode(.inline)
