@@ -430,7 +430,7 @@
       "Gatos": "20-65"
     }
   },
-    "Coagulación": {
+  "Coagulación": {
     "Antitrombina III (%)": {
       "Perros": "90-110",
       "Gatos": "100-130"
@@ -457,237 +457,251 @@
     }
   },
   "Líquido cefalorraquídeo (LCR)": {
-  "Perros": {
-    "Aspecto y color": [
-      "Transparente e incoloro (normal).",
-      "Turbio: recuento celular >200 células nucleadas/µl o ≥400–700 eritrocitos/µl.",
-      "Amarillo o xantocrómico: aparece 4–6 h tras hemorragia subaracnoidea y puede persistir 3–4 semanas.",
-      "Rojizo (>6.000 eritrocitos/µl): hemorragia reciente o contaminación durante la punción."
-    ],
-    "Recuentos celulares": {
-      "Nota": "Realizar los recuentos antes de 30 minutos por el bajo contenido proteico del LCR.",
-      "Células nucleadas (cél/µl)": "<3",
-      "Eritrocitos (cél/µl)": "<30"
-    },
-    "Proteínas totales (mg/dl)": {
-      "Cisterna magna": "<25",
-      "Cisterna lumbar": "<40"
-    }
-  },
-  "Gatos": {
-    "Aspecto y color": [
-      "Transparente e incoloro (normal).",
-      "Turbio: recuento celular >200 células nucleadas/µl o ≥400–700 eritrocitos/µl.",
-      "Amarillo o xantocrómico: aparece 4–6 h tras hemorragia subaracnoidea y puede persistir 3–4 semanas.",
-      "Rojizo (>6.000 eritrocitos/µl): hemorragia reciente o contaminación durante la punción."
-    ],
-    "Recuentos celulares": {
-      "Nota": "Realizar los recuentos antes de 30 minutos por el bajo contenido proteico del LCR.",
-      "Células nucleadas (cél/µl)": "<2",
-      "Eritrocitos (cél/µl)": "<30"
-    },
-    "Proteínas totales (mg/dl)": {
-      "Cisterna magna": "<25",
-      "Cisterna lumbar": "<40"
-    }
-  }
-},
-"LÍQUIDO PLEURAL / PERICÁRDICO / PERITONEAL": {
-  "Perros": {
-    "Proteínas (g/dl)": {
-      "Trasudado puro": "<2,5",
-      "Trasudado modificado": "2,5-7,5",
-      "Exudado": "<3,0"
-    },
-    "Células nucleadas (cél/µl)": {
-      "Trasudado puro": "<1.500",
-      "Trasudado modificado": "1.000-7.000",
-      "Exudado": ">7.000"
-    }
-  },
-  "Gatos": {
-    "Proteínas (g/dl)": {
-      "Trasudado puro": "<2,5",
-      "Trasudado modificado": "2,5-7,5",
-      "Exudado": "<3,0"
-    },
-    "Células nucleadas (cél/µl)": {
-      "Trasudado puro": "<1.500",
-      "Trasudado modificado": "1.000-7.000",
-      "Exudado": ">7.000"
-    }
-  }
-},
-"LÍQUIDO SINOVIAL": {
-  "Perros": {
-    "Normal": {
-      "Color": "Transparente e incoloro",
-      "Viscosidad": "Normal",
-      "Hematies": "Ninguno",
-      "Células nucleadas (cél/µl)": "<3.000",
-      "Celularidad": "—"
-    },
-    "Artropatías degenerativas": {
-      "Color": "Amarillo pálido",
-      "Viscosidad": "Normal o ↓ ligera",
-      "Hematies": "Pocos",
-      "Células nucleadas (cél/µl)": "1.000-5.000",
-      "Celularidad": "Predominio de células mononucleares"
-    },
-    "Hemartrosis": {
-      "Color": "Rojo",
-      "Viscosidad": "—",
-      "Hematies": "Abundantes",
-      "Células nucleadas (cél/µl)": "3.000-10.000",
-      "Celularidad": "—"
-    },
-    "Artropatías inflamatorias": {
-      "Artritis erosiva": {
-        "Color": "Amarillo",
-        "Viscosidad": "↓",
-        "Hematies": "Pocos",
-        "Células nucleadas (cél/µl)": "8.000-40.000",
-        "Celularidad": "Predominio de PMN (75-85%)"
+    "Perros": {
+      "Aspecto y color": [
+        "Transparente e incoloro (normal).",
+        "Turbio: recuento celular >200 células nucleadas/µl o ≥400–700 eritrocitos/µl.",
+        "Amarillo o xantocrómico: aparece 4–6 h tras hemorragia subaracnoidea y puede persistir 3–4 semanas.",
+        "Rojizo (>6.000 eritrocitos/µl): hemorragia reciente o contaminación durante la punción."
+      ],
+      "Recuentos celulares": {
+        "Nota": "Realizar los recuentos antes de 30 minutos por el bajo contenido proteico del LCR.",
+        "Células nucleadas (cél/µl)": "<3",
+        "Eritrocitos (cél/µl)": "<30"
       },
-      "Artritis no erosiva": {
-        "Color": "Amarillo",
-        "Viscosidad": "↓",
-        "Hematies": "Pocos",
-        "Células nucleadas (cél/µl)": "10.000-100.000",
-        "Celularidad": "Predominio de PMN (40-65%)"
+      "Proteínas totales (mg/dl)": {
+        "Cisterna magna": "<25",
+        "Cisterna lumbar": "<40"
       }
     },
-    "Artropatías infecciosas": {
-      "Color": "Gris turbio",
-      "Viscosidad": "↓",
-      "Hematies": "Bastantes",
-      "Células nucleadas (cél/µl)": "80.000-300.000",
-      "Celularidad": "Predominio de PMN (>90%)"
+    "Gatos": {
+      "Aspecto y color": [
+        "Transparente e incoloro (normal).",
+        "Turbio: recuento celular >200 células nucleadas/µl o ≥400–700 eritrocitos/µl.",
+        "Amarillo o xantocrómico: aparece 4–6 h tras hemorragia subaracnoidea y puede persistir 3–4 semanas.",
+        "Rojizo (>6.000 eritrocitos/µl): hemorragia reciente o contaminación durante la punción."
+      ],
+      "Recuentos celulares": {
+        "Nota": "Realizar los recuentos antes de 30 minutos por el bajo contenido proteico del LCR.",
+        "Células nucleadas (cél/µl)": "<2",
+        "Eritrocitos (cél/µl)": "<30"
+      },
+      "Proteínas totales (mg/dl)": {
+        "Cisterna magna": "<25",
+        "Cisterna lumbar": "<40"
+      }
     }
   },
-  "Gatos": {
-    "Normal": {
-      "Color": "Transparente e incoloro",
-      "Viscosidad": "Normal",
-      "Hematies": "Ninguno",
-      "Células nucleadas (cél/µl)": "<3.000",
-      "Celularidad": "—"
-    },
-    "Artropatías degenerativas": {
-      "Color": "Amarillo pálido",
-      "Viscosidad": "Normal o ↓ ligera",
-      "Hematies": "Pocos",
-      "Células nucleadas (cél/µl)": "1.000-5.000",
-      "Celularidad": "Predominio de células mononucleares"
-    },
-    "Hemartrosis": {
-      "Color": "Rojo",
-      "Viscosidad": "—",
-      "Hematies": "Abundantes",
-      "Células nucleadas (cél/µl)": "3.000-10.000",
-      "Celularidad": "—"
-    },
-    "Artropatías inflamatorias": {
-      "Artritis erosiva": {
-        "Color": "Amarillo",
-        "Viscosidad": "↓",
-        "Hematies": "Pocos",
-        "Células nucleadas (cél/µl)": "8.000-40.000",
-        "Celularidad": "Predominio de PMN (75-85%)"
+  "LÍQUIDO PLEURAL / PERICÁRDICO / PERITONEAL": {
+    "Perros": {
+      "Proteínas (g/dl)": {
+        "Trasudado puro": "<2,5",
+        "Trasudado modificado": "2,5-7,5",
+        "Exudado": "<3,0"
       },
-      "Artritis no erosiva": {
-        "Color": "Amarillo",
-        "Viscosidad": "↓",
-        "Hematies": "Pocos",
-        "Células nucleadas (cél/µl)": "10.000-100.000",
-        "Celularidad": "Predominio de PMN (40-65%)"
+      "Células nucleadas (cél/µl)": {
+        "Trasudado puro": "<1.500",
+        "Trasudado modificado": "1.000-7.000",
+        "Exudado": ">7.000"
       }
     },
-    "Artropatías infecciosas": {
-      "Color": "Gris turbio",
-      "Viscosidad": "↓",
-      "Hematies": "Bastantes",
-      "Células nucleadas (cél/µl)": "80.000-300.000",
-      "Celularidad": "Predominio de PMN (>90%)"
+    "Gatos": {
+      "Proteínas (g/dl)": {
+        "Trasudado puro": "<2,5",
+        "Trasudado modificado": "2,5-7,5",
+        "Exudado": "<3,0"
+      },
+      "Células nucleadas (cél/µl)": {
+        "Trasudado puro": "<1.500",
+        "Trasudado modificado": "1.000-7.000",
+        "Exudado": ">7.000"
+      }
+    }
+  },
+  "LÍQUIDO SINOVIAL": {
+    "Perros": {
+      "Normal": {
+        "Color": "Transparente e incoloro",
+        "Viscosidad": "Normal",
+        "Hematies": "Ninguno",
+        "Células nucleadas (cél/µl)": "<3.000",
+        "Celularidad": "—"
+      },
+      "Artropatías degenerativas": {
+        "Color": "Amarillo pálido",
+        "Viscosidad": "Normal o ↓ ligera",
+        "Hematies": "Pocos",
+        "Células nucleadas (cél/µl)": "1.000-5.000",
+        "Celularidad": "Predominio de células mononucleares"
+      },
+      "Hemartrosis": {
+        "Color": "Rojo",
+        "Viscosidad": "—",
+        "Hematies": "Abundantes",
+        "Células nucleadas (cél/µl)": "3.000-10.000",
+        "Celularidad": "—"
+      },
+      "Artropatías inflamatorias": {
+        "Artritis erosiva": {
+          "Color": "Amarillo",
+          "Viscosidad": "↓",
+          "Hematies": "Pocos",
+          "Células nucleadas (cél/µl)": "8.000-40.000",
+          "Celularidad": "Predominio de PMN (75-85%)"
+        },
+        "Artritis no erosiva": {
+          "Color": "Amarillo",
+          "Viscosidad": "↓",
+          "Hematies": "Pocos",
+          "Células nucleadas (cél/µl)": "10.000-100.000",
+          "Celularidad": "Predominio de PMN (40-65%)"
+        }
+      },
+      "Artropatías infecciosas": {
+        "Color": "Gris turbio",
+        "Viscosidad": "↓",
+        "Hematies": "Bastantes",
+        "Células nucleadas (cél/µl)": "80.000-300.000",
+        "Celularidad": "Predominio de PMN (>90%)"
+      }
+    },
+    "Gatos": {
+      "Normal": {
+        "Color": "Transparente e incoloro",
+        "Viscosidad": "Normal",
+        "Hematies": "Ninguno",
+        "Células nucleadas (cél/µl)": "<3.000",
+        "Celularidad": "—"
+      },
+      "Artropatías degenerativas": {
+        "Color": "Amarillo pálido",
+        "Viscosidad": "Normal o ↓ ligera",
+        "Hematies": "Pocos",
+        "Células nucleadas (cél/µl)": "1.000-5.000",
+        "Celularidad": "Predominio de células mononucleares"
+      },
+      "Hemartrosis": {
+        "Color": "Rojo",
+        "Viscosidad": "—",
+        "Hematies": "Abundantes",
+        "Células nucleadas (cél/µl)": "3.000-10.000",
+        "Celularidad": "—"
+      },
+      "Artropatías inflamatorias": {
+        "Artritis erosiva": {
+          "Color": "Amarillo",
+          "Viscosidad": "↓",
+          "Hematies": "Pocos",
+          "Células nucleadas (cél/µl)": "8.000-40.000",
+          "Celularidad": "Predominio de PMN (75-85%)"
+        },
+        "Artritis no erosiva": {
+          "Color": "Amarillo",
+          "Viscosidad": "↓",
+          "Hematies": "Pocos",
+          "Células nucleadas (cél/µl)": "10.000-100.000",
+          "Celularidad": "Predominio de PMN (40-65%)"
+        }
+      },
+      "Artropatías infecciosas": {
+        "Color": "Gris turbio",
+        "Viscosidad": "↓",
+        "Hematies": "Bastantes",
+        "Células nucleadas (cél/µl)": "80.000-300.000",
+        "Celularidad": "Predominio de PMN (>90%)"
+      }
+    }
+  },
+  "Lavado broncoalveolar": {
+    "Perro": {
+      "Macrófagos": "71%",
+      "Neutrófilos": "5%",
+      "Eosinófilos": "5%",
+      "Linfocitos": "17%",
+      "Mastocitos": "2%"
+    },
+    "Gato": {
+      "Macrófagos": "70%",
+      "Neutrófilos": "6%",
+      "Eosinófilos": "18%",
+      "Linfocitos": "4%",
+      "Mastocitos": "1%"
+    }
+  },
+  "Urianálisis": {
+    "Determinación de elementos anormales": {
+      "Densidad (gravedad específica)": {
+        "Perros": "1,015–1,045",
+        "Gatos": "1,025–1,060"
+      },
+      "pH": {
+        "Perros": "5–7",
+        "Gatos": "5–7",
+        "Nota": "En herbívoros suele ser básico."
+      },
+      "Proteínas (tira reactiva)": [
+        "Si densidad <1,020: no proteinuria.",
+        "Si densidad <1,035: proteinuria <30 mg/dl (+).",
+        "Orinas hiperdensas: la proteinuria nunca supera ~100 mg/dl (++)."
+      ],
+      "Glucosa": [
+        "Negativo.",
+        "Glucosuria fisiológica 2–10 mg/dl puede aparecer de forma normal."
+      ],
+      "Cuerpos cetónicos": "Negativo",
+      "Bilirrubina": {
+        "Perros": "Negativo o 1+ (si la densidad es normal).",
+        "Gatos": "Negativo"
+      },
+      "Urobilinógeno": "Sin importancia clínica",
+      "Sangre (hematuria/hemoglobinuria/mioglobinuria)": "Negativo",
+      "Leucocitos (tira reactiva)": "Negativo",
+      "Nitritos": "Negativo"
+    },
+    "Estudio del sedimento (por campo 40×)": {
+      "Eritrocitos/40×": {
+        "Micción espontánea": "0–8",
+        "Sondaje": "0–5",
+        "Cistocentesis": "0–3"
+      },
+      "Leucocitos/40×": {
+        "Micción espontánea": "0–8",
+        "Sondaje": "0–5",
+        "Cistocentesis": "0–3"
+      },
+      "Células/40×": {
+        "Escamosas": "0–1",
+        "Transicionales": "0–2",
+        "Túbulo renal": "Muy escasas"
+      },
+      "Cilindros/40×": {
+        "Hialinos": "0–2",
+        "Granulosos": "0–1"
+      },
+      "Cristales/40×": {
+        "Observación": "Ausencia o muy escasos.",
+        "Tipos frecuentes": [
+          "Fosfato amorfo",
+          "Uratos amorfos",
+          "Oxalato cálcico",
+          "Estruvita (más frecuente en orinas viejas)"
+        ]
+      },
+      "Bacterias/40×": "Ausencia"
+    }
+  },
+  "Gasometría arterial": {
+    "pH arterial": {
+      "Perros": "7,35-7,46"
+    },
+    "pCO₂ arterial (mmHg)": {
+      "Perros": "31-43"
+    },
+    "Bicarbonato (HCO₃⁻) (mmol/L)": {
+      "Perros": "19-26"
+    },
+    "Anión gap (mEq/L)": {
+      "Perros": "9-16"
     }
   }
-},
-"Lavado broncoalveolar": {
-  "Perro": {
-    "Macrófagos": "71%",
-    "Neutrófilos": "5%",
-    "Eosinófilos": "5%",
-    "Linfocitos": "17%",
-    "Mastocitos": "2%"
-  },
-  "Gato": {
-    "Macrófagos": "70%",
-    "Neutrófilos": "6%",
-    "Eosinófilos": "18%",
-    "Linfocitos": "4%",
-    "Mastocitos": "1%"
-  }
-},
-"Urianálisis": {
-  "Determinación de elementos anormales": {
-    "Densidad (gravedad específica)": {
-      "Perros": "1,015–1,045",
-      "Gatos": "1,025–1,060"
-    },
-    "pH": {
-      "Perros": "5–7",
-      "Gatos": "5–7",
-      "Nota": "En herbívoros suele ser básico."
-    },
-    "Proteínas (tira reactiva)": [
-      "Si densidad <1,020: no proteinuria.",
-      "Si densidad <1,035: proteinuria <30 mg/dl (+).",
-      "Orinas hiperdensas: la proteinuria nunca supera ~100 mg/dl (++)."
-    ],
-    "Glucosa": [
-      "Negativo.",
-      "Glucosuria fisiológica 2–10 mg/dl puede aparecer de forma normal."
-    ],
-    "Cuerpos cetónicos": "Negativo",
-    "Bilirrubina": {
-      "Perros": "Negativo o 1+ (si la densidad es normal).",
-      "Gatos": "Negativo"
-    },
-    "Urobilinógeno": "Sin importancia clínica",
-    "Sangre (hematuria/hemoglobinuria/mioglobinuria)": "Negativo",
-    "Leucocitos (tira reactiva)": "Negativo",
-    "Nitritos": "Negativo"
-  },
-  "Estudio del sedimento (por campo 40×)": {
-    "Eritrocitos/40×": {
-      "Micción espontánea": "0–8",
-      "Sondaje": "0–5",
-      "Cistocentesis": "0–3"
-    },
-    "Leucocitos/40×": {
-      "Micción espontánea": "0–8",
-      "Sondaje": "0–5",
-      "Cistocentesis": "0–3"
-    },
-    "Células/40×": {
-      "Escamosas": "0–1",
-      "Transicionales": "0–2",
-      "Túbulo renal": "Muy escasas"
-    },
-    "Cilindros/40×": {
-      "Hialinos": "0–2",
-      "Granulosos": "0–1"
-    },
-    "Cristales/40×": {
-      "Observación": "Ausencia o muy escasos.",
-      "Tipos frecuentes": [
-        "Fosfato amorfo",
-        "Uratos amorfos",
-        "Oxalato cálcico",
-        "Estruvita (más frecuente en orinas viejas)"
-      ]
-    },
-    "Bacterias/40×": "Ausencia"
-  }
-}
 }
