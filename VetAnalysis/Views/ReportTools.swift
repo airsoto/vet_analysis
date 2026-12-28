@@ -102,7 +102,7 @@ struct HelpView: View {
         NavigationStack {
             List {
                 Section(tr("1. Paciente")) {
-                    Text(tr("Selecciona la especie y la edad. Usa un solo paciente por análisis."))
+                    Text(tr("Selecciona la especie. En reptiles, elige también el perfil concreto. Para perros y gatos, indica la edad. Usa un solo paciente por análisis."))
                 }
                 Section(tr("2. Foto o archivo")) {
                     Text(tr("Pulsa Cámara. Sitúa el móvil paralelo al papel, sin reflejos. Enfoca e incluye nombres, resultados, unidades y rangos."))

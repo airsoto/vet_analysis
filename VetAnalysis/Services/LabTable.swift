@@ -99,6 +99,18 @@ enum LabTable {
                !value.isEmpty, value.count <= 80, !names.contains(where: { key($0) == key(value) }) {
                 names.append(value)
             }
+            if let raw = capture(#"(?i)(?:^|\s)(?:especie|species)\s*[:=]\s*(.+?)(?=\s+(?:raza|breed|sex|sexo|edad|age|fecha|date)\s*:|$)"#, line) {
+                let name = key(raw)
+                let synonyms: [String: Species] = ["cattle": .cow, "bovine": .cow, "bovino": .cow,
+                    "equine": .horse, "equino": .horse, "porcino": .pig, "swine": .pig, "porcine": .pig,
+                    "ovine": .sheep, "ovino": .sheep, "caprine": .goat, "caprino": .goat,
+                    "potbelliedpig": .potbelly, "struthiocamelus": .ostrich, "lamaglama": .llama]
+                let known = synonyms[name] ?? Species.allCases.first { item in
+                    name == key(item.title) || name == key(AppLanguage.en(item.title)) ||
+                    (item.scientific.map { key($0) == name } ?? false)
+                }
+                if let known, !species.contains(known) { species.append(known) }
+            }
             let headerSpecies = position < 4 ? capture(#"(?i)\b(canine|feline|canina|felina|canino|felino)\b"#, line) : nil
             if let value = capture(#"(?i)(?:^|\s)(?:especie|species)\s*[:=]?\s*(canino|canina|canine|perro|dog|felino|felina|feline|gato|cat)\b"#, line) ?? headerSpecies {
                 let found: Species = ["canino","canina","canine","perro","dog"].contains(key(value)) ? .dog : .cat
@@ -128,6 +140,7 @@ enum LabTable {
         var urinary = urineHint || isUrine(parts)
         if urinary, let firstPanel = grouped.compactMap({ panel($0) }).first { urinary = firstPanel }
         var urineParameters = [String: Parameter]()
+        var percentages = [String: Parameter]()
         var index = [String: Parameter]()
         let isGasometry = parts.contains {
             let s = key($0.text)
@@ -137,7 +150,18 @@ enum LabTable {
             let extra = (aliases[p.name] ?? "").components(separatedBy: "|")
             for title in [p.name, AppLanguage.en(p.name)] + extra + p.aliases {
                 let k = key(title)
-                if p.category == "Urianálisis" && !k.isEmpty { urineParameters[k] = p }
+                if p.category == "Urianálisis" && !k.isEmpty {
+                    urineParameters[k] = p
+                    if !species.isDogOrCat && (isGasometry || p.name == "pH") { continue }
+                }
+                if !species.isDogOrCat && p.unit == "%" && !k.isEmpty {
+                    if percentages[k] == nil { percentages[k] = p }
+                    if index[k] != nil { continue }
+                }
+                if !species.isDogOrCat && p.unit != "%" && index[k]?.unit == "%" {
+                    index[k] = p
+                    continue
+                }
                 if k == "ag" && p.name == "Índice Alb/Glob" && isGasometry { continue }
                 if k.isEmpty || (p.name == "pH arterial" && k == "ph" && !isGasometry) { continue }
                 if isGasometry && k == "ph" && p.name == "pH arterial" { index[k] = p; continue }
@@ -157,7 +181,8 @@ enum LabTable {
             let original = cells.map(\.text).joined(separator: " ")
             let text = original.replacingOccurrences(of: #"(?:[.·…]\s*){2,}"#, with: " ", options: .regularExpression)
                 .trimmingCharacters(in: .whitespaces)
-            if let extra = supplemental(text, cells: cells, species: species, urine: urinary) {
+            if let extra = supplemental(text, cells: cells, species: species, urine: urinary),
+               !(extra.parameter.name == "BUN" && index["bun"] != nil) {
                 if seen.insert(extra.parameter.id).inserted { result.append(extra) }
                 continue
             }
@@ -182,7 +207,12 @@ enum LabTable {
                     }
                 }
                 if lookup.contains("/") && !["albuminaglobulinas","albuminglobulinratio","indicealbglob","agratio","ag","albglob","astsgot","altsgpt","astgot","gotast","altgpt","gptalt"].contains(key(lookup)) { continue }
-                guard let p = index[key(lookup)] else { continue }
+                let labelKey = key(lookup)
+                guard var p = index[labelKey] else { continue }
+                if !urinary, (prefix.contains("%") || ns.substring(from: offset).range(of: #"^\d+(?:[.,]\d+)?\s*(?:[HL↑↓*]\s*)?%"#, options: .regularExpression) != nil), let percentage = percentages[labelKey] {
+                    p = percentage
+                    if prefix.contains("%") { prefixUnit = "%" }
+                }
                 let tail = ns.substring(from: offset)
                 guard let m = regex.firstMatch(in: tail, range: NSRange(location: 0, length: (tail as NSString).length)),
                       let v = Double((tail as NSString).substring(with: m.range(at: 1)).replacingOccurrences(of: ",", with: ".")), v.isFinite else { break }
@@ -212,7 +242,7 @@ enum LabTable {
                     if factor(from: candidate, to: expected) != nil { foundUnit = candidate; break }
                 }
             }
-            let dimensionless = ["Densidad", "pH", "pH arterial", "Índice Alb/Glob", "Albúmina/globulinas"].contains(p.name) &&
+            let dimensionless = ["UPC", "M:E", "Densidad", "pH", "pH arterial", "Índice Alb/Glob", "Albúmina/globulinas"].contains(p.name) &&
                 expected.isEmpty && (rest.isEmpty || rest.range(of: #"^\d+(?:[.,]\d+)?\s*[-–—]\s*\d+(?:[.,]\d+)?$"#, options: .regularExpression) != nil)
             let multiplier = foundUnit.flatMap { factor(from: $0, to: expected) }
             var value = v

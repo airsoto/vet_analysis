@@ -19,10 +19,16 @@ struct SummaryView: View {
         return scans.flatMap(\.patientNames).filter { seen.insert(LabTable.key($0)).inserted }
     }
     private var detectedSpecies: [Species] { Species.allCases.filter { value in scans.contains { $0.detectedSpecies.contains(value) } } }
+    private var speciesLabel: String {
+        tr(species.title) + (species.scientific.map { " · " + $0 } ?? "")
+    }
     private var mismatch: Bool { detectedSpecies.contains { $0 != species } }
     private var patient: String { editedName ?? (detectedNames.count == 1 ? detectedNames[0] : "") }
     private var warnings: [String] {
         var items = [String]()
+        if species == .longNeck || species == .shortNeck {
+            items.append(tr("Datos publicados en hembras grávidas."))
+        }
         if mismatch {
             items.append(tr("Aviso: la especie detectada no coincide con la seleccionada. Verifica la especie y vuelve a analizar."))
         }
@@ -60,7 +66,7 @@ struct SummaryView: View {
                     if !detectedNames.isEmpty {
                         LabeledContent(tr("Nombre detectado"), value: detectedNames.joined(separator: ", "))
                     }
-                    LabeledContent(tr("Especie"), value: tr(species.title))
+                    LabeledContent(tr("Especie"), value: speciesLabel)
                     if !detectedSpecies.isEmpty {
                         LabeledContent(tr("Especie detectada"), value: detectedSpecies.map { tr($0.title) }.joined(separator: ", "))
                     }
@@ -171,7 +177,7 @@ struct SummaryView: View {
         var lines = ["VET ANALYSIS — \(tr("Resumen orientativo"))",
                      "\(tr("Nombre del paciente")): \(patient.isEmpty ? tr("No identificada") : patient)",
                      "\(tr("Nombre detectado")): \(detectedNames.joined(separator: ", "))",
-                     "\(tr("Especie")): \(tr(species.title))"]
+                     "\(tr("Especie")): \(speciesLabel)"]
         if !detectedSpecies.isEmpty {
             lines.append("\(tr("Especie detectada")): \(detectedSpecies.map { tr($0.title) }.joined(separator: ", "))")
         }

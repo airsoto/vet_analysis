@@ -26,6 +26,76 @@ struct ContentView: View {
     @State private var showSummary = false
 
 
+    private func select(_ choice: Species) {
+        guard choice != species else { return }
+        if !choice.isDogOrCat { age = "adult" }
+        species = choice
+        scans = []
+        notice = nil
+    }
+
+    private func tile(_ icon: String, _ name: String, selected: Bool) -> some View {
+        VStack(spacing: 6) {
+            Text(icon).font(.system(size: 32)).accessibilityHidden(true)
+            Text(name).font(.subheadline.bold()).lineLimit(2, reservesSpace: true)
+                .minimumScaleFactor(0.75).multilineTextAlignment(.center)
+        }
+        .padding(.horizontal, 3).padding(.vertical, 10)
+        .frame(maxWidth: .infinity)
+        .foregroundStyle(selected ? Color.white : Color.primary)
+        .background(selected ? Color.indigo : Color(uiColor: .secondarySystemGroupedBackground))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func choices(_ list: [Species]) -> some View {
+        ForEach(list) { item in
+            Button { select(item) } label: {
+                Text("\(item.icon) \(tr(item.title))")
+                if let latin = item.scientific { Text(latin) }
+                if item == species { Image(systemName: "checkmark") }
+            }
+        }
+    }
+
+    @ViewBuilder private var speciesPicker: some View {
+        HStack(spacing: 8) {
+            ForEach([Species.dog, Species.cat]) { choice in
+                Button { select(choice) } label: {
+                    tile(choice.icon, tr(choice.title), selected: choice == species)
+                }.buttonStyle(.plain)
+            }
+            Menu {
+                choices(Species.other)
+                Divider()
+                Menu("🐢 " + tr("Quelonios")) { choices(Species.chelonians) }
+                Menu("🐍 " + tr("Serpientes")) { choices(Species.snakes) }
+                Menu("🦎 " + tr("Lagartos")) { choices(Species.lizards) }
+            } label: {
+                tile(species.isDogOrCat ? "🐾" : species.icon,
+                     tr(species.isDogOrCat ? "Otras especies" : species.title) + " ˅",
+                     selected: !species.isDogOrCat)
+            }.buttonStyle(.plain)
+        }
+        if species.isDogOrCat {
+            Picker(tr("Edad"), selection: $age) {
+                Text(tr("Adulto")).tag("adult")
+                Text(tr(species == .cat ? "Gatito" : "Cachorro")).tag("puppy")
+            }.pickerStyle(.segmented)
+                .onChange(of: age) { _, _ in scans = []; notice = nil }
+        } else {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(tr(species.title)).bold()
+                if let latin = species.scientific { Text(latin).italic() }
+                Text(tr("Comprueba los intervalos del laboratorio, la edad y el método antes de interpretar el informe."))
+                    .foregroundStyle(.secondary)
+                if species == .longNeck || species == .shortNeck {
+                    Text(tr("Datos publicados en hembras grávidas.")).foregroundStyle(.orange)
+                }
+            }.font(.footnote)
+        }
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -34,31 +104,7 @@ struct ContentView: View {
                     Text(tr("Importa o fotografía una analítica para revisar sus parámetros."))
                         .foregroundStyle(.secondary).font(.subheadline)
 
-                    HStack(spacing: 12) {
-                        ForEach(Species.allCases) { choice in
-                            Button {
-                                species = choice
-                                scans = []
-                                notice = nil
-                            } label: {
-                                VStack(spacing: 8) {
-                                    Image(systemName: choice.icon).font(.system(size: 32))
-                                    Text(tr(choice.title)).font(.subheadline.bold())
-                                }
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 16)
-                                .foregroundStyle(species == choice ? .white : .primary)
-                                .background(species == choice ? Color.indigo : Color(uiColor: .secondarySystemGroupedBackground))
-                                .clipShape(RoundedRectangle(cornerRadius: 16))
-                            }.buttonStyle(.plain)
-                        }
-                    }
-
-                    Picker(tr("Edad"), selection: $age) {
-                        Text(tr("Adulto")).tag("adult")
-                        Text(tr(species == .cat ? "Gatito" : "Cachorro")).tag("puppy")
-                    }.pickerStyle(.segmented)
-                        .onChange(of: age) { _, _ in scans = []; notice = nil }
+                    speciesPicker
 
                     HStack(spacing: 5) { importButtons }
                         .font(.caption.weight(.semibold))

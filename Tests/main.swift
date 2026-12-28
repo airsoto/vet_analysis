@@ -69,3 +69,32 @@ print("Synonym and urinalysis tests passed")
 let mixedPanels = read([cell("Hemograma", 0, 0.9), cell("WBC 5 K/µL", 0, 0.8),
                         cell("Urinalysis", 0, 0.7), cell("WBC 1-3", 0, 0.6)])
 precondition(mixedPanels.count == 2 && mixedPanels[0].status == .low && mixedPanels[1].reportedText == "1-3")
+
+let available = Set(Species.allCases.map { $0.rawValue })
+precondition(Set(catalog.parameters.map { $0.species }) == available)
+precondition(Set(catalog.parameters.map { $0.id }).count == catalog.parameters.count)
+precondition(catalog.parameters.filter { ["dog","cat"].contains($0.species) }.count == 289)
+for species in Species.allCases {
+    precondition(catalog.parameters.contains { $0.species == species.rawValue && $0.limits != nil })
+}
+let speciesExamples: [(Species, String, Status)] = [(Species.cow, "HCT 34 %", Status.high),
+                                  (.horse, "HCT 34 %", .normal),
+                                  (.pig, "PCV 30 %", .low),
+                                  (.potbelly, "PCV 30 %", .normal),
+                                  (.ostrich, "PCV 44 %", .low),
+                                  (.llama, "BUN 13 mg/dL", .normal),
+                                  (.pogona, "HET 40 %", .normal),
+                                  (.pogona, "HET 5 x10^9/L", .high),
+                                  (.pogona, "Glucose 9 mmol/L", .normal),
+                                  (.pogona, "Glucose 9 mg/dL", .unchecked),
+                                  (.royal, "PCV 31 %", .high),
+                                  (.slider, "PCV 31 %", .normal),
+                                  (.shortNeck, "Uric acid 100 µmol/L", .unchecked)]
+for (species, label, expected) in speciesExamples {
+    let found = read([cell(label)], species).first
+    precondition(found?.parameter.species == species.rawValue && found?.status == expected, label)
+}
+precondition(LabTable.metadata([cell("Species: Horse")]).species == [.horse])
+precondition(LabTable.metadata([cell("Especie: Pogona vitticeps")]).species == [.pogona])
+precondition(AppLanguage.en(Species.potbelly.title) == "Vietnamese Potbellied Pig")
+print("Additional species tests passed")
