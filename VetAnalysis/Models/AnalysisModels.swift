@@ -47,6 +47,7 @@ struct Observation: Identifiable {
     var sourceValue: Double? = nil
     var sourceUnit: String? = nil
     var issue: String? = nil
+    var reportedText: String? = nil
     var manuallyConfirmed = false
     func causes(in language: AppLanguage) -> [String] {
         // These associations use narrower criteria than the catalog limits.

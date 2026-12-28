@@ -18,13 +18,13 @@ struct ContentView: View {
     private var currentObservations: [Observation] { scans.indices.contains(selectedPage) ? scans[selectedPage].observations : [] }
     @State private var analyzing = false
     @State private var notice: String?
+    @StateObject private var favorites = Favorites()
+    @State private var showHelp = false
+    @State private var showFavorites = false
     @State private var showCamera = false
     @State private var showFiles = false
     @State private var showSummary = false
 
-    private var abnormal: [Observation] {
-        results.filter { $0.status == .high || $0.status == .low }
-    }
 
     var body: some View {
         NavigationStack {
@@ -60,10 +60,11 @@ struct ContentView: View {
                     }.pickerStyle(.segmented)
                         .onChange(of: age) { _, _ in scans = []; notice = nil }
 
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 10) { importButtons.fixedSize() }
-                        VStack { importButtons }
-                    }
+                    HStack(spacing: 5) { importButtons }
+                        .font(.caption.weight(.semibold))
+                        .controlSize(.small)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.65)
 
                     if loading { ProgressView() }
                     if pages.indices.contains(selectedPage) {
@@ -84,6 +85,7 @@ struct ContentView: View {
                                 .accessibilityLabel(Text(tr("Eliminar imagen")))
                         }.buttonStyle(.bordered)
                         ImageOverlay(image: pages[selectedPage].image, observations: currentObservations)
+                            .id(ObjectIdentifier(pages[selectedPage].image))
                             .overlay { if analyzing { ScanSweep() } }
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                     } else {
@@ -99,11 +101,6 @@ struct ContentView: View {
                     }
 
                     if !results.isEmpty {
-                        HStack(spacing: 8) {
-                            metric(tr("Reconocidos"), results.count)
-                            metric(tr("Desviaciones"), abnormal.count)
-                            metric(tr("Sin evaluar"), results.filter { $0.status == .unchecked }.count)
-                        }
                         Button { showSummary = true } label: {
                             Label(tr("Ver resumen"), systemImage: "list.bullet.rectangle")
                                 .frame(maxWidth: .infinity)
@@ -136,10 +133,19 @@ struct ContentView: View {
             .navigationTitle("Vet Analysis")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItemGroup(placement: .topBarLeading) {
+                    Button { showHelp = true } label: { Image(systemName: "info.circle") }
+                        .accessibilityLabel(Text(tr("Cómo usar Vet Analysis")))
+                    Button { showFavorites = true } label: { Image(systemName: "star") }
+                        .accessibilityLabel(Text(tr("Favoritos")))
+                }
                 ToolbarItem(placement: .topBarTrailing) { LanguageButton() }
             }
             .sheet(isPresented: $showCamera) { CameraPicker { photo in load { [LabPage.photo(photo)] } } }
-            .sheet(isPresented: $showSummary) { SummaryView(scans: $scans, species: species) }
+            .onAppear { favorites.reload() }
+            .sheet(isPresented: $showHelp) { HelpView() }
+            .sheet(isPresented: $showFavorites) { FavoritesView().environmentObject(favorites) }
+            .sheet(isPresented: $showSummary) { SummaryView(scans: $scans, species: species).environmentObject(favorites) }
             .fileImporter(isPresented: $showFiles, allowedContentTypes: [.image, .pdf], allowsMultipleSelection: true) { response in
                 switch response {
                 case .success(let urls):
@@ -173,25 +179,19 @@ struct ContentView: View {
         }.tint(.indigo)
     }
 
-    private func metric(_ label: String, _ number: Int) -> some View {
-        VStack(spacing: 5) {
-            Text("\(number)").font(.title2.bold().monospacedDigit())
-            Text(label).font(.caption).foregroundStyle(.secondary)
-        }.frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
-            .background(Color(uiColor: .secondarySystemGroupedBackground))
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-    }
 
     @ViewBuilder private var importButtons: some View {
         Button { showCamera = true } label: {
-            Label(tr("Cámara"), systemImage: "camera")
+            HStack(spacing: 3) { Image(systemName: "camera"); Text(tr("Cámara")) }
+                .frame(maxWidth: .infinity, minHeight: 34)
         }.buttonStyle(.borderedProminent)
         PhotosPicker(selection: $selection, maxSelectionCount: max(1, maxPages - pages.count), matching: .images) {
-            Label(tr("Fototeca"), systemImage: "photo")
+            HStack(spacing: 3) { Image(systemName: "photo"); Text(tr("Fototeca")) }
+                .frame(maxWidth: .infinity, minHeight: 34)
         }.buttonStyle(.bordered)
         Button { showFiles = true } label: {
-            Label(tr("Archivos"), systemImage: "folder")
+            HStack(spacing: 3) { Image(systemName: "folder"); Text(tr("Archivos")) }
+                .frame(maxWidth: .infinity, minHeight: 34)
         }.buttonStyle(.bordered)
     }
 
@@ -281,22 +281,53 @@ private struct ScanSweep: View {
 struct ImageOverlay: View {
     let image: UIImage
     let observations: [Observation]
+    @State private var scale: CGFloat = 1
+    @State private var pan: CGSize = .zero
+    @GestureState private var pinch: CGFloat = 1
+    @GestureState private var drag: CGSize = .zero
+
+    private func bounded(_ size: CGSize, _ zoom: CGFloat, _ translation: CGSize) -> CGSize {
+        let x = size.width * (zoom - 1) / 2
+        let y = size.height * (zoom - 1) / 2
+        return CGSize(width: min(x, max(-x, pan.width + translation.width)),
+                      height: min(y, max(-y, pan.height + translation.height)))
+    }
+
     var body: some View {
         GeometryReader { geo in
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFit()
-                .frame(width: geo.size.width, height: geo.size.height)
-            ForEach(observations) { obs in
-                let color: Color = obs.status == .normal ? .green : obs.status == .unchecked ? .gray : .red
-                Ellipse()
-                    .stroke(color, lineWidth: 2.5)
-                    .background(color.opacity(0.08), in: Ellipse())
-                    .frame(width: max(18, obs.rect.width * geo.size.width + 10),
-                           height: max(16, obs.rect.height * geo.size.height + 8))
-                    .position(x: obs.rect.midX * geo.size.width,
-                              y: (1 - obs.rect.midY) * geo.size.height)
+            let zoom = min(6, max(1, scale * pinch))
+            ZStack {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: geo.size.width, height: geo.size.height)
+                ForEach(observations) { obs in
+                    let color: Color = obs.status == .normal ? .green : obs.status == .unchecked ? .gray : .red
+                    Ellipse()
+                        .stroke(color, lineWidth: 2.5)
+                        .background(color.opacity(0.08), in: Ellipse())
+                        .frame(width: max(18, obs.rect.width * geo.size.width + 10),
+                               height: max(16, obs.rect.height * geo.size.height + 8))
+                        .position(x: obs.rect.midX * geo.size.width,
+                                  y: (1 - obs.rect.midY) * geo.size.height)
+                }
             }
+            .scaleEffect(zoom)
+            .offset(bounded(geo.size, zoom, drag))
+            .frame(width: geo.size.width, height: geo.size.height)
+            .contentShape(Rectangle())
+            .clipped()
+            .gesture(MagnifyGesture()
+                .updating($pinch) { value, state, _ in state = value.magnification }
+                .onEnded { value in
+                    scale = min(6, max(1, scale * value.magnification))
+                    pan = bounded(geo.size, scale, .zero)
+                })
+            .gesture(DragGesture(minimumDistance: 5)
+                .updating($drag) { value, state, _ in state = value.translation }
+                .onEnded { value in pan = bounded(geo.size, scale, value.translation) },
+                including: scale > 1 ? .all : .none)
+            .onTapGesture(count: 2) { scale = 1; pan = .zero }
         }
         .aspectRatio(image.size.width / max(image.size.height, 1), contentMode: .fit)
     }

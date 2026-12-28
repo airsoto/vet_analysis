@@ -18,7 +18,7 @@ precondition(read([cell("Glucose 130 70-125 mg/dL")]).first?.status == .high)
 precondition(read([cell("GLU 5 mmol/L")]).first?.status == .unchecked)
 precondition(read([cell("Glucosa 130")]).first?.status == .unchecked)
 precondition(read([cell("ALT 75 U/L")]).first?.status == .high)
-for label in ["GLU 70-125 mg/dl", "CREA <0.3 mg/dL", "GLU 70 – 125 mg/dL", "BUN 40 mg/dL"] {
+for label in ["GLU 70-125 mg/dl", "CREA <0.3 mg/dL", "GLU 70 – 125 mg/dL"] {
     precondition(read([cell(label)]).isEmpty, label)
 }
 print("Lab table tests passed")
@@ -38,3 +38,34 @@ precondition(LabTable.confirmUnit(unknown, as: "g/L").status == .normal)
 let header = LabTable.metadata([cell("Paciente: Luna Especie: felino")])
 precondition(header.names == ["Luna"] && header.species == [.cat])
 print("Unit conversion and metadata tests passed")
+
+for (label, name) in [
+    ("AST (SGOT) 34 15-66 IU/L", "GOT"), ("ALT (SGPT) 33 IU/L", "GPT"),
+    ("Alk Phosphatase 68 IU/L", "Fosfatasa alcalina total"),
+    ("Platelet Count 372 170-400 10³/µL", "Plaquetas"),
+    ("Triglyceride 62 mg/dL", "Triglicéridos")
+] {
+    precondition(read([cell(label)]).first?.parameter.name == name, label)
+}
+for label in ["BUN 40 mg/dL", "PrecisionPSL™ 193 24-140 U/L HIGH", "SDMA 12.1 <14.0 UG/dL", "BUN/CREAT RATIO 23 4-27"] {
+    let extra = read([cell(label)]).first
+    precondition(extra?.reportedText != nil && extra?.status == .unchecked, label)
+}
+let urinaryRows = ["ANÁLISIS EN ORINA", "pH . . . . . 7,5", "DENSIDAD URINARIA . . 1.031",
+                   "LEUCOCITOS (400 X) . . . 20-30", "PROTEÍNAS . . < 30,0 mg/dl",
+                   "NITRITOS (Tira reactiva) . . NEGATIVO", "SANGRE / HEMOGLOBINA / MIOGLOBINA +",
+                   "CILINDROS HIALINOS (100 X) . . -", "GLUCOSA NEGATIVO"]
+let urineResults = read(urinaryRows.enumerated().map { cell($0.element, 0, 0.9 - CGFloat($0.offset) * 0.06) })
+precondition(urineResults.count == 8 && urineResults.allSatisfy { $0.parameter.category == "Urianálisis" })
+precondition(urineResults.contains { $0.parameter.name == "pH" && $0.value == 7.5 })
+precondition(urineResults.contains { $0.parameter.name == "Densidad" && $0.value == 1.031 })
+for raw in ["20-30 (400 X)", "< 30,0 mg/dl", "NEGATIVO", "+", "- (100 X)"] {
+    precondition(urineResults.contains { $0.reportedText == raw && $0.status == .unchecked }, raw)
+}
+precondition(LabTable.metadata([cell("Canine Mixed")]).species == [.dog])
+precondition(LabTable.metadata([cell("GLU 85 mg/dL")]).species.isEmpty)
+print("Synonym and urinalysis tests passed")
+
+let mixedPanels = read([cell("Hemograma", 0, 0.9), cell("WBC 5 K/µL", 0, 0.8),
+                        cell("Urinalysis", 0, 0.7), cell("WBC 1-3", 0, 0.6)])
+precondition(mixedPanels.count == 2 && mixedPanels[0].status == .low && mixedPanels[1].reportedText == "1-3")

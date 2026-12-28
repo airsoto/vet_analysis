@@ -3,6 +3,8 @@ import UIKit
 
 struct SummaryView: View {
     @AppStorage("appLanguage") private var tr: AppLanguage = .es
+    @EnvironmentObject private var favorites: Favorites
+    @State private var saveError = false
     @Binding var scans: [PageScan]
     let species: Species
     @Environment(\.dismiss) private var dismiss
@@ -32,6 +34,7 @@ struct SummaryView: View {
         status == .normal ? .green : status == .unchecked ? .gray : .red
     }
     private func valueText(_ o: Observation) -> String {
+        if let raw = o.reportedText { return raw }
         if o.status == .unchecked {
             return tr.number(o.value) + (o.sourceUnit.map { " " + $0 } ?? "")
         }
@@ -58,14 +61,12 @@ struct SummaryView: View {
                         LabeledContent(tr("Nombre detectado"), value: detectedNames.joined(separator: ", "))
                     }
                     LabeledContent(tr("Especie"), value: tr(species.title))
-                    LabeledContent(tr("Especie detectada"), value: detectedSpecies.isEmpty ? tr("No identificada") : detectedSpecies.map { tr($0.title) }.joined(separator: ", "))
+                    if !detectedSpecies.isEmpty {
+                        LabeledContent(tr("Especie detectada"), value: detectedSpecies.map { tr($0.title) }.joined(separator: ", "))
+                    }
                     ForEach(warnings, id: \.self) { warning in
                         Label(warning, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                     }
-                    LabeledContent(tr("Parámetros reconocidos"), value: "\(observations.count)")
-                    LabeledContent(tr("Desviaciones"), value: "\(abnormal.count)")
-                    LabeledContent(tr("Normal"), value: "\(observations.filter { $0.status == .normal }.count)")
-                    LabeledContent(tr("No evaluables"), value: "\(observations.filter { $0.status == .unchecked }.count)")
                 }
                 if observations.isEmpty {
                     Section { Text(tr("No se reconocieron parámetros evaluables; revisa nitidez, formato y unidades.")) }
@@ -99,12 +100,28 @@ struct SummaryView: View {
                 Section {
                     Text(tr("Informe orientativo. Los parámetros no evaluables no se consideran normales. Verifica OCR, unidades y los rangos del laboratorio.")).font(.caption).foregroundStyle(.secondary)
                 }
+                Section(tr("Totales")) {
+                    LabeledContent(tr("Parámetros reconocidos"), value: "\(observations.count)")
+                    LabeledContent(tr("Desviaciones"), value: "\(abnormal.count)")
+                    LabeledContent(tr("Normal"), value: "\(observations.filter { $0.status == .normal }.count)")
+                    LabeledContent(tr("No evaluables"), value: "\(observations.filter { $0.status == .unchecked }.count)")
+                }
             }
             .navigationTitle(tr("Resumen"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button(tr("Cerrar")) { dismiss() } }
                 ToolbarItemGroup(placement: .topBarTrailing) {
+                    let snapshot = report
+                    let saved = favorites.items.contains { $0.text == snapshot }
+                    Button {
+                        do { try favorites.save(title: patient.isEmpty ? tr(species.title) : patient, text: snapshot) }
+                        catch { saveError = true }
+                    } label: {
+                        Image(systemName: saved ? "star.fill" : "star")
+                    }
+                    .disabled(saved || observations.isEmpty)
+                    .accessibilityLabel(Text(tr(saved ? "Guardado en favoritos" : "Guardar en favoritos")))
                     LanguageButton()
                     Menu {
                         Button { makeExport(pdf: false) } label: { Label(tr("Exportar texto"), systemImage: "doc.plaintext") }
@@ -112,6 +129,7 @@ struct SummaryView: View {
                     } label: { Image(systemName: "square.and.arrow.up").accessibilityLabel(Text(tr("Compartir informe"))) }
                 }
             }
+            .alert(tr("No se pudieron guardar los favoritos"), isPresented: $saveError) { Button("OK", role: .cancel) {} }
             .sheet(item: $export, onDismiss: {}) { item in ReportShare(url: item.url) }
             .alert(tr("No se pudo exportar el informe"), isPresented: $exportError) { Button("OK", role: .cancel) {} }
         }
@@ -153,9 +171,10 @@ struct SummaryView: View {
         var lines = ["VET ANALYSIS — \(tr("Resumen orientativo"))",
                      "\(tr("Nombre del paciente")): \(patient.isEmpty ? tr("No identificada") : patient)",
                      "\(tr("Nombre detectado")): \(detectedNames.joined(separator: ", "))",
-                     "\(tr("Especie")): \(tr(species.title))",
-                     "\(tr("Especie detectada")): \(detectedSpecies.isEmpty ? tr("No identificada") : detectedSpecies.map { tr($0.title) }.joined(separator: ", "))",
-                     "\(tr("Parámetros reconocidos")): \(observations.count) · \(tr("Desviaciones")): \(abnormal.count) · \(tr("No evaluables")): \(observations.filter { $0.status == .unchecked }.count)"]
+                     "\(tr("Especie")): \(tr(species.title))"]
+        if !detectedSpecies.isEmpty {
+            lines.append("\(tr("Especie detectada")): \(detectedSpecies.map { tr($0.title) }.joined(separator: ", "))")
+        }
         lines += warnings
         for (i, scan) in scans.enumerated() {
             lines += ["", "\(tr("Página")) \(i + 1)"]
@@ -170,6 +189,11 @@ struct SummaryView: View {
             }
         }
         lines += ["", tr("Informe orientativo. Los parámetros no evaluables no se consideran normales. Verifica OCR, unidades y los rangos del laboratorio.")]
+        lines += ["", tr("Totales"),
+                  "\(tr("Parámetros reconocidos")): \(observations.count)",
+                  "\(tr("Desviaciones")): \(abnormal.count)",
+                  "\(tr("Normal")): \(observations.filter { $0.status == .normal }.count)",
+                  "\(tr("No evaluables")): \(observations.filter { $0.status == .unchecked }.count)"]
         return lines.joined(separator: "\n")
     }
 

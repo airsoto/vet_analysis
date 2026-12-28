@@ -18,8 +18,9 @@ final class AnalysisEngine {
     }
 
     func scan(_ page: LabPage, species: Species, age: String) throws -> PageScan {
+        let urinePage = LabTable.isUrine(page.words)
         func parse(_ lines: [RecognizedLine]) -> [Observation] {
-            LabTable.parse(lines, catalog: parameters, species: species, age: age)
+            LabTable.parse(lines, catalog: parameters, species: species, age: age, urineHint: urinePage)
         }
         let embedded = parse(page.words)
         var metadata = LabTable.metadata(page.words)
