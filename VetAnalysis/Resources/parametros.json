@@ -7638,6 +7638,170 @@
       "causesLow": [],
       "evidence": [],
       "aliases": []
+    },
+    {
+      "id": "p0286",
+      "category": "Gasometría arterial",
+      "name": "pH arterial",
+      "unit": null,
+      "species": "dog",
+      "age": null,
+      "context": "pH arterial",
+      "referenceText": "7,35-7,46",
+      "limits": {
+        "min": 7.35,
+        "max": 7.46,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "causesHigh": [
+        "Alcalosis metabólica",
+        "Alcalosis respiratoria"
+      ],
+      "causesLow": [
+        "Acidosis metabólica",
+        "Acidosis respiratoria"
+      ],
+      "evidence": [
+        "https://airsoto.github.io/vet/gasom.html · intervalos y patrones ácido-base; fuente indicada: UCD Emergency & Critical Care group"
+      ],
+      "aliases": [
+        "pH",
+        "arterial pH"
+      ],
+      "causesHighEN": [
+        "Metabolic alkalosis",
+        "Respiratory alkalosis"
+      ],
+      "causesLowEN": [
+        "Metabolic acidosis",
+        "Respiratory acidosis"
+      ]
+    },
+    {
+      "id": "p0287",
+      "category": "Gasometría arterial",
+      "name": "pCO₂ arterial",
+      "unit": "mmHg",
+      "species": "dog",
+      "age": null,
+      "context": "pCO₂ arterial (mmHg)",
+      "referenceText": "31-43",
+      "limits": {
+        "min": 31,
+        "max": 43,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "causesHigh": [
+        "Hipoventilación (acidosis respiratoria)",
+        "Compensación de alcalosis metabólica"
+      ],
+      "causesLow": [
+        "Hiperventilación (alcalosis respiratoria)",
+        "Compensación de acidosis metabólica"
+      ],
+      "evidence": [
+        "https://airsoto.github.io/vet/gasom.html · intervalos y patrones ácido-base; fuente indicada: UCD Emergency & Critical Care group"
+      ],
+      "aliases": [
+        "pCO2",
+        "PaCO2",
+        "PCO2",
+        "PaCO₂"
+      ],
+      "causesHighEN": [
+        "Hypoventilation (respiratory acidosis)",
+        "Compensation for metabolic alkalosis"
+      ],
+      "causesLowEN": [
+        "Hyperventilation (respiratory alkalosis)",
+        "Compensation for metabolic acidosis"
+      ]
+    },
+    {
+      "id": "p0288",
+      "category": "Gasometría arterial",
+      "name": "Bicarbonato (HCO₃⁻)",
+      "unit": "mmol/L",
+      "species": "dog",
+      "age": null,
+      "context": "Bicarbonato (HCO₃⁻) (mmol/L)",
+      "referenceText": "19-26",
+      "limits": {
+        "min": 19,
+        "max": 26,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "causesHigh": [
+        "Alcalosis metabólica",
+        "Compensación renal de acidosis respiratoria"
+      ],
+      "causesLow": [
+        "Acidosis metabólica",
+        "Compensación renal de alcalosis respiratoria"
+      ],
+      "evidence": [
+        "https://airsoto.github.io/vet/gasom.html · intervalos y patrones ácido-base; fuente indicada: UCD Emergency & Critical Care group"
+      ],
+      "aliases": [
+        "HCO3",
+        "HCO3-",
+        "HCO₃",
+        "Bicarbonate"
+      ],
+      "causesHighEN": [
+        "Metabolic alkalosis",
+        "Renal compensation for respiratory acidosis"
+      ],
+      "causesLowEN": [
+        "Metabolic acidosis",
+        "Renal compensation for respiratory alkalosis"
+      ]
+    },
+    {
+      "id": "p0289",
+      "category": "Gasometría arterial",
+      "name": "Anión gap",
+      "unit": "mEq/L",
+      "species": "dog",
+      "age": null,
+      "context": "Anión gap (mEq/L)",
+      "referenceText": "9-16",
+      "limits": {
+        "min": 9,
+        "max": 16,
+        "minInclusive": true,
+        "maxInclusive": true
+      },
+      "causesHigh": [
+        "Acidosis láctica",
+        "Cetoacidosis",
+        "Acumulación de aniones no medidos (p. ej., uremia)"
+      ],
+      "causesLow": [
+        "Hipoalbuminemia",
+        "Interferencias analíticas"
+      ],
+      "evidence": [
+        "https://airsoto.github.io/vet/gasom.html · intervalos y patrones ácido-base; fuente indicada: UCD Emergency & Critical Care group",
+        "Causas adicionales de AG alto/bajo: síntesis fisiopatológica, no todas enumeradas en la web; intervalo dependiente del analizador y fórmula sin K."
+      ],
+      "aliases": [
+        "Anion gap",
+        "AG",
+        "Brecha aniónica"
+      ],
+      "causesHighEN": [
+        "Lactic acidosis",
+        "Ketoacidosis",
+        "Accumulation of unmeasured anions (e.g. uremia)"
+      ],
+      "causesLowEN": [
+        "Hypoalbuminemia",
+        "Analytical interference"
+      ]
     }
   ]
 }
