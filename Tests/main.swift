@@ -22,3 +22,19 @@ for label in ["GLU 70-125 mg/dl", "CREA <0.3 mg/dL", "GLU 70 – 125 mg/dL", "BU
     precondition(read([cell(label)]).isEmpty, label)
 }
 print("Lab table tests passed")
+
+
+let hgb = read([cell("HGB 152 g/L")]).first!
+precondition(abs(hgb.value - 15.2) < 0.00001 && hgb.status == .normal)
+let mchc = read([cell("CHCM 386 g/L")]).first!
+precondition(abs(mchc.value - 38.6) < 0.00001 && mchc.status == .high)
+precondition(read([cell("HGB (g/L) 152")]).first?.status == .normal)
+precondition(read([cell("MCV 61.3 fL")]).first?.status == .normal)
+precondition(read([cell("MCH 23.7 pg")]).first?.status == .normal)
+precondition(read([cell("MPV 9.1 fL")]).first?.status == .normal)
+let unknown = read([cell("HGB 152")]).first!
+precondition(unknown.status == .unchecked)
+precondition(LabTable.confirmUnit(unknown, as: "g/L").status == .normal)
+let header = LabTable.metadata([cell("Paciente: Luna Especie: felino")])
+precondition(header.names == ["Luna"] && header.species == [.cat])
+print("Unit conversion and metadata tests passed")

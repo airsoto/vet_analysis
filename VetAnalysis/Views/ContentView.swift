@@ -7,10 +7,15 @@ struct ContentView: View {
     @AppStorage("appLanguage") private var tr: AppLanguage = .es
     @State private var species: Species = .dog
     @State private var age = "adult"
-    @State private var selection: PhotosPickerItem?
-    @State private var page: LabPage?
+    @State private var selection: [PhotosPickerItem] = []
+    @State private var pages: [LabPage] = []
+    @State private var selectedPage = 0
+    @State private var scans: [PageScan] = []
+    @State private var scanProgress = 0
+    private let maxPages = 12
     @State private var loading = false
-    @State private var results: [Observation] = []
+    private var results: [Observation] { scans.flatMap(\.observations) }
+    private var currentObservations: [Observation] { scans.indices.contains(selectedPage) ? scans[selectedPage].observations : [] }
     @State private var analyzing = false
     @State private var notice: String?
     @State private var showCamera = false
@@ -33,7 +38,7 @@ struct ContentView: View {
                         ForEach(Species.allCases) { choice in
                             Button {
                                 species = choice
-                                results = []
+                                scans = []
                                 notice = nil
                             } label: {
                                 VStack(spacing: 8) {
@@ -53,7 +58,7 @@ struct ContentView: View {
                         Text(tr("Adulto")).tag("adult")
                         Text(tr(species == .cat ? "Gatito" : "Cachorro")).tag("puppy")
                     }.pickerStyle(.segmented)
-                        .onChange(of: age) { _, _ in results = []; notice = nil }
+                        .onChange(of: age) { _, _ in scans = []; notice = nil }
 
                     ViewThatFits(in: .horizontal) {
                         HStack(spacing: 10) { importButtons.fixedSize() }
@@ -61,21 +66,26 @@ struct ContentView: View {
                     }
 
                     if loading { ProgressView() }
-                    if let page {
-                        if page.count > 1 { pageSelector(page) }
-                        ImageOverlay(image: page.image, observations: results)
+                    if pages.indices.contains(selectedPage) {
+                        HStack {
+                            Button { selectedPage -= 1 } label: { Image(systemName: "chevron.left") }
+                                .disabled(selectedPage == 0)
+                            Spacer()
+                            Text("\(tr("Página")) \(selectedPage + 1) / \(pages.count)").monospacedDigit()
+                            Spacer()
+                            Button { selectedPage += 1 } label: { Image(systemName: "chevron.right") }
+                                .disabled(selectedPage + 1 >= pages.count)
+                            Button(role: .destructive) {
+                                pages.remove(at: selectedPage)
+                                selectedPage = max(0, min(selectedPage, pages.count - 1))
+                                scans = []
+                                notice = nil
+                            } label: { Image(systemName: "trash") }
+                                .accessibilityLabel(Text(tr("Eliminar imagen")))
+                        }.buttonStyle(.bordered)
+                        ImageOverlay(image: pages[selectedPage].image, observations: currentObservations)
                             .overlay { if analyzing { ScanSweep() } }
                             .clipShape(RoundedRectangle(cornerRadius: 16))
-                        Button {
-                            Task { await run(page) }
-                        } label: {
-                            HStack {
-                                Spacer()
-                                if analyzing { ProgressView().tint(.white) }
-                                Text(analyzing ? tr("Analizando…") : tr("Analizar imagen"))
-                                Spacer()
-                            }
-                        }.buttonStyle(.borderedProminent)
                     } else {
                         ContentUnavailableView {
                             Label(tr("Añade una analítica"), systemImage: "doc.text.viewfinder")
@@ -103,29 +113,62 @@ struct ContentView: View {
                         .font(.caption).foregroundStyle(.secondary)
                 }.padding(20).disabled(loading || analyzing)
             }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if !pages.isEmpty {
+                    Button {
+                        Task { await run() }
+                    } label: {
+                        HStack {
+                            Spacer()
+                            if analyzing { ProgressView().tint(.white) }
+                            Text(analyzing ? "\(tr("Analizando…")) \(scanProgress)/\(pages.count)" :
+                                 "\(tr("Analizar imágenes")) (\(pages.count))")
+                            Spacer()
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(loading || analyzing)
+                    .padding(.horizontal, 20).padding(.vertical, 8)
+                    .background(.regularMaterial)
+                }
+            }
             .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("Vet Analysis")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) { LanguageButton() }
             }
-            .sheet(isPresented: $showCamera) { CameraPicker { photo in load { LabPage.photo(photo) } } }
-            .sheet(isPresented: $showSummary) { SummaryView(observations: results, species: species) }
-            .fileImporter(isPresented: $showFiles, allowedContentTypes: [.image, .pdf]) { response in
+            .sheet(isPresented: $showCamera) { CameraPicker { photo in load { [LabPage.photo(photo)] } } }
+            .sheet(isPresented: $showSummary) { SummaryView(scans: $scans, species: species) }
+            .fileImporter(isPresented: $showFiles, allowedContentTypes: [.image, .pdf], allowsMultipleSelection: true) { response in
                 switch response {
-                case .success(let url): load { try LabPage.file(url) }
+                case .success(let urls):
+                    load {
+                        var imported = [LabPage]()
+                        for url in urls {
+                            let first = try LabPage.file(url)
+                            imported.append(contentsOf: try Self.expand(first))
+                            if imported.count > 12 { throw ImportLimit.exceeded }
+                        }
+                        return imported
+                    }
                 case .failure: notice = "No se pudo abrir la imagen o el PDF."
                 }
             }
-            .onChange(of: selection) { _, item in
-                guard let item else { return }
+            .onChange(of: selection) { _, items in
+                guard !items.isEmpty else { return }
                 load {
-                    guard let data = try await item.loadTransferable(type: Data.self) else {
-                        throw CocoaError(.fileReadUnknown)
+                    var imported = [LabPage]()
+                    for item in items {
+                        guard let data = try await item.loadTransferable(type: Data.self) else {
+                            throw CocoaError(.fileReadUnknown)
+                        }
+                        imported.append(contentsOf: try Self.expand(LabPage.open(data)))
+                        if imported.count > 12 { throw ImportLimit.exceeded }
                     }
-                    return try LabPage.open(data)
+                    return imported
                 }
-                selection = nil
+                selection = []
             }
         }.tint(.indigo)
     }
@@ -144,7 +187,7 @@ struct ContentView: View {
         Button { showCamera = true } label: {
             Label(tr("Cámara"), systemImage: "camera")
         }.buttonStyle(.borderedProminent)
-        PhotosPicker(selection: $selection, matching: .images) {
+        PhotosPicker(selection: $selection, maxSelectionCount: max(1, maxPages - pages.count), matching: .images) {
             Label(tr("Fototeca"), systemImage: "photo")
         }.buttonStyle(.bordered)
         Button { showFiles = true } label: {
@@ -152,59 +195,62 @@ struct ContentView: View {
         }.buttonStyle(.bordered)
     }
 
-    private func pageSelector(_ page: LabPage) -> some View {
-        HStack {
-            Button { changePage(page, -1) } label: { Image(systemName: "chevron.left") }
-                .disabled(page.index == 0).accessibilityLabel(Text(tr("Página anterior")))
-            Spacer()
-            Text("\(tr("Página")) \(page.index + 1) / \(page.count)").monospacedDigit()
-            Spacer()
-            Button { changePage(page, 1) } label: { Image(systemName: "chevron.right") }
-                .disabled(page.index + 1 == page.count).accessibilityLabel(Text(tr("Página siguiente")))
-        }.buttonStyle(.bordered)
+    private enum ImportLimit: Error { case exceeded }
+
+    nonisolated private static func expand(_ first: LabPage) throws -> [LabPage] {
+        guard first.count <= 12 else { throw ImportLimit.exceeded }
+        guard let pdf = first.pdf, first.count > 1 else { return [first] }
+        return [first] + (try (1..<first.count).map { try LabPage.open(pdf, pdf: true, index: $0) })
     }
 
-    private func changePage(_ page: LabPage, _ delta: Int) {
-        guard let data = page.pdf else { return }
-        load { try LabPage.open(data, pdf: true, index: page.index + delta) }
-    }
-
-    private func load(_ operation: @escaping @Sendable () async throws -> LabPage) {
+    private func load(_ operation: @escaping @Sendable () async throws -> [LabPage]) {
         guard !loading && !analyzing else { return }
         loading = true
         notice = nil
         Task { @MainActor in
             defer { loading = false }
             do {
-                page = try await Task.detached(priority: .userInitiated, operation: operation).value
-                results = []
+                let imported = try await Task.detached(priority: .userInitiated, operation: operation).value
+                guard pages.count + imported.count <= maxPages else { throw ImportLimit.exceeded }
+                let firstNew = pages.count
+                pages.append(contentsOf: imported)
+                if !imported.isEmpty { selectedPage = firstNew; scans = [] }
+            } catch ImportLimit.exceeded {
+                notice = "Máximo de 12 imágenes o páginas por análisis. Elimina alguna antes de añadir más."
             } catch {
                 notice = "No se pudo abrir la imagen o el PDF."
             }
         }
     }
 
-    @MainActor private func run(_ page: LabPage) async {
-        guard !analyzing && !loading else { return }
+    @MainActor private func run() async {
+        guard !analyzing && !loading && !pages.isEmpty else { return }
         analyzing = true
         notice = nil
-        results = []
-        defer { analyzing = false }
-        let currentSpecies = species
-        let currentAge = age
-        do {
-            results = try await Task.detached(priority: .userInitiated) {
-                try AnalysisEngine.shared.scan(page, species: currentSpecies, age: currentAge)
-            }.value
-            if results.isEmpty {
-                notice = "No se reconocieron parámetros evaluables; revisa nitidez, formato y unidades."
-            } else {
-                notice = nil
+        scans = []
+        scanProgress = 0
+        let currentSpecies = species, currentAge = age
+        let input = pages
+        var output = [PageScan]()
+        for (index, page) in input.enumerated() {
+            selectedPage = index
+            scanProgress = index + 1
+            do {
+                let scan = try await Task.detached(priority: .userInitiated) {
+                    try AnalysisEngine.shared.scan(page, species: currentSpecies, age: currentAge)
+                }.value
+                output.append(scan)
+            } catch {
+                output.append(PageScan(failed: true))
             }
-        } catch {
-            notice = "Error de reconocimiento de texto."
         }
+        scans = output
+        selectedPage = 0
+        analyzing = false
+        if results.isEmpty { notice = "No se reconocieron parámetros evaluables; revisa nitidez, formato y unidades." }
+        showSummary = true
     }
+
 }
 
 private struct ScanSweep: View {
@@ -241,12 +287,13 @@ struct ImageOverlay: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: geo.size.width, height: geo.size.height)
-            ForEach(observations.filter { $0.status == .high || $0.status == .low }) { obs in
-                RoundedRectangle(cornerRadius: 4)
-                    .stroke(Color.red, lineWidth: 2)
-                    .background(Color.red.opacity(0.10))
-                    .frame(width: obs.rect.width * geo.size.width,
-                           height: obs.rect.height * geo.size.height)
+            ForEach(observations) { obs in
+                let color: Color = obs.status == .normal ? .green : obs.status == .unchecked ? .gray : .red
+                Ellipse()
+                    .stroke(color, lineWidth: 2.5)
+                    .background(color.opacity(0.08), in: Ellipse())
+                    .frame(width: max(18, obs.rect.width * geo.size.width + 10),
+                           height: max(16, obs.rect.height * geo.size.height + 8))
                     .position(x: obs.rect.midX * geo.size.width,
                               y: (1 - obs.rect.midY) * geo.size.height)
             }

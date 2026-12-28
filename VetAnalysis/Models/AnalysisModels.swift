@@ -41,9 +41,13 @@ enum Status: String {
 struct Observation: Identifiable {
     let id = UUID()
     let parameter: Parameter
-    let value: Double
+    var value: Double
     let rect: CGRect
-    let status: Status
+    var status: Status
+    var sourceValue: Double? = nil
+    var sourceUnit: String? = nil
+    var issue: String? = nil
+    var manuallyConfirmed = false
     func causes(in language: AppLanguage) -> [String] {
         // These associations use narrower criteria than the catalog limits.
         switch parameter.id {
@@ -59,4 +63,12 @@ struct Observation: Identifiable {
         default: return []
         }
     }
+}
+
+
+struct PageScan {
+    var observations: [Observation] = []
+    var patientNames: [String] = []
+    var detectedSpecies: [Species] = []
+    var failed = false
 }

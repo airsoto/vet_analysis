@@ -26,7 +26,8 @@ enum LabTable {
         "Fósforo inorgánico": "PHOS|fosforo|phosphorus",
         "Potasio": "K", "Sodio": "Na", "Cloro": "Cl|cloruro",
         "T4 Total": "T4|TT4", "T4 libre": "FT4", "TSH Canina": "TSH",
-        "VPM": "MPV", "Densidad": "USG|densidad urinaria"
+        "VCM": "MCV|volumen corpuscular medio", "HCM": "MCH|hemoglobina corpuscular media", "CHCM": "MCHC|concentración de hemoglobina corpuscular media",
+        "VPM": "MPV|volumen plaquetario medio", "Densidad": "USG|densidad urinaria"
     ]
 
     static func key(_ text: String) -> String {
@@ -49,6 +50,62 @@ enum LabTable {
         }
     }
 
+    static func factor(from source: String, to target: String) -> Double? {
+        let a = unit(source), b = unit(target)
+        guard !a.isEmpty, !b.isEmpty else { return nil }
+        if a == b { return 1 }
+        switch (a,b) {
+        case ("g/l","g/dl"): return 0.1
+        case ("g/dl","g/l"): return 10
+        case ("mg/l","mg/dl"): return 0.1
+        case ("mg/dl","mg/l"): return 10
+        default: return nil
+        }
+    }
+
+    static func classify(_ v: Double, _ limits: ReferenceLimits) -> Status {
+        if let low = limits.min, v < low || (v == low && !limits.minInclusive) { return .low }
+        if let high = limits.max, v > high || (v == high && !limits.maxInclusive) { return .high }
+        return .normal
+    }
+
+    static func confirmUnit(_ observation: Observation, as chosen: String) -> Observation {
+        guard observation.issue == "Unidad no confirmada",
+              let limits = observation.parameter.limits,
+              let expected = observation.parameter.unit,
+              let f = factor(from: chosen, to: expected) else { return observation }
+        var copy = observation
+        copy.sourceValue = observation.sourceValue ?? observation.value
+        copy.sourceUnit = chosen
+        copy.value = (copy.sourceValue ?? observation.value) * f
+        copy.status = classify(copy.value, limits)
+        copy.issue = nil
+        copy.manuallyConfirmed = true
+        return copy
+    }
+
+    static func metadata(_ parts: [RecognizedLine]) -> (names: [String], species: [Species]) {
+        let lines = rows(parts.filter { $0.confidence >= 0.5 }).map { $0.map(\.text).joined(separator: " ") }
+        var names = [String](), species = [Species]()
+        func capture(_ pattern: String, _ line: String) -> String? {
+            guard let regex = try? NSRegularExpression(pattern: pattern),
+                  let match = regex.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)),
+                  let range = Range(match.range(at: 1), in: line) else { return nil }
+            return String(line[range]).trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        for line in lines.prefix(35) {
+            if let value = capture(#"(?i)(?:^|\s)(?:nombre\s+(?:del\s+)?paciente|patient\s+name|animal\s+name|nombre\s+(?:del\s+)?animal|paciente|patient)\s*[:=]\s*(.+?)(?=\s+(?:especie|species|raza|breed|sexo|sex|edad|age|propietario|owner|id|fecha|date)\s*:|$)"#, line),
+               !value.isEmpty, value.count <= 80, !names.contains(where: { key($0) == key(value) }) {
+                names.append(value)
+            }
+            if let value = capture(#"(?i)(?:^|\s)(?:especie|species)\s*[:=]?\s*(canino|canina|canine|perro|dog|felino|felina|feline|gato|cat)\b"#, line) {
+                let found: Species = ["canino","canina","canine","perro","dog"].contains(key(value)) ? .dog : .cat
+                if !species.contains(found) { species.append(found) }
+            }
+        }
+        return (names, species)
+    }
+
     // Vision and PDFKit both use bottom-left coordinates here.
     static func rows(_ parts: [RecognizedLine]) -> [[RecognizedLine]] {
         var groups = [[RecognizedLine]]()
@@ -65,11 +122,16 @@ enum LabTable {
 
     static func parse(_ parts: [RecognizedLine], catalog: [Parameter], species: Species, age: String) -> [Observation] {
         var index = [String: Parameter]()
+        let isGasometry = parts.contains {
+            let s = key($0.text)
+            return s.contains("gasometr") || s.contains("bloodgas") || s.contains("arterial") || s.contains("pco2") || s.contains("paco2")
+        }
         for p in catalog where p.species == species.rawValue && (p.age == nil || p.age == age) {
             let extra = (aliases[p.name] ?? "").components(separatedBy: "|")
             for title in [p.name, AppLanguage.en(p.name)] + extra + p.aliases {
                 let k = key(title)
-                if k.isEmpty { continue }
+                if k.isEmpty || (p.name == "pH arterial" && k == "ph" && !isGasometry) { continue }
+                if isGasometry && k == "ph" && p.name == "pH arterial" { index[k] = p; continue }
                 if let old = index[k], old.limits != nil { continue }
                 index[k] = p
             }
@@ -84,15 +146,25 @@ enum LabTable {
             guard !text.isEmpty else { continue }
             let ns = text as NSString
             // Match the longest known label ending before a number, including T4 and B12.
-            var match: (Parameter, Double, String, Int)?
+            var match: (Parameter, Double, String, Int, String?)?
             for offset in 1..<min(ns.length + 1, 84) {
                 guard offset < ns.length, (48...57).contains(Int(ns.character(at: offset))) else { continue }
                 let prefix = ns.substring(to: offset)
                 if prefix.last?.isNumber == true || prefix.hasSuffix(",") || prefix.hasSuffix(".") { continue }
                 let label = prefix.replacingOccurrences(of: #"(?i)(?:\s+[HL])?[\s:*↑↓=]+$"#, with: "", options: .regularExpression)
                 if prefix.range(of: #"[<>≤≥]|[−–-]\s*$"#, options: .regularExpression) != nil { break }
-                if label.contains("/") && !["albuminaglobulinas","albuminglobulinratio","indicealbglob","agratio","astgot","gotast","altgpt","gptalt"].contains(key(label)) { continue }
-                guard let p = index[key(label)] else { continue }
+                var lookup = label
+                var prefixUnit: String? = nil
+                if let range = label.range(of: #"\s*[\(\[][^()\[\]]+[\)\]]\s*$"#, options: .regularExpression) {
+                    let possible = String(label[range]).trimmingCharacters(in: CharacterSet(charactersIn: " ()[]"))
+                    let shortened = String(label[..<range.lowerBound])
+                    if let candidate = index[key(shortened)], factor(from: possible, to: candidate.unit ?? "") != nil {
+                        lookup = shortened
+                        prefixUnit = possible
+                    }
+                }
+                if lookup.contains("/") && !["albuminaglobulinas","albuminglobulinratio","indicealbglob","agratio","astgot","gotast","altgpt","gptalt"].contains(key(lookup)) { continue }
+                guard let p = index[key(lookup)] else { continue }
                 let tail = ns.substring(from: offset)
                 guard let m = regex.firstMatch(in: tail, range: NSRange(location: 0, length: (tail as NSString).length)),
                       let v = Double((tail as NSString).substring(with: m.range(at: 1)).replacingOccurrences(of: ",", with: ".")), v.isFinite else { break }
@@ -102,30 +174,47 @@ enum LabTable {
                     // A result followed by a printed range can be retained for unit checking.
                     guard rest.range(of: #"^\d+(?:[.,]\d+)?\s*[-–—]\s*\d"#, options: .regularExpression) != nil else { break }
                 }
-                match = (p,v,rest,offset)
+                match = (p,v,rest,offset,prefixUnit)
                 break
             }
-            guard let (p,v,rest,offset) = match, !seen.contains(p.id) else { continue }
+            guard let (p,v,rest,offset,prefixUnit) = match, !seen.contains(p.id) else { continue }
             var cursor = 0
             let cell = cells.first { item in
                 cursor += (item.text as NSString).length + 1
                 return cursor > offset
             } ?? cells[0]
-            let expected = unit(p.unit ?? "")
+            let expected = p.unit ?? ""
             let unitText = rest.replacingOccurrences(of: #"^\d+(?:[.,]\d+)?\s*[-–—]\s*\d+(?:[.,]\d+)?\s+"#, with: "", options: .regularExpression)
             let tokens = unitText.split(whereSeparator: { $0.isWhitespace }).prefix(5)
-            let confirmed = !expected.isEmpty && (1...5).contains { n in
-                let candidate = tokens.prefix(n).joined().trimmingCharacters(in: CharacterSet(charactersIn: "()[]"))
-                return unit(candidate) == expected
+            var foundUnit: String? = prefixUnit
+            if foundUnit == nil {
+                for n in 1...min(5, max(1, tokens.count)) {
+                    let candidate = tokens.prefix(n).joined().trimmingCharacters(in: CharacterSet(charactersIn: "()[]"))
+                    if factor(from: candidate, to: expected) != nil { foundUnit = candidate; break }
+                }
             }
-            let dimensionless = ["Densidad", "pH", "Índice Alb/Glob", "Albúmina/globulinas"].contains(p.name) && rest.isEmpty
+            let dimensionless = ["Densidad", "pH", "pH arterial", "Índice Alb/Glob", "Albúmina/globulinas"].contains(p.name) &&
+                expected.isEmpty && (rest.isEmpty || rest.range(of: #"^\d+(?:[.,]\d+)?\s*[-–—]\s*\d+(?:[.,]\d+)?$"#, options: .regularExpression) != nil)
+            let multiplier = foundUnit.flatMap { factor(from: $0, to: expected) }
+            var value = v
             var status: Status = .unchecked
-            if (confirmed || dimensionless), cells.allSatisfy({ $0.confidence >= 0.5 }), let limits = p.limits {
-                if let low = limits.min, v < low || (v == low && !limits.minInclusive) { status = .low }
-                else if let high = limits.max, v > high || (v == high && !limits.maxInclusive) { status = .high }
-                else { status = .normal }
+            var issue: String? = nil
+            if !cells.allSatisfy({ $0.confidence >= 0.5 }) {
+                issue = "OCR de baja confianza"
+            } else if let limits = p.limits {
+                if let multiplier {
+                    value = v * multiplier
+                    status = classify(value, limits)
+                } else if dimensionless {
+                    status = classify(value, limits)
+                } else {
+                    issue = "Unidad no confirmada"
+                }
+            } else {
+                issue = "Sin intervalo numérico aplicable"
             }
-            result.append(Observation(parameter: p, value: v, rect: cell.rect, status: status))
+            result.append(Observation(parameter: p, value: value, rect: cell.rect, status: status,
+                                      sourceValue: v, sourceUnit: foundUnit, issue: issue))
             seen.insert(p.id)
         }
         return result
