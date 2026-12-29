@@ -39,17 +39,17 @@ struct ContentView: View {
     }
 
     private func tile(_ icon: Image, _ name: String, selected: Bool) -> some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 3) {
             icon.resizable().scaledToFit()
-                .frame(width: 42, height: 42)
+                .frame(width: 54, height: 54)
                 .foregroundStyle(Color.indigo)
-                .padding(5)
+                .padding(2)
                 .background(Color(uiColor: .systemBackground), in: RoundedRectangle(cornerRadius: 12))
                 .accessibilityHidden(true)
             Text(name).font(.subheadline.bold()).lineLimit(2, reservesSpace: true)
                 .minimumScaleFactor(0.75).multilineTextAlignment(.center)
         }
-        .padding(.horizontal, 3).padding(.vertical, 10)
+        .padding(.horizontal, 3).padding(.vertical, 4)
         .frame(maxWidth: .infinity)
         .foregroundStyle(selected ? Color.white : Color.primary)
         .background(selected ? Color.indigo : Color(uiColor: .secondarySystemGroupedBackground))
@@ -213,7 +213,7 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showCamera) { CameraPicker { photo in load { [LabPage.photo(photo)] } } }
             .onAppear { favorites.reload() }
-            .sheet(isPresented: $showHelp) { HelpView() }
+            .sheet(isPresented: $showHelp) { HelpView(tr: tr) }
             .sheet(isPresented: $showFavorites) { FavoritesView().environmentObject(favorites) }
             .sheet(isPresented: $showSummary) { SummaryView(scans: $scans, species: species).environmentObject(favorites) }
             .fileImporter(isPresented: $showFiles, allowedContentTypes: [.image, .pdf], allowsMultipleSelection: true) { response in

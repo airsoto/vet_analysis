@@ -95,7 +95,7 @@ struct FavoritesView: View {
 }
 
 struct HelpView: View {
-    @AppStorage("appLanguage") private var tr: AppLanguage = .es
+    let tr: AppLanguage
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -124,6 +124,18 @@ struct HelpView: View {
                     Link("Piglet · vectordoodle (CC BY)", destination: URL(string: "https://www.svgrepo.com/svg/452924/piglet/")!)
                     Link(tr("Licencia CC BY"), destination: URL(string: "https://www.svgrepo.com/page/licensing/#CC%20Attribution")!)
                     Text(tr("Icono Piglet adaptado de tamaño y color para el modo oscuro.")).font(.footnote)
+                }
+                Section(tr("Referencias bibliográficas")) {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Ettinger SJ, Feldman EC, Côté E (eds). Ettinger’s Textbook of Veterinary Internal Medicine. 9th ed. Elsevier; 2024.")
+                        Link(tr("Enlace oficial (9.ª edición)"), destination: URL(string: "https://shop.elsevier.com/books/ettinger-s-textbook-of-veterinary-internal-medicine/ettinger/978-0-323-77931-9")!)
+                    }
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Ettinger SJ, Feldman EC, Côté E (eds). Textbook of Veterinary Internal Medicine. 8th ed. Elsevier; 2016.")
+                        Link(tr("Enlace oficial (8.ª edición)"), destination: URL(string: "https://shop.elsevier.com/books/textbook-of-veterinary-internal-medicine-expert-consult/ettinger/978-0-323-31211-0")!)
+                    }
+                    Text(tr("Nota: Los intervalos de referencia pueden variar entre laboratorios y deben interpretarse en el contexto clínico de cada paciente."))
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
             }
             .navigationTitle(tr("Cómo usar Vet Analysis"))
